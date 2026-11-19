@@ -4,3 +4,5 @@ obj/
 artifacts/
 .winapp/
 .opencode/
+src/Azunote/Monaco/node_modules/
+src/Azunote/Monaco/dist/

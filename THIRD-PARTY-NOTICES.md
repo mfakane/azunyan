@@ -41,6 +41,11 @@ binary, or that all redistribution conditions have been satisfied.
 | Microsoft.Windows.SDK.NET.Ref | 10.0.19041.57 | Windows SDK terms, including redistribution terms for supplied code; [license (RTF)](licenses/Microsoft.Windows.SDK.NET.Ref/10.0.19041.57/sdk_license.rtf), obtained through the package's [license URL](https://aka.ms/WinSDKLicenseURL) |
 | Microsoft.Graphics.Win2D | 1.4.0-azunyan.25680382dd21.2 | MIT; locally built from commit 25680382dd2136779e10ea6084f0c5ba437ae288; [license](licenses/Microsoft.Graphics.Win2D/1.4.0-azunyan.25680382dd21.2/LICENSE.txt) |
 
+This Monaco prototype also bundles `monaco-editor` 0.57.0 (MIT). Its upstream
+license and third-party notices are copied from the pinned npm package to
+`Monaco/MonacoLicense.txt` and `Monaco/MonacoNotices.txt` in build and publish
+output. Keep both files with the JavaScript bundles.
+
 The files in `licenses` preserve upstream license and notice documents.
 [sources.json](licenses/sources.json) records their package versions or source
 URLs and SHA-256 hashes. Tomlyn's text comes from the exact repository commit

@@ -17,6 +17,11 @@ binary, or that all redistribution conditions have been satisfied.
 
 {{COMPONENT_TABLE}}
 
+This Monaco prototype also bundles `monaco-editor` 0.57.0 (MIT). Its upstream
+license and third-party notices are copied from the pinned npm package to
+`Monaco/MonacoLicense.txt` and `Monaco/MonacoNotices.txt` in build and publish
+output. Keep both files with the JavaScript bundles.
+
 The files in `licenses` preserve upstream license and notice documents.
 [sources.json](licenses/sources.json) records their package versions or source
 URLs and SHA-256 hashes. Tomlyn's text comes from the exact repository commit

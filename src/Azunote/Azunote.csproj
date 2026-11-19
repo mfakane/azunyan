@@ -34,6 +34,20 @@
                       LogicalName="Azunote.ExternalTools.PowerShellToolWrapper.ps1" />
   </ItemGroup>
 
+  <Target Name="RestoreMonacoEditor" Inputs="Monaco\package.json;Monaco\package-lock.json"
+          Outputs="Monaco\node_modules\.package-lock.json">
+    <Exec Command="npm ci --no-audit --no-fund" WorkingDirectory="$(MSBuildProjectDirectory)\Monaco" />
+  </Target>
+  <Target Name="BuildMonacoEditor" BeforeTargets="AssignTargetPaths" DependsOnTargets="RestoreMonacoEditor">
+    <Exec Command="npm run build" WorkingDirectory="$(MSBuildProjectDirectory)\Monaco" />
+    <ItemGroup>
+      <_MonacoAsset Include="Monaco\dist\**\*" />
+      <Content Include="@(_MonacoAsset)" Link="Monaco\%(_MonacoAsset.RecursiveDir)%(_MonacoAsset.Filename)%(_MonacoAsset.Extension)"
+               TargetPath="Monaco\%(_MonacoAsset.RecursiveDir)%(_MonacoAsset.Filename)%(_MonacoAsset.Extension)"
+               CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
   <ItemGroup>
     <!-- WinApp CLI integration: enables 'dotnet run' support for packaged apps -->
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="0.8.0" />

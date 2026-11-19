@@ -88,6 +88,7 @@ public sealed partial class MainWindow : Window, IDisposable, IMainWindowActions
             application.OpenLanguageServerLogAsync,
             application.OpenFileAtAsync);
         ViewModel.Attach(this);
+        InitializeMonaco();
         // MenuBarItem does not expose its internal flyout's Opening event.
         // Refresh synchronously on entry so the flyout's first paint is final.
         ToolsMenuItem.PointerEntered += (_, _) => _runtime.RefreshExternalToolsMenuNow();

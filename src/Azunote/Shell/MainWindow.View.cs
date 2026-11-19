@@ -93,6 +93,7 @@ public sealed partial class MainWindow
     {
         _editor.SetDocument(document);
         WatchDocumentSelection();
+        _monaco?.AttachDocument();
     }
 
     private Document? _watchedDocument;
@@ -226,6 +227,7 @@ public sealed partial class MainWindow
     private void ApplyTheme()
     {
         _editor.ColorScheme = AzunoteSystemColorScheme.Create(_rootGrid.ActualTheme);
+        _monaco?.SetTheme(_rootGrid.ActualTheme);
         ApplyWindowGroupAccentCore();
     }
 
@@ -273,7 +275,7 @@ public sealed partial class MainWindow
 
     private void Replace(TextRange range, string replacement) => _editorBuffer.Replace(range, replacement);
 
-    private void Focus() => _editor.Focus(FocusState.Programmatic);
+    private void Focus() => FocusMonaco();
 
     private void BeginUndoGroup() => _editor.BeginUndoGroup();
 
@@ -295,7 +297,7 @@ public sealed partial class MainWindow
 
     private void Select(TextRange range) => _editor.Select(range.Start, range.Length);
 
-    private void RequestCompletion() => _editor.RequestCompletion();
+    private void RequestCompletion() => _monaco?.Action("editor.action.triggerSuggest");
 
     private void ShowCompletion(CompletionResult completions) => _editor.ShowCompletion(completions);
 
@@ -339,9 +341,17 @@ public sealed partial class MainWindow
         _editor.Providers.BlockAdornment = null;
     }
 
-    private void SetFontFamily(string fontFamily) => _editor.SetFontFamily(fontFamily);
+    private void SetFontFamily(string fontFamily)
+    {
+        _editor.SetFontFamily(fontFamily);
+        _monaco?.SendSettings();
+    }
 
-    private void SetFontSize(double fontSize) => _editor.SetFontSize(fontSize);
+    private void SetFontSize(double fontSize)
+    {
+        _editor.SetFontSize(fontSize);
+        _monaco?.SendSettings();
+    }
 
     internal void SetDiagnosticLogging(IReadOnlyList<string> logging)
     {
@@ -369,14 +379,26 @@ public sealed partial class MainWindow
         _editor.TextWrapping = enabled
             ? TextWrapping.Wrap
             : TextWrapping.NoWrap;
+        _monaco?.SendSettings();
     }
 
-    private void SetTabDisplaySize(int size) => _editor.TabDisplaySize = size;
+    private void SetTabDisplaySize(int size)
+    {
+        _editor.TabDisplaySize = size;
+        _monaco?.SendSettings();
+    }
 
-    private void SetIndentSize(int? size) => _editor.IndentSize = size;
+    private void SetIndentSize(int? size)
+    {
+        _editor.IndentSize = size;
+        _monaco?.SendSettings();
+    }
 
-    private void SetIndentationInputMode(IndentationInputMode mode) =>
+    private void SetIndentationInputMode(IndentationInputMode mode)
+    {
         _editor.IndentationInputMode = mode;
+        _monaco?.SendSettings();
+    }
 
     private void ApplyEditorConfig(EditorConfigSettings settings)
     {
@@ -392,6 +414,7 @@ public sealed partial class MainWindow
             LineEndingKind.Cr => "\r",
             _ => null
         });
+        _monaco?.SendSettings();
     }
 
     private void SetPosition(LineColumn position)
@@ -725,6 +748,7 @@ public sealed partial class MainWindow
 
     private void SelectLanguageMode(string id)
     {
+        _monaco?.SetLanguage(id);
         foreach (var pair in _languageModeItems)
         {
             pair.Value.IsChecked = string.Equals(
@@ -798,6 +822,7 @@ public sealed partial class MainWindow
 
     private void DisposeView()
     {
+        _monaco?.Dispose();
         if (_uiSettings is not null)
         {
             _uiSettings.ColorValuesChanged -= OnColorValuesChanged;
@@ -1230,7 +1255,11 @@ public sealed partial class MainWindow
         internal Microsoft.UI.Dispatching.DispatcherQueue DispatcherQueue => _window.DispatcherQueue;
         internal XamlRoot? XamlRoot => _window.XamlRoot;
         internal void SetDocument(Document document) => _window.SetDocument(document);
-        internal void SetReadOnly(bool value) => _window._editor.IsReadOnly = value;
+        internal void SetReadOnly(bool value)
+        {
+            _window._editor.IsReadOnly = value;
+            _window._monaco?.SendSettings();
+        }
         internal void SetDiagnosticLogging(IReadOnlyList<string> logging) =>
             _window.SetDiagnosticLogging(logging);
 
@@ -1267,24 +1296,20 @@ public sealed partial class MainWindow
         public void MoveLines(bool down) => _window._editor.MoveLines(down);
         public void DuplicateLines(bool down) => _window._editor.DuplicateLines(down);
         public void DeleteLines() => _window._editor.DeleteLines();
-        public void AddNextOccurrence() => _window._editor.AddNextOccurrence();
+        public void AddNextOccurrence() => _window._monaco?.Action("editor.action.addSelectionToNextFindMatch");
         public void ToggleLineComment(string token) => _window._editor.ToggleLineComment(token);
         public void ToggleBlockComment(string open, string close) =>
             _window._editor.ToggleBlockComment(open, close);
         public void Select(TextRange range) => _window.Select(range);
         public void RequestCompletion() => _window.RequestCompletion();
-        public void RequestSignatureHelp() => _window._editor.RequestSignatureHelp();
+        public void RequestSignatureHelp() => _window._monaco?.Action("editor.action.triggerParameterHints");
         public void ShowCompletion(CompletionResult completions) => _window.ShowCompletion(completions);
         public Task<ExternalToolPromptInput?> PromptInlineChatAsync(
             string conversationKey,
             string title,
             string placeholder,
             bool preserveChatHistory) =>
-            _window._editor.PromptInlineChatAsync(
-                conversationKey,
-                title,
-                placeholder,
-                preserveChatHistory);
+            _window.PromptMonacoToolInputAsync();
         public void SetInlineChatProcessing(string conversationKey, bool isProcessing) =>
             _window._editor.SetInlineChatProcessing(conversationKey, isProcessing);
         public void AppendInlineChatResponse(string conversationKey, string response) =>

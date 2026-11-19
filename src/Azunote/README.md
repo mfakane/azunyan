@@ -64,6 +64,10 @@ are disabled. Duplicate windows preserve the same read-only state.
 
 ## Build and test
 
+This worktree uses WebView2 and Monaco for the document surface. See the
+[Monaco prototype guide](Monaco/README.md) for the Node.js prerequisite,
+startup commands, verification and current integration limits.
+
 For Native AOT MSIX/APPX and portable ZIP outputs, see
 [distribution scripts](../../scripts/Packaging.md).
 

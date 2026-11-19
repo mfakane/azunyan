@@ -1238,8 +1238,10 @@
             BorderThickness="0,1"
             BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
         >
-            <local:AzunyanEditorView
+            <Grid>
+                <local:AzunyanEditorView
                     x:Name="Editor"
+                    Visibility="Collapsed"
                     AllowDrop="True"
                     AcceptsReturn="True"
                     FontFamily="Consolas"
@@ -1252,6 +1254,12 @@
                     Drop="Editor_Drop"
                     AutomationProperties.Name="Document editor"
                 />
+                <WebView2 x:Name="MonacoWebView" AllowDrop="True"
+                          DragOver="Editor_DragOver" Drop="Editor_Drop"
+                          AutomationProperties.Name="Monaco document editor" />
+                <InfoBar x:Name="MonacoError" Severity="Error" IsClosable="False"
+                         Title="Monaco could not start" VerticalAlignment="Top" />
+            </Grid>
         </Border>
         <Border
             x:Name="StatusBarPanel"
