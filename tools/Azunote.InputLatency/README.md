@@ -2,7 +2,8 @@
 
 Recorded results: [2026-11-20 comparison](RESULTS-2026-11-20.md).
 Follow-up: [native stage tracing](NATIVE-TRACE-2026-11-20.md) and
-[first native optimizations](OPTIMIZATION-2026-11-20.md).
+[first native optimizations](OPTIMIZATION-2026-11-20.md), followed by
+[earlier input notification and status reuse](NOTIFICATION-2026-11-20.md).
 
 Windows-only, foreground desktop benchmark comparing the actual Azunote binaries.
 It sends Windows `SendInput` keyboard events to each editor and observes rendered
@@ -118,7 +119,8 @@ the first Canvas draw per input and reports inputs without draws (frames can be
 coalesced during bursts). `latestKey` is context, not an asserted one-to-one IME
 correlation. Queued editor commands receive their own input IDs, with time from
 key receipt to execution reported separately. Their `inputElapsedMs` starts at
-command execution; native text input's starts at the editor's TextChanged callback.
+command execution; native text input's starts at the editor's input notification
+callback (the queued early flush or the platform TextChanged fallback).
 `document-applied` precedes automation notification and provider/render work.
 
 Detailed logging adds overhead. Canvas draw completion is not presentation, and
