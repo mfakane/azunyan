@@ -28,12 +28,7 @@
                     IsItemClickEnabled="True"
                     SelectionMode="Single">
                     <ListView.ItemContainerTransitions>
-                        <TransitionCollection x:Name="CompletionRowTransitions">
-                            <AddDeleteThemeTransition />
-                            <ContentThemeTransition />
-                            <ReorderThemeTransition />
-                            <EntranceThemeTransition IsStaggeringEnabled="False" />
-                        </TransitionCollection>
+                        <TransitionCollection />
                     </ListView.ItemContainerTransitions>
                 </ListView>
                 <Border
