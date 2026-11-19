@@ -23,7 +23,8 @@ public sealed partial class AzunyanEditorView
             LogDiagnosticStage(
                 AzunyanDiagnosticCategory.Render,
                 "render-start",
-                $"input={_latestInputSequence}; selection={Document.Selection}; "
+                $"input={_latestInputSequence}; inputElapsedMs="
+                + $"{(_latestInputStarted == 0 ? 0 : System.Diagnostics.Stopwatch.GetElapsedTime(_latestInputStarted).TotalMilliseconds):F3}; selection={Document.Selection}; "
                 + $"caretCount={Document.CaretSet.Count}; wrapping={TextWrapping}");
         }
 

@@ -80,3 +80,46 @@ display response, or peak throughput. The Monaco prototype has incomplete featur
 parity and a host synchronization bridge; its results describe this implementation,
 not standalone Monaco or a fully equivalent replacement. Re-run on other machines
 and refresh rates before treating the numbers as general.
+
+## Native pipeline tracing
+
+The editor's opt-in `key`, `input`, and `render` diagnostics include monotonic
+`Stopwatch` ticks. New workload samples retain the same clock's `sentTicks` and
+`observedTicks`, allowing cross-process correlation on Windows. Use a dedicated
+native build containing the updated `AzunyanEditorView.xaml.cs` and
+`AzunyanEditorView.Rendering.cs`; the Monaco branch's visible editor does not
+exercise this native keyboard path. For example, copy those two files into a
+fresh master archive prepared above and rebuild it with the same Release flags.
+Do not modify the archived builds used for the recorded baseline.
+
+Add to that isolated build's `appdata/settings.toml`:
+
+```toml
+[debug]
+logging = ["key", "input", "render"]
+```
+
+```powershell
+dotnet build tools/Azunote.InputLatency -c Release
+pwsh tools/Azunote.InputLatency/Trace.ps1 -Executable <isolated-native-Azunote.exe> -OutputDirectory artifacts/native-trace-10k -Characters 10000
+```
+
+`Trace.ps1` retains the shared diagnostic log's newly appended slice. Use one
+logging editor instance at a time, avoid crossing midnight, and ensure other
+editor instances have detailed logging disabled. The slice is a local diagnostic
+artifact; inspect it before sharing. The log's wall-clock headers are written by
+a background writer, so they must not be used to measure event timing.
+
+`trace-summary.mjs` pairs isolated insertion/deletion samples only when exactly
+one matching native input operation occurs between send and observation. It keeps
+the first Canvas draw per input and reports inputs without draws (frames can be
+coalesced during bursts). `latestKey` is context, not an asserted one-to-one IME
+correlation. Queued editor commands receive their own input IDs, with time from
+key receipt to execution reported separately. Their `inputElapsedMs` starts at
+command execution; native text input's starts at the editor's TextChanged callback.
+`document-applied` precedes automation notification and provider/render work.
+
+Detailed logging adds overhead. Canvas draw completion is not presentation, and
+draw-to-capture includes compositor scheduling and the observer's quantization.
+Use this trace to locate stages; validate speedups with logging disabled using
+the common pixel endpoint.

@@ -1,0 +1,1576 @@
+{
+  "baseline": "938fc209b99de622809ecc192e8bb7a9ac53624a",
+  "note": "Master plus input tracing changes; Release managed; logging enabled. Mixed groups include warmup, bursts and reset keys. Isolated groups use 20 matched samples per operation.",
+  "runs": [
+    {
+      "name": "correlated-10k",
+      "metadata": {
+        "variant": "master",
+        "characters": 10058,
+        "samples": 20,
+        "processId": 94244,
+        "dpi": 96,
+        "x": 362,
+        "y": 138,
+        "pitch": 7.6875,
+        "height": 17,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T06:26:33.1732642+09:00"
+      },
+      "groups": {
+        "native-text": {
+          "keyToInputMs": {
+            "count": 129,
+            "p50": 12.015,
+            "p95": 18.194,
+            "max": 26.239
+          },
+          "documentAppliedMs": {
+            "count": 129,
+            "p50": 0.058,
+            "p95": 0.149,
+            "max": 3.247
+          },
+          "dispatchedMs": {
+            "count": 129,
+            "p50": 0.697,
+            "p95": 1.527,
+            "max": 15.052
+          },
+          "renderStartMs": {
+            "count": 129,
+            "p50": 0.294,
+            "p95": 0.757,
+            "max": 8.88
+          },
+          "renderPrepareMs": {
+            "count": 129,
+            "p50": 0.363,
+            "p95": 0.859,
+            "max": 4.887
+          },
+          "firstDrawMs": {
+            "count": 129,
+            "p50": 3.337,
+            "p95": 11.332,
+            "max": 72.11
+          },
+          "canvasQueueMs": {
+            "count": 129,
+            "p50": 1.269,
+            "p95": 6.427,
+            "max": 41.007
+          },
+          "drawMs": {
+            "count": 129,
+            "p50": 0.13,
+            "p95": 0.223,
+            "max": 0.639
+          },
+          "inputsWithoutDraw": 0
+        },
+        "key-edit": {
+          "keyToInputMs": {
+            "count": 220,
+            "p50": 0.944,
+            "p95": 1.814,
+            "max": 3.506
+          },
+          "documentAppliedMs": {
+            "count": 0
+          },
+          "dispatchedMs": {
+            "count": 0
+          },
+          "renderStartMs": {
+            "count": 220,
+            "p50": 1.01,
+            "p95": 1.67,
+            "max": 10.743
+          },
+          "renderPrepareMs": {
+            "count": 220,
+            "p50": 0.414,
+            "p95": 0.76,
+            "max": 8.682
+          },
+          "firstDrawMs": {
+            "count": 202,
+            "p50": 13.181,
+            "p95": 19.864,
+            "max": 29.078
+          },
+          "canvasQueueMs": {
+            "count": 202,
+            "p50": 9.264,
+            "p95": 16.456,
+            "max": 23.884
+          },
+          "drawMs": {
+            "count": 202,
+            "p50": 0.098,
+            "p95": 0.165,
+            "max": 8.823
+          },
+          "inputsWithoutDraw": 18
+        }
+      },
+      "isolatedGroups": {
+        "single-key": {
+          "sendToKeyMs": {
+            "count": 20,
+            "p50": 2.4971,
+            "p95": 4.3468,
+            "max": 5.4271
+          },
+          "keyToInputMs": {
+            "count": 20,
+            "p50": 12.6806,
+            "p95": 18.1827,
+            "max": 21.5644
+          },
+          "inputToDrawMs": {
+            "count": 20,
+            "p50": 4.813,
+            "p95": 10.173,
+            "max": 10.18
+          },
+          "drawToObservedMs": {
+            "count": 20,
+            "p50": 31.7231,
+            "p95": 34.7682,
+            "max": 34.9549
+          },
+          "totalMs": {
+            "count": 20,
+            "p50": 54.6238,
+            "p95": 58.6383,
+            "max": 58.6458
+          }
+        },
+        "backspace": {
+          "sendToKeyMs": {
+            "count": 20,
+            "p50": 3.0531,
+            "p95": 4.2819,
+            "max": 4.4577
+          },
+          "keyToInputMs": {
+            "count": 20,
+            "p50": 0.5374,
+            "p95": 1.3835,
+            "max": 1.5252
+          },
+          "inputToDrawMs": {
+            "count": 20,
+            "p50": 5.628,
+            "p95": 15.155,
+            "max": 16.433
+          },
+          "drawToObservedMs": {
+            "count": 20,
+            "p50": 24.405,
+            "p95": 31.7369,
+            "max": 36.3023
+          },
+          "totalMs": {
+            "count": 20,
+            "p50": 33.7815,
+            "p95": 49.9959,
+            "max": 50.1814
+          }
+        }
+      },
+      "isolated": [
+        {
+          "operation": "single-key",
+          "sample": 0,
+          "input": 15,
+          "sendToKeyMs": 2.5034,
+          "keyToInputMs": 15.2527,
+          "inputToDrawMs": 3.515,
+          "drawToObservedMs": 27.4536,
+          "totalMs": 48.7191
+        },
+        {
+          "operation": "backspace",
+          "sample": 0,
+          "input": 16,
+          "sendToKeyMs": 2.7929,
+          "keyToInputMs": 0.4841,
+          "inputToDrawMs": 9.801,
+          "drawToObservedMs": 36.3023,
+          "totalMs": 49.3716
+        },
+        {
+          "operation": "single-key",
+          "sample": 1,
+          "input": 17,
+          "sendToKeyMs": 3.3895,
+          "keyToInputMs": 12.3875,
+          "inputToDrawMs": 8.201,
+          "drawToObservedMs": 33.1052,
+          "totalMs": 57.0763
+        },
+        {
+          "operation": "backspace",
+          "sample": 1,
+          "input": 18,
+          "sendToKeyMs": 2.564,
+          "keyToInputMs": 0.8287,
+          "inputToDrawMs": 5.232,
+          "drawToObservedMs": 25.3115,
+          "totalMs": 33.9267
+        },
+        {
+          "operation": "single-key",
+          "sample": 2,
+          "input": 19,
+          "sendToKeyMs": 2.352,
+          "keyToInputMs": 12.5375,
+          "inputToDrawMs": 5.517,
+          "drawToObservedMs": 34.7682,
+          "totalMs": 55.1651
+        },
+        {
+          "operation": "backspace",
+          "sample": 2,
+          "input": 20,
+          "sendToKeyMs": 4.4577,
+          "keyToInputMs": 0.7231,
+          "inputToDrawMs": 5.987,
+          "drawToObservedMs": 22.4215,
+          "totalMs": 33.4313
+        },
+        {
+          "operation": "single-key",
+          "sample": 3,
+          "input": 21,
+          "sendToKeyMs": 2.665,
+          "keyToInputMs": 12.6608,
+          "inputToDrawMs": 4.317,
+          "drawToObservedMs": 31.4839,
+          "totalMs": 51.1243
+        },
+        {
+          "operation": "backspace",
+          "sample": 3,
+          "input": 22,
+          "sendToKeyMs": 4.2819,
+          "keyToInputMs": 0.4055,
+          "inputToDrawMs": 5.598,
+          "drawToObservedMs": 23.2481,
+          "totalMs": 33.526
+        },
+        {
+          "operation": "single-key",
+          "sample": 4,
+          "input": 23,
+          "sendToKeyMs": 4.3468,
+          "keyToInputMs": 14.1968,
+          "inputToDrawMs": 5.571,
+          "drawToObservedMs": 34.5376,
+          "totalMs": 58.6458
+        },
+        {
+          "operation": "backspace",
+          "sample": 4,
+          "input": 24,
+          "sendToKeyMs": 2.5831,
+          "keyToInputMs": 0.7214,
+          "inputToDrawMs": 9.371,
+          "drawToObservedMs": 21.1385,
+          "totalMs": 33.8084
+        },
+        {
+          "operation": "single-key",
+          "sample": 5,
+          "input": 25,
+          "sendToKeyMs": 4.2903,
+          "keyToInputMs": 16.6493,
+          "inputToDrawMs": 5.864,
+          "drawToObservedMs": 31.3796,
+          "totalMs": 58.1792
+        },
+        {
+          "operation": "backspace",
+          "sample": 5,
+          "input": 26,
+          "sendToKeyMs": 4.1783,
+          "keyToInputMs": 0.4377,
+          "inputToDrawMs": 4.992,
+          "drawToObservedMs": 24.4556,
+          "totalMs": 34.0541
+        },
+        {
+          "operation": "single-key",
+          "sample": 6,
+          "input": 27,
+          "sendToKeyMs": 2.2812,
+          "keyToInputMs": 21.5644,
+          "inputToDrawMs": 4.03,
+          "drawToObservedMs": 21.3337,
+          "totalMs": 49.1887
+        },
+        {
+          "operation": "backspace",
+          "sample": 6,
+          "input": 28,
+          "sendToKeyMs": 4.0528,
+          "keyToInputMs": 0.4378,
+          "inputToDrawMs": 5.59,
+          "drawToObservedMs": 22.8693,
+          "totalMs": 32.9411
+        },
+        {
+          "operation": "single-key",
+          "sample": 7,
+          "input": 29,
+          "sendToKeyMs": 2.3488,
+          "keyToInputMs": 13.2829,
+          "inputToDrawMs": 2.994,
+          "drawToObservedMs": 28.0164,
+          "totalMs": 46.6374
+        },
+        {
+          "operation": "backspace",
+          "sample": 7,
+          "input": 30,
+          "sendToKeyMs": 3.183,
+          "keyToInputMs": 0.5374,
+          "inputToDrawMs": 10.064,
+          "drawToObservedMs": 19.705,
+          "totalMs": 33.4807
+        },
+        {
+          "operation": "single-key",
+          "sample": 8,
+          "input": 31,
+          "sendToKeyMs": 2.4532,
+          "keyToInputMs": 10.1423,
+          "inputToDrawMs": 10.173,
+          "drawToObservedMs": 34.2962,
+          "totalMs": 57.0616
+        },
+        {
+          "operation": "backspace",
+          "sample": 8,
+          "input": 32,
+          "sendToKeyMs": 3.7728,
+          "keyToInputMs": 0.4754,
+          "inputToDrawMs": 5.73,
+          "drawToObservedMs": 24.7001,
+          "totalMs": 34.6721
+        },
+        {
+          "operation": "single-key",
+          "sample": 9,
+          "input": 33,
+          "sendToKeyMs": 3.4474,
+          "keyToInputMs": 13.6129,
+          "inputToDrawMs": 7.067,
+          "drawToObservedMs": 34.5128,
+          "totalMs": 58.6383
+        },
+        {
+          "operation": "backspace",
+          "sample": 9,
+          "input": 34,
+          "sendToKeyMs": 3.4627,
+          "keyToInputMs": 1.0727,
+          "inputToDrawMs": 5.23,
+          "drawToObservedMs": 24.4163,
+          "totalMs": 34.1752
+        },
+        {
+          "operation": "single-key",
+          "sample": 10,
+          "input": 35,
+          "sendToKeyMs": 2.2393,
+          "keyToInputMs": 13.2385,
+          "inputToDrawMs": 3.012,
+          "drawToObservedMs": 34.6309,
+          "totalMs": 53.1178
+        },
+        {
+          "operation": "backspace",
+          "sample": 10,
+          "input": 36,
+          "sendToKeyMs": 3.2757,
+          "keyToInputMs": 0.4957,
+          "inputToDrawMs": 4.958,
+          "drawToObservedMs": 24.5132,
+          "totalMs": 33.2377
+        },
+        {
+          "operation": "single-key",
+          "sample": 11,
+          "input": 37,
+          "sendToKeyMs": 2.4971,
+          "keyToInputMs": 11.308,
+          "inputToDrawMs": 8.773,
+          "drawToObservedMs": 34.1915,
+          "totalMs": 56.7665
+        },
+        {
+          "operation": "backspace",
+          "sample": 11,
+          "input": 38,
+          "sendToKeyMs": 2.4468,
+          "keyToInputMs": 0.9603,
+          "inputToDrawMs": 5.628,
+          "drawToObservedMs": 24.405,
+          "totalMs": 33.4352
+        },
+        {
+          "operation": "single-key",
+          "sample": 12,
+          "input": 39,
+          "sendToKeyMs": 5.4271,
+          "keyToInputMs": 18.1827,
+          "inputToDrawMs": 3.774,
+          "drawToObservedMs": 27.4717,
+          "totalMs": 54.8492
+        },
+        {
+          "operation": "backspace",
+          "sample": 12,
+          "input": 40,
+          "sendToKeyMs": 3.0531,
+          "keyToInputMs": 0.9894,
+          "inputToDrawMs": 16.433,
+          "drawToObservedMs": 29.7082,
+          "totalMs": 50.1814
+        },
+        {
+          "operation": "single-key",
+          "sample": 13,
+          "input": 41,
+          "sendToKeyMs": 2.384,
+          "keyToInputMs": 12.459,
+          "inputToDrawMs": 4.813,
+          "drawToObservedMs": 31.7231,
+          "totalMs": 51.3746
+        },
+        {
+          "operation": "backspace",
+          "sample": 13,
+          "input": 42,
+          "sendToKeyMs": 2.2291,
+          "keyToInputMs": 1.5252,
+          "inputToDrawMs": 5.772,
+          "drawToObservedMs": 24.763,
+          "totalMs": 34.2731
+        },
+        {
+          "operation": "single-key",
+          "sample": 14,
+          "input": 43,
+          "sendToKeyMs": 2.6911,
+          "keyToInputMs": 10.6504,
+          "inputToDrawMs": 7.651,
+          "drawToObservedMs": 33.9387,
+          "totalMs": 54.9264
+        },
+        {
+          "operation": "backspace",
+          "sample": 14,
+          "input": 44,
+          "sendToKeyMs": 3.8638,
+          "keyToInputMs": 0.4306,
+          "inputToDrawMs": 8.863,
+          "drawToObservedMs": 20.5752,
+          "totalMs": 33.7253
+        },
+        {
+          "operation": "single-key",
+          "sample": 15,
+          "input": 45,
+          "sendToKeyMs": 2.0283,
+          "keyToInputMs": 13.949,
+          "inputToDrawMs": 4.296,
+          "drawToObservedMs": 34.3594,
+          "totalMs": 54.6238
+        },
+        {
+          "operation": "backspace",
+          "sample": 15,
+          "input": 46,
+          "sendToKeyMs": 4.2301,
+          "keyToInputMs": 0.4647,
+          "inputToDrawMs": 5.381,
+          "drawToObservedMs": 23.712,
+          "totalMs": 33.7815
+        },
+        {
+          "operation": "single-key",
+          "sample": 16,
+          "input": 47,
+          "sendToKeyMs": 2.1784,
+          "keyToInputMs": 9.1608,
+          "inputToDrawMs": 10.18,
+          "drawToObservedMs": 34.9549,
+          "totalMs": 56.4719
+        },
+        {
+          "operation": "backspace",
+          "sample": 16,
+          "input": 48,
+          "sendToKeyMs": 2.6581,
+          "keyToInputMs": 1.3835,
+          "inputToDrawMs": 5.205,
+          "drawToObservedMs": 23.788,
+          "totalMs": 33.0255
+        },
+        {
+          "operation": "single-key",
+          "sample": 17,
+          "input": 49,
+          "sendToKeyMs": 2.3456,
+          "keyToInputMs": 15.0429,
+          "inputToDrawMs": 6.605,
+          "drawToObservedMs": 22.3681,
+          "totalMs": 46.3545
+        },
+        {
+          "operation": "backspace",
+          "sample": 17,
+          "input": 50,
+          "sendToKeyMs": 2.3011,
+          "keyToInputMs": 0.8091,
+          "inputToDrawMs": 15.155,
+          "drawToObservedMs": 31.7369,
+          "totalMs": 49.9959
+        },
+        {
+          "operation": "single-key",
+          "sample": 18,
+          "input": 51,
+          "sendToKeyMs": 3.8647,
+          "keyToInputMs": 11.2236,
+          "inputToDrawMs": 4.348,
+          "drawToObservedMs": 31.5057,
+          "totalMs": 50.9387
+        },
+        {
+          "operation": "backspace",
+          "sample": 18,
+          "input": 52,
+          "sendToKeyMs": 2.2438,
+          "keyToInputMs": 0.5622,
+          "inputToDrawMs": 4.629,
+          "drawToObservedMs": 25.9325,
+          "totalMs": 33.3616
+        },
+        {
+          "operation": "single-key",
+          "sample": 19,
+          "input": 53,
+          "sendToKeyMs": 2.6453,
+          "keyToInputMs": 12.6806,
+          "inputToDrawMs": 4.151,
+          "drawToObservedMs": 29.5122,
+          "totalMs": 48.9835
+        },
+        {
+          "operation": "backspace",
+          "sample": 19,
+          "input": 54,
+          "sendToKeyMs": 2.5711,
+          "keyToInputMs": 0.4225,
+          "inputToDrawMs": 7.502,
+          "drawToObservedMs": 23.3451,
+          "totalMs": 33.8326
+        }
+      ]
+    },
+    {
+      "name": "correlated-1m",
+      "metadata": {
+        "variant": "master",
+        "characters": 1000082,
+        "samples": 20,
+        "processId": 100464,
+        "dpi": 96,
+        "x": 378,
+        "y": 138,
+        "pitch": 7.6875,
+        "height": 17,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T06:25:57.1959654+09:00"
+      },
+      "groups": {
+        "native-text": {
+          "keyToInputMs": {
+            "count": 127,
+            "p50": 17.422,
+            "p95": 28.315,
+            "max": 45.233
+          },
+          "documentAppliedMs": {
+            "count": 127,
+            "p50": 0.077,
+            "p95": 0.294,
+            "max": 2.772
+          },
+          "dispatchedMs": {
+            "count": 127,
+            "p50": 21.257,
+            "p95": 28.877,
+            "max": 61.343
+          },
+          "renderStartMs": {
+            "count": 127,
+            "p50": 20.495,
+            "p95": 28.317,
+            "max": 60.282
+          },
+          "renderPrepareMs": {
+            "count": 127,
+            "p50": 0.49,
+            "p95": 1.094,
+            "max": 5.25
+          },
+          "firstDrawMs": {
+            "count": 66,
+            "p50": 30.247,
+            "p95": 327.349,
+            "max": 397.072
+          },
+          "canvasQueueMs": {
+            "count": 66,
+            "p50": 1.268,
+            "p95": 242.872,
+            "max": 316.028
+          },
+          "drawMs": {
+            "count": 66,
+            "p50": 0.137,
+            "p95": 0.231,
+            "max": 0.245
+          },
+          "inputsWithoutDraw": 61
+        },
+        "key-edit": {
+          "keyToInputMs": {
+            "count": 220,
+            "p50": 0.394,
+            "p95": 3.546,
+            "max": 7.871
+          },
+          "documentAppliedMs": {
+            "count": 0
+          },
+          "dispatchedMs": {
+            "count": 0
+          },
+          "renderStartMs": {
+            "count": 220,
+            "p50": 25.455,
+            "p95": 36.864,
+            "max": 57.026
+          },
+          "renderPrepareMs": {
+            "count": 220,
+            "p50": 0.404,
+            "p95": 0.76,
+            "max": 5.882
+          },
+          "firstDrawMs": {
+            "count": 35,
+            "p50": 33.569,
+            "p95": 522.702,
+            "max": 549.061
+          },
+          "canvasQueueMs": {
+            "count": 35,
+            "p50": 4.114,
+            "p95": 417.2,
+            "max": 455.662
+          },
+          "drawMs": {
+            "count": 35,
+            "p50": 0.104,
+            "p95": 0.195,
+            "max": 0.462
+          },
+          "inputsWithoutDraw": 185
+        }
+      },
+      "isolatedGroups": {
+        "single-key": {
+          "sendToKeyMs": {
+            "count": 20,
+            "p50": 3.1077,
+            "p95": 4.4583,
+            "max": 4.9551
+          },
+          "keyToInputMs": {
+            "count": 20,
+            "p50": 15.0171,
+            "p95": 18.1952,
+            "max": 20.3604
+          },
+          "inputToDrawMs": {
+            "count": 20,
+            "p50": 29.341,
+            "p95": 32.349,
+            "max": 32.962
+          },
+          "drawToObservedMs": {
+            "count": 20,
+            "p50": 24.888,
+            "p95": 35.0301,
+            "max": 35.8412
+          },
+          "totalMs": {
+            "count": 20,
+            "p50": 72.9182,
+            "p95": 82.1543,
+            "max": 84.8189
+          }
+        },
+        "backspace": {
+          "sendToKeyMs": {
+            "count": 20,
+            "p50": 2.744,
+            "p95": 3.8149,
+            "max": 5.9466
+          },
+          "keyToInputMs": {
+            "count": 20,
+            "p50": 0.7277,
+            "p95": 1.336,
+            "max": 1.4459
+          },
+          "inputToDrawMs": {
+            "count": 20,
+            "p50": 30.266,
+            "p95": 34.867,
+            "max": 35.568
+          },
+          "drawToObservedMs": {
+            "count": 20,
+            "p50": 32.1552,
+            "p95": 35.3048,
+            "max": 36.3288
+          },
+          "totalMs": {
+            "count": 20,
+            "p50": 66.8895,
+            "p95": 68.8578,
+            "max": 69.7574
+          }
+        }
+      },
+      "isolated": [
+        {
+          "operation": "single-key",
+          "sample": 0,
+          "input": 15,
+          "sendToKeyMs": 4.2128,
+          "keyToInputMs": 14.1529,
+          "inputToDrawMs": 32.962,
+          "drawToObservedMs": 29.7247,
+          "totalMs": 81.0434
+        },
+        {
+          "operation": "backspace",
+          "sample": 0,
+          "input": 16,
+          "sendToKeyMs": 2.827,
+          "keyToInputMs": 0.3193,
+          "inputToDrawMs": 29.163,
+          "drawToObservedMs": 33.9763,
+          "totalMs": 66.2779
+        },
+        {
+          "operation": "single-key",
+          "sample": 1,
+          "input": 17,
+          "sendToKeyMs": 3.683,
+          "keyToInputMs": 16.7614,
+          "inputToDrawMs": 30.17,
+          "drawToObservedMs": 23.6824,
+          "totalMs": 74.2862
+        },
+        {
+          "operation": "backspace",
+          "sample": 1,
+          "input": 18,
+          "sendToKeyMs": 2.566,
+          "keyToInputMs": 0.4683,
+          "inputToDrawMs": 31.063,
+          "drawToObservedMs": 33.513,
+          "totalMs": 67.6042
+        },
+        {
+          "operation": "single-key",
+          "sample": 2,
+          "input": 19,
+          "sendToKeyMs": 2.7812,
+          "keyToInputMs": 16.6936,
+          "inputToDrawMs": 28.471,
+          "drawToObservedMs": 22.7781,
+          "totalMs": 70.7069
+        },
+        {
+          "operation": "backspace",
+          "sample": 2,
+          "input": 20,
+          "sendToKeyMs": 3.5553,
+          "keyToInputMs": 0.4041,
+          "inputToDrawMs": 33.865,
+          "drawToObservedMs": 28.8579,
+          "totalMs": 66.6695
+        },
+        {
+          "operation": "single-key",
+          "sample": 3,
+          "input": 21,
+          "sendToKeyMs": 3.6632,
+          "keyToInputMs": 15.4488,
+          "inputToDrawMs": 28.326,
+          "drawToObservedMs": 21.8289,
+          "totalMs": 69.2389
+        },
+        {
+          "operation": "backspace",
+          "sample": 3,
+          "input": 22,
+          "sendToKeyMs": 5.9466,
+          "keyToInputMs": 1.1026,
+          "inputToDrawMs": 28.031,
+          "drawToObservedMs": 34.6866,
+          "totalMs": 69.7574
+        },
+        {
+          "operation": "single-key",
+          "sample": 4,
+          "input": 23,
+          "sendToKeyMs": 2.1322,
+          "keyToInputMs": 14.5786,
+          "inputToDrawMs": 27.499,
+          "drawToObservedMs": 31.624,
+          "totalMs": 75.8253
+        },
+        {
+          "operation": "backspace",
+          "sample": 4,
+          "input": 24,
+          "sendToKeyMs": 2.2694,
+          "keyToInputMs": 0.6656,
+          "inputToDrawMs": 31.297,
+          "drawToObservedMs": 32.5635,
+          "totalMs": 66.7955
+        },
+        {
+          "operation": "single-key",
+          "sample": 5,
+          "input": 25,
+          "sendToKeyMs": 3.6031,
+          "keyToInputMs": 16.6131,
+          "inputToDrawMs": 26.369,
+          "drawToObservedMs": 29.1389,
+          "totalMs": 75.7163
+        },
+        {
+          "operation": "backspace",
+          "sample": 5,
+          "input": 26,
+          "sendToKeyMs": 3.1534,
+          "keyToInputMs": 0.7277,
+          "inputToDrawMs": 33.569,
+          "drawToObservedMs": 29.4925,
+          "totalMs": 66.936
+        },
+        {
+          "operation": "single-key",
+          "sample": 6,
+          "input": 27,
+          "sendToKeyMs": 2.4568,
+          "keyToInputMs": 14.8482,
+          "inputToDrawMs": 29.935,
+          "drawToObservedMs": 34.4811,
+          "totalMs": 81.7124
+        },
+        {
+          "operation": "backspace",
+          "sample": 6,
+          "input": 28,
+          "sendToKeyMs": 3.8149,
+          "keyToInputMs": 0.4453,
+          "inputToDrawMs": 30.213,
+          "drawToObservedMs": 33.1172,
+          "totalMs": 67.5848
+        },
+        {
+          "operation": "single-key",
+          "sample": 7,
+          "input": 29,
+          "sendToKeyMs": 2.5655,
+          "keyToInputMs": 18.1952,
+          "inputToDrawMs": 27.996,
+          "drawToObservedMs": 29.6733,
+          "totalMs": 78.4242
+        },
+        {
+          "operation": "backspace",
+          "sample": 7,
+          "input": 30,
+          "sendToKeyMs": 2.7473,
+          "keyToInputMs": 0.4451,
+          "inputToDrawMs": 28.539,
+          "drawToObservedMs": 35.3048,
+          "totalMs": 67.0309
+        },
+        {
+          "operation": "single-key",
+          "sample": 8,
+          "input": 31,
+          "sendToKeyMs": 3.1077,
+          "keyToInputMs": 17.2497,
+          "inputToDrawMs": 28.999,
+          "drawToObservedMs": 20.7051,
+          "totalMs": 70.0462
+        },
+        {
+          "operation": "backspace",
+          "sample": 8,
+          "input": 32,
+          "sendToKeyMs": 2.6419,
+          "keyToInputMs": 0.571,
+          "inputToDrawMs": 34.138,
+          "drawToObservedMs": 29.4813,
+          "totalMs": 66.8265
+        },
+        {
+          "operation": "single-key",
+          "sample": 9,
+          "input": 33,
+          "sendToKeyMs": 4.4583,
+          "keyToInputMs": 12.9446,
+          "inputToDrawMs": 31.165,
+          "drawToObservedMs": 28.5872,
+          "totalMs": 77.1464
+        },
+        {
+          "operation": "backspace",
+          "sample": 9,
+          "input": 34,
+          "sendToKeyMs": 3.6987,
+          "keyToInputMs": 1.336,
+          "inputToDrawMs": 34.867,
+          "drawToObservedMs": 27.9244,
+          "totalMs": 67.8158
+        },
+        {
+          "operation": "single-key",
+          "sample": 10,
+          "input": 35,
+          "sendToKeyMs": 2.1065,
+          "keyToInputMs": 13.1197,
+          "inputToDrawMs": 30.291,
+          "drawToObservedMs": 24.888,
+          "totalMs": 70.4005
+        },
+        {
+          "operation": "backspace",
+          "sample": 10,
+          "input": 36,
+          "sendToKeyMs": 2.6392,
+          "keyToInputMs": 0.9513,
+          "inputToDrawMs": 31.618,
+          "drawToObservedMs": 31.681,
+          "totalMs": 66.8829
+        },
+        {
+          "operation": "single-key",
+          "sample": 11,
+          "input": 37,
+          "sendToKeyMs": 3.5723,
+          "keyToInputMs": 14.0532,
+          "inputToDrawMs": 30.247,
+          "drawToObservedMs": 24.8013,
+          "totalMs": 72.6652
+        },
+        {
+          "operation": "backspace",
+          "sample": 11,
+          "input": 38,
+          "sendToKeyMs": 2.6235,
+          "keyToInputMs": 0.7987,
+          "inputToDrawMs": 35.568,
+          "drawToObservedMs": 27.9086,
+          "totalMs": 66.8895
+        },
+        {
+          "operation": "single-key",
+          "sample": 12,
+          "input": 39,
+          "sendToKeyMs": 2.0535,
+          "keyToInputMs": 16.4497,
+          "inputToDrawMs": 27.439,
+          "drawToObservedMs": 24.9295,
+          "totalMs": 70.8612
+        },
+        {
+          "operation": "backspace",
+          "sample": 12,
+          "input": 40,
+          "sendToKeyMs": 3.5217,
+          "keyToInputMs": 1.2424,
+          "inputToDrawMs": 29.738,
+          "drawToObservedMs": 32.1552,
+          "totalMs": 66.6474
+        },
+        {
+          "operation": "single-key",
+          "sample": 13,
+          "input": 41,
+          "sendToKeyMs": 4.9551,
+          "keyToInputMs": 14.7339,
+          "inputToDrawMs": 30.114,
+          "drawToObservedMs": 35.0301,
+          "totalMs": 84.8189
+        },
+        {
+          "operation": "backspace",
+          "sample": 13,
+          "input": 42,
+          "sendToKeyMs": 2.1482,
+          "keyToInputMs": 1.0326,
+          "inputToDrawMs": 29.482,
+          "drawToObservedMs": 35.0693,
+          "totalMs": 67.7256
+        },
+        {
+          "operation": "single-key",
+          "sample": 14,
+          "input": 43,
+          "sendToKeyMs": 2.3733,
+          "keyToInputMs": 20.3604,
+          "inputToDrawMs": 29.341,
+          "drawToObservedMs": 20.316,
+          "totalMs": 72.3794
+        },
+        {
+          "operation": "backspace",
+          "sample": 14,
+          "input": 44,
+          "sendToKeyMs": 2.9213,
+          "keyToInputMs": 1.1418,
+          "inputToDrawMs": 33.881,
+          "drawToObservedMs": 30.9218,
+          "totalMs": 68.8578
+        },
+        {
+          "operation": "single-key",
+          "sample": 15,
+          "input": 45,
+          "sendToKeyMs": 3.6323,
+          "keyToInputMs": 12.0212,
+          "inputToDrawMs": 27.337,
+          "drawToObservedMs": 24.4266,
+          "totalMs": 67.4084
+        },
+        {
+          "operation": "backspace",
+          "sample": 15,
+          "input": 46,
+          "sendToKeyMs": 2.744,
+          "keyToInputMs": 0.5849,
+          "inputToDrawMs": 30.266,
+          "drawToObservedMs": 33.1912,
+          "totalMs": 66.7782
+        },
+        {
+          "operation": "single-key",
+          "sample": 16,
+          "input": 47,
+          "sendToKeyMs": 2.1945,
+          "keyToInputMs": 16.3316,
+          "inputToDrawMs": 32.349,
+          "drawToObservedMs": 22.0516,
+          "totalMs": 72.9182
+        },
+        {
+          "operation": "backspace",
+          "sample": 16,
+          "input": 48,
+          "sendToKeyMs": 2.6089,
+          "keyToInputMs": 0.4818,
+          "inputToDrawMs": 28.551,
+          "drawToObservedMs": 34.9058,
+          "totalMs": 66.5397
+        },
+        {
+          "operation": "single-key",
+          "sample": 17,
+          "input": 49,
+          "sendToKeyMs": 3.1499,
+          "keyToInputMs": 15.0171,
+          "inputToDrawMs": 29.993,
+          "drawToObservedMs": 29.8133,
+          "totalMs": 77.9648
+        },
+        {
+          "operation": "backspace",
+          "sample": 17,
+          "input": 50,
+          "sendToKeyMs": 2.6943,
+          "keyToInputMs": 1.4459,
+          "inputToDrawMs": 33.445,
+          "drawToObservedMs": 29.4898,
+          "totalMs": 67.0681
+        },
+        {
+          "operation": "single-key",
+          "sample": 18,
+          "input": 51,
+          "sendToKeyMs": 3.0528,
+          "keyToInputMs": 17.1518,
+          "inputToDrawMs": 27.815,
+          "drawToObservedMs": 19.9908,
+          "totalMs": 67.9996
+        },
+        {
+          "operation": "backspace",
+          "sample": 18,
+          "input": 52,
+          "sendToKeyMs": 2.517,
+          "keyToInputMs": 1.2202,
+          "inputToDrawMs": 27.562,
+          "drawToObservedMs": 36.3288,
+          "totalMs": 67.6201
+        },
+        {
+          "operation": "single-key",
+          "sample": 19,
+          "input": 53,
+          "sendToKeyMs": 3.1329,
+          "keyToInputMs": 12.0571,
+          "inputToDrawMs": 31.133,
+          "drawToObservedMs": 35.8412,
+          "totalMs": 82.1543
+        },
+        {
+          "operation": "backspace",
+          "sample": 19,
+          "input": 54,
+          "sendToKeyMs": 3.6483,
+          "keyToInputMs": 1.1565,
+          "inputToDrawMs": 29.873,
+          "drawToObservedMs": 31.7236,
+          "totalMs": 66.3709
+        }
+      ]
+    },
+    {
+      "name": "detailed-1m",
+      "metadata": {
+        "variant": "master",
+        "characters": 1000082,
+        "samples": 10,
+        "processId": 74896,
+        "dpi": 96,
+        "x": 378,
+        "y": 138,
+        "pitch": 7.6875,
+        "height": 17,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T06:28:19.6223146+09:00"
+      },
+      "groups": {
+        "native-text": {
+          "keyToInputMs": {
+            "count": 113,
+            "p50": 17.377,
+            "p95": 28.677,
+            "max": 42.404
+          },
+          "documentAppliedMs": {
+            "count": 113,
+            "p50": 0.078,
+            "p95": 0.205,
+            "max": 2.897
+          },
+          "windowCheckedMs": {
+            "count": 113,
+            "p50": 22.037,
+            "p95": 32.143,
+            "max": 61.584
+          },
+          "automationNotifiedMs": {
+            "count": 113,
+            "p50": 22.058,
+            "p95": 32.165,
+            "max": 61.624
+          },
+          "dispatchedMs": {
+            "count": 113,
+            "p50": 22.939,
+            "p95": 35.177,
+            "max": 62.525
+          },
+          "renderStartMs": {
+            "count": 113,
+            "p50": 22.081,
+            "p95": 32.187,
+            "max": 61.676
+          },
+          "renderPrepareMs": {
+            "count": 113,
+            "p50": 0.566,
+            "p95": 4.268,
+            "max": 6.627
+          },
+          "firstDrawMs": {
+            "count": 59,
+            "p50": 34.953,
+            "p95": 332.855,
+            "max": 357.846
+          },
+          "canvasQueueMs": {
+            "count": 59,
+            "p50": 1.555,
+            "p95": 245.411,
+            "max": 266.693
+          },
+          "drawMs": {
+            "count": 59,
+            "p50": 0.132,
+            "p95": 0.222,
+            "max": 0.298
+          },
+          "inputsWithoutDraw": 54
+        },
+        "key-edit": {
+          "keyToInputMs": {
+            "count": 210,
+            "p50": 0.389,
+            "p95": 3.589,
+            "max": 12.001
+          },
+          "documentAppliedMs": {
+            "count": 0
+          },
+          "windowCheckedMs": {
+            "count": 0
+          },
+          "automationNotifiedMs": {
+            "count": 0
+          },
+          "dispatchedMs": {
+            "count": 0
+          },
+          "renderStartMs": {
+            "count": 210,
+            "p50": 25.305,
+            "p95": 37.255,
+            "max": 60.636
+          },
+          "renderPrepareMs": {
+            "count": 210,
+            "p50": 0.403,
+            "p95": 0.755,
+            "max": 7.919
+          },
+          "firstDrawMs": {
+            "count": 25,
+            "p50": 33.419,
+            "p95": 548.388,
+            "max": 553.666
+          },
+          "canvasQueueMs": {
+            "count": 25,
+            "p50": 4.566,
+            "p95": 449.035,
+            "max": 452.18
+          },
+          "drawMs": {
+            "count": 25,
+            "p50": 0.121,
+            "p95": 0.269,
+            "max": 0.833
+          },
+          "inputsWithoutDraw": 185
+        }
+      },
+      "isolatedGroups": {
+        "single-key": {
+          "sendToKeyMs": {
+            "count": 10,
+            "p50": 2.6884,
+            "p95": 3.2924,
+            "max": 3.2924
+          },
+          "keyToInputMs": {
+            "count": 10,
+            "p50": 16.3712,
+            "p95": 18.6317,
+            "max": 18.6317
+          },
+          "inputToDrawMs": {
+            "count": 10,
+            "p50": 32.261,
+            "p95": 38.937,
+            "max": 38.937
+          },
+          "drawToObservedMs": {
+            "count": 10,
+            "p50": 26.6044,
+            "p95": 36.3121,
+            "max": 36.3121
+          },
+          "totalMs": {
+            "count": 10,
+            "p50": 77.1986,
+            "p95": 91.2254,
+            "max": 91.2254
+          }
+        },
+        "backspace": {
+          "sendToKeyMs": {
+            "count": 10,
+            "p50": 2.7937,
+            "p95": 4.2644,
+            "max": 4.2644
+          },
+          "keyToInputMs": {
+            "count": 10,
+            "p50": 0.646,
+            "p95": 1.1459,
+            "max": 1.1459
+          },
+          "inputToDrawMs": {
+            "count": 10,
+            "p50": 29.427,
+            "p95": 33.419,
+            "max": 33.419
+          },
+          "drawToObservedMs": {
+            "count": 10,
+            "p50": 31.7293,
+            "p95": 35.2122,
+            "max": 35.2122
+          },
+          "totalMs": {
+            "count": 10,
+            "p50": 66.7337,
+            "p95": 68.3567,
+            "max": 68.3567
+          }
+        }
+      },
+      "isolated": [
+        {
+          "operation": "single-key",
+          "sample": 0,
+          "input": 15,
+          "sendToKeyMs": 3.2064,
+          "keyToInputMs": 16.6438,
+          "inputToDrawMs": 34.141,
+          "drawToObservedMs": 26.9059,
+          "totalMs": 80.8934
+        },
+        {
+          "operation": "backspace",
+          "sample": 0,
+          "input": 16,
+          "sendToKeyMs": 3.1369,
+          "keyToInputMs": 0.3653,
+          "inputToDrawMs": 32.854,
+          "drawToObservedMs": 30.3254,
+          "totalMs": 66.6802
+        },
+        {
+          "operation": "single-key",
+          "sample": 1,
+          "input": 17,
+          "sendToKeyMs": 2.678,
+          "keyToInputMs": 12.2185,
+          "inputToDrawMs": 31.599,
+          "drawToObservedMs": 26.6044,
+          "totalMs": 73.097
+        },
+        {
+          "operation": "backspace",
+          "sample": 1,
+          "input": 18,
+          "sendToKeyMs": 4.2644,
+          "keyToInputMs": 0.5394,
+          "inputToDrawMs": 33.419,
+          "drawToObservedMs": 28.8344,
+          "totalMs": 67.0543
+        },
+        {
+          "operation": "single-key",
+          "sample": 2,
+          "input": 19,
+          "sendToKeyMs": 2.6884,
+          "keyToInputMs": 16.3712,
+          "inputToDrawMs": 28.075,
+          "drawToObservedMs": 23.6287,
+          "totalMs": 70.7579
+        },
+        {
+          "operation": "backspace",
+          "sample": 2,
+          "input": 20,
+          "sendToKeyMs": 3.0388,
+          "keyToInputMs": 1.1042,
+          "inputToDrawMs": 29.107,
+          "drawToObservedMs": 33.3195,
+          "totalMs": 66.5497
+        },
+        {
+          "operation": "single-key",
+          "sample": 3,
+          "input": 21,
+          "sendToKeyMs": 3.0625,
+          "keyToInputMs": 17.249,
+          "inputToDrawMs": 31.128,
+          "drawToObservedMs": 32.7208,
+          "totalMs": 84.1523
+        },
+        {
+          "operation": "backspace",
+          "sample": 3,
+          "input": 22,
+          "sendToKeyMs": 2.2233,
+          "keyToInputMs": 0.9968,
+          "inputToDrawMs": 29.427,
+          "drawToObservedMs": 34.0893,
+          "totalMs": 66.7337
+        },
+        {
+          "operation": "single-key",
+          "sample": 4,
+          "input": 23,
+          "sendToKeyMs": 2.5633,
+          "keyToInputMs": 17.9577,
+          "inputToDrawMs": 34.953,
+          "drawToObservedMs": 21.7334,
+          "totalMs": 77.1986
+        },
+        {
+          "operation": "backspace",
+          "sample": 4,
+          "input": 24,
+          "sendToKeyMs": 2.7937,
+          "keyToInputMs": 0.3605,
+          "inputToDrawMs": 28.31,
+          "drawToObservedMs": 35.1038,
+          "totalMs": 66.5594
+        },
+        {
+          "operation": "single-key",
+          "sample": 5,
+          "input": 25,
+          "sendToKeyMs": 2.737,
+          "keyToInputMs": 15.2518,
+          "inputToDrawMs": 36.703,
+          "drawToObservedMs": 21.1543,
+          "totalMs": 75.8315
+        },
+        {
+          "operation": "backspace",
+          "sample": 5,
+          "input": 26,
+          "sendToKeyMs": 4.2563,
+          "keyToInputMs": 0.867,
+          "inputToDrawMs": 30.013,
+          "drawToObservedMs": 31.7293,
+          "totalMs": 66.8592
+        },
+        {
+          "operation": "single-key",
+          "sample": 6,
+          "input": 27,
+          "sendToKeyMs": 2.6287,
+          "keyToInputMs": 18.6317,
+          "inputToDrawMs": 32.261,
+          "drawToObservedMs": 28.2937,
+          "totalMs": 81.8056
+        },
+        {
+          "operation": "backspace",
+          "sample": 6,
+          "input": 28,
+          "sendToKeyMs": 2.5568,
+          "keyToInputMs": 0.8911,
+          "inputToDrawMs": 28.781,
+          "drawToObservedMs": 35.2122,
+          "totalMs": 67.4339
+        },
+        {
+          "operation": "single-key",
+          "sample": 7,
+          "input": 29,
+          "sendToKeyMs": 2.1686,
+          "keyToInputMs": 11.488,
+          "inputToDrawMs": 36.956,
+          "drawToObservedMs": 28.7535,
+          "totalMs": 79.3433
+        },
+        {
+          "operation": "backspace",
+          "sample": 7,
+          "input": 30,
+          "sendToKeyMs": 2.6597,
+          "keyToInputMs": 1.1459,
+          "inputToDrawMs": 26.535,
+          "drawToObservedMs": 19.8405,
+          "totalMs": 50.1729
+        },
+        {
+          "operation": "single-key",
+          "sample": 8,
+          "input": 31,
+          "sendToKeyMs": 3.2924,
+          "keyToInputMs": 18.1149,
+          "inputToDrawMs": 31.219,
+          "drawToObservedMs": 22.004,
+          "totalMs": 74.6186
+        },
+        {
+          "operation": "backspace",
+          "sample": 8,
+          "input": 32,
+          "sendToKeyMs": 2.5099,
+          "keyToInputMs": 0.646,
+          "inputToDrawMs": 30.538,
+          "drawToObservedMs": 34.6693,
+          "totalMs": 68.3567
+        },
+        {
+          "operation": "single-key",
+          "sample": 9,
+          "input": 33,
+          "sendToKeyMs": 2.7553,
+          "keyToInputMs": 13.2317,
+          "inputToDrawMs": 38.937,
+          "drawToObservedMs": 36.3121,
+          "totalMs": 91.2254
+        },
+        {
+          "operation": "backspace",
+          "sample": 9,
+          "input": 34,
+          "sendToKeyMs": 4.1499,
+          "keyToInputMs": 0.5822,
+          "inputToDrawMs": 32.164,
+          "drawToObservedMs": 30.0438,
+          "totalMs": 66.9331
+        }
+      ]
+    }
+  ]
+}

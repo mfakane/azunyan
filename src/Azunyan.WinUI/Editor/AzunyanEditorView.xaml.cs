@@ -121,6 +121,8 @@ public sealed partial class AzunyanEditorView : UserControl, IDisposable
     private long _diagnosticOperationSequence;
     private long _latestInputSequence;
     private long _latestInputStarted;
+    private long _latestKeySequence;
+    private long _latestKeyStarted;
     private string? _diagnosticOperation;
     private string? _diagnosticPasteOperation;
 
@@ -1429,7 +1431,8 @@ public sealed partial class AzunyanEditorView : UserControl, IDisposable
         {
             LogDiagnostic(
                 AzunyanDiagnosticCategory.Input,
-                $"native-text-changed input={_latestInputSequence}; generation={args.Generation}; "
+                $"native-text-changed input={_latestInputSequence}; latestKey={_latestKeySequence}; "
+                + $"keyElapsedMs={GetDiagnosticKeyElapsed():F3}; generation={args.Generation}; "
                 + $"oldRange={args.Change.OldRange}; newTextLength={args.Change.NewText.Length}; "
                 + $"selection={args.Selection}; composition={args.CompositionRange?.ToString() ?? "none"}; "
                 + DescribeDiagnosticState());
@@ -1508,12 +1511,15 @@ public sealed partial class AzunyanEditorView : UserControl, IDisposable
         }
 
         var documentChange = _pendingProviderDocumentChange;
+        LogInputLatencyStage("input-document-applied");
         _pendingProviderDocumentChange = null;
         _inputWindowSynchronizationPending = !IsInputWindowSynchronized(
             canReuseNativeWindow ? args.Change : null);
+        LogInputLatencyStage("input-window-checked");
         if (!IsComposing)
         {
             FlushPendingAutomationDocumentChange(render: false);
+            LogInputLatencyStage("input-automation-notified");
             RequestProviderResults(
                 true,
                 true,
@@ -1529,6 +1535,22 @@ public sealed partial class AzunyanEditorView : UserControl, IDisposable
         if (!AreNativeKeysDown())
         {
             RequestInputWindowSynchronization();
+        }
+        LogInputLatencyStage("input-dispatched");
+    }
+
+    private double GetDiagnosticKeyElapsed() => _latestKeyStarted == 0
+        ? 0
+        : System.Diagnostics.Stopwatch.GetElapsedTime(_latestKeyStarted).TotalMilliseconds;
+
+    private void LogInputLatencyStage(string stage)
+    {
+        if (IsDiagnosticEnabled(AzunyanDiagnosticCategory.Input))
+        {
+            LogDiagnostic(
+                AzunyanDiagnosticCategory.Input,
+                $"{stage} input={_latestInputSequence}; "
+                + $"inputElapsedMs={System.Diagnostics.Stopwatch.GetElapsedTime(_latestInputStarted).TotalMilliseconds:F3}");
         }
     }
 
@@ -2468,6 +2490,8 @@ public sealed partial class AzunyanEditorView : UserControl, IDisposable
 
     private void OnInputKeyDown(object sender, KeyRoutedEventArgs args)
     {
+        _latestKeyStarted = System.Diagnostics.Stopwatch.GetTimestamp();
+        _latestKeySequence++;
         ForgetReleasedNativeKeys();
         var isRepeat = !_nativeKeysDown.Add(args.Key);
         if (args.Key is VirtualKey.Control or VirtualKey.Menu or VirtualKey.Shift && !isRepeat)
@@ -2477,7 +2501,7 @@ public sealed partial class AzunyanEditorView : UserControl, IDisposable
 
         LogDiagnostic(
             AzunyanDiagnosticCategory.Key,
-            $"keydown key={args.Key}; repeat={isRepeat}; {DescribeDiagnosticState()}");
+            $"keydown key={args.Key}; keySequence={_latestKeySequence}; repeat={isRepeat}; {DescribeDiagnosticState()}");
 
         if (IsCompletionPopupOpen)
         {
@@ -2896,6 +2920,8 @@ public sealed partial class AzunyanEditorView : UserControl, IDisposable
         }
 
         var inputEpoch = _keyInputEpoch;
+        var keySequence = _latestKeySequence;
+        var keyStarted = _latestKeyStarted;
         LogDiagnostic(
             AzunyanDiagnosticCategory.Key,
             $"queued-key-edit key={key}; {DescribeDiagnosticState()}");
@@ -2903,7 +2929,7 @@ public sealed partial class AzunyanEditorView : UserControl, IDisposable
             {
                 if (!_disposed && inputEpoch == _keyInputEpoch)
                 {
-                    ExecutePendingKeyEdit(key, action);
+                    ExecutePendingKeyEdit(key, action, keySequence, keyStarted);
                 }
             }))
         {
@@ -2912,16 +2938,20 @@ public sealed partial class AzunyanEditorView : UserControl, IDisposable
         }
     }
 
-    private void ExecutePendingKeyEdit(VirtualKey key, Action action)
+    private void ExecutePendingKeyEdit(VirtualKey key, Action action, long keySequence, long keyStarted)
     {
+        _latestInputSequence = checked(_latestInputSequence + 1);
+        _latestInputStarted = System.Diagnostics.Stopwatch.GetTimestamp();
         var operation = $"key-edit-{Interlocked.Increment(ref _diagnosticOperationSequence)}:{key}";
         _diagnosticOperation = operation;
         LogDiagnostic(
             AzunyanDiagnosticCategory.Key,
-            $"BEGIN {operation}; {DescribeDiagnosticState()}");
+            $"BEGIN {operation}; input={_latestInputSequence}; keySequence={keySequence}; "
+            + $"keyQueueMs={System.Diagnostics.Stopwatch.GetElapsedTime(keyStarted).TotalMilliseconds:F3}; {DescribeDiagnosticState()}");
         try
         {
             action();
+            LogInputLatencyStage("key-edit-applied");
             LogDiagnostic(
                 AzunyanDiagnosticCategory.Key,
                 $"END {operation}; {DescribeDiagnosticState()}");
@@ -2961,7 +2991,7 @@ public sealed partial class AzunyanEditorView : UserControl, IDisposable
 
         try
         {
-            DiagnosticSink?.Invoke(category, message);
+            DiagnosticSink?.Invoke(category, $"ticks={System.Diagnostics.Stopwatch.GetTimestamp()}; {message}");
         }
         catch (Exception exception)
         {

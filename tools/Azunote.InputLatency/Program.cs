@@ -129,10 +129,10 @@ internal static class Program
                 await Task.Delay(Random.Next(80, 131));
                 var started = Stopwatch.GetTimestamp(); Native.Character();
                 var detected = Poll(() => glyph.CaptureInk() >= threshold);
-                if (i >= 0) Results.Add(new { operation = "single-key", sample = i, milliseconds = Ms(started, detected), polls = glyph.Captures });
+                if (i >= 0) Results.Add(new { operation = "single-key", sample = i, milliseconds = Ms(started, detected), sentTicks = started, observedTicks = detected, polls = glyph.Captures });
                 var eraseStarted = Stopwatch.GetTimestamp(); Native.Chord(0x08);
                 var erased = Poll(() => glyph.CaptureInk() < threshold);
-                if (i >= 0) Results.Add(new { operation = "backspace", sample = i, milliseconds = Ms(eraseStarted, erased) });
+                if (i >= 0) Results.Add(new { operation = "backspace", sample = i, milliseconds = Ms(eraseStarted, erased), sentTicks = eraseStarted, observedTicks = erased });
                 glyph.Captures = 0;
             }
             Console.WriteLine("Single key completed");
@@ -184,7 +184,7 @@ internal static class Program
                         }
                     }
                     finally { stopSender.Cancel(); sender.Join(5000); }
-                    for (var k = 0; k < count; k++) Results.Add(new { operation = $"continuous-{1000 / interval}keys-s", sample = run * count + k, milliseconds = Ms(sent[k], seen[k]), actualSendOffsetMs = Ms(clock, sent[k]) });
+                    for (var k = 0; k < count; k++) Results.Add(new { operation = $"continuous-{1000 / interval}keys-s", sample = run * count + k, milliseconds = Ms(sent[k], seen[k]), sentTicks = sent[k], observedTicks = seen[k], actualSendOffsetMs = Ms(clock, sent[k]) });
                     var actual = await ReadText(editor!, cdp);
                     if (!actual.StartsWith(new string(' ', PrefixLength) + new string('m', count) + "\r\n", StringComparison.Ordinal)
                         && !actual.StartsWith(new string(' ', PrefixLength) + new string('m', count) + "\n", StringComparison.Ordinal))
@@ -209,7 +209,7 @@ internal static class Program
                 await Task.Delay(Random.Next(80, 131));
                 var started = Stopwatch.GetTimestamp(); Native.Chord(0x11, 0x20);
                 var detected = Poll(() => popup.CaptureInk() > popupBaseline + 25, timeoutMs: 5000);
-                Results.Add(new { operation = i == -1 ? "completion-first-explicit" : "completion-warm", sample = i, milliseconds = Ms(started, detected), polls = popup.Captures });
+                Results.Add(new { operation = i == -1 ? "completion-first-explicit" : "completion-warm", sample = i, milliseconds = Ms(started, detected), sentTicks = started, observedTicks = detected, polls = popup.Captures });
                 if (i == 0) SnapshotWindow(window, Path.Combine(_output, "completion-window.png"));
                 Native.Chord(0x1B);
                 Poll(() => popup.CaptureInk() <= popupBaseline + 5);
