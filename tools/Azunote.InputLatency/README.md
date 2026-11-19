@@ -1,0 +1,82 @@
+# Input-to-screen comparison
+
+Recorded results: [2026-11-20 comparison](RESULTS-2026-11-20.md).
+
+Windows-only, foreground desktop benchmark comparing the actual Azunote binaries.
+It sends Windows `SendInput` keyboard events to each editor and observes rendered
+glyphs or completion text in desktop pixels. It does not compare an internal
+native draw callback to a browser animation callback.
+
+## Reproduce
+
+Requires Windows with an unlocked interactive desktop, .NET 10, Node.js, and the
+normal Azunote build prerequisites (including the pinned Win2D package). These
+commands archive the two commits into a new directory, build Release managed
+x64 applications with the same SDK, and run the comparison:
+
+```powershell
+pwsh tools/Azunote.InputLatency/Prepare.ps1 -MasterRef master -MonacoRef aa93f54 -OutputDirectory artifacts/editor-comparison
+pwsh tools/Azunote.InputLatency/Run.ps1 -PreparedDirectory artifacts/editor-comparison
+```
+
+The runner temporarily brings each test window forward and sends real keyboard
+input. Do not cover it or use the keyboard while measuring. If it loses the
+foreground, the sender stops and the case fails instead of sending more keys
+to another application. Existing application instances and documents are not
+closed. Only the benchmark process and its child processes are terminated.
+
+Archived builds change only the development instance name to
+`Azunote.Benchmark.master` / `Azunote.Benchmark.monaco`, keeping them separate
+from ordinary Azunote. Each has its own portable `appdata`. A marker is required
+before the harness will launch it; backups in that marked directory are removed
+between cases. Never add this marker to a normal application directory.
+
+## Workload and endpoints
+
+- Plain text, approximately 10,000 and 1,000,000 characters, identical CRLF data,
+  Consolas 14, no wrapping, 96 DPI on the recorded machine. Native and Monaco
+  retain their normal line heights and their own completion implementations.
+- First line has 32 spaces; candidate words are below 32 blank lines so neither
+  glyph nor popup detection can mistake document text for the result.
+- A 32-space span measures the actual glyph pitch. Calibration verifies that
+  the empty cell has no text and the inserted `m` has dark pixels. Detection
+  excludes the caret at the edge of the cell. Calibration screenshots are saved.
+- Single `m`: timestamp immediately before `SendInput`, ending when the glyph is
+  visible. Five warm-ups precede 40 measured samples per process.
+- Backspace: timestamp before the key until the same glyph disappears. These
+  follow insertion immediately, so they can expose pending work after local paint.
+- Continuous input: 32 characters at target 20 and 100 keys/second, three bursts
+  per process. A separate sender runs independently of capture. Every character
+  has a sent and observed timestamp; actual send offsets are saved. The resulting
+  text is checked for missing or duplicated characters outside the timed loop.
+  Resetting uses paced backspaces and waits for a blank cell.
+- Completion: `Ctrl+Space` after `ben` until candidate text is visible in the popup
+  region. There are 40 warm requests per process. The separately recorded first
+  explicit request is **not cold**: typing the prefix may already warm completion.
+- Two process runs per editor/size with reversed editor order: 80 single-key,
+  80 backspace, 192 continuous-input, and 80 warm-completion samples per group.
+  The sender uses a 1ms timer period and records actual send times.
+
+The pixel observer uses a persistent GDI DIB and `BitBlt`/`GdiFlush`, polling only
+the relevant rectangle. Capture durations are saved to quantify its resolution.
+On the recorded desktop the observer is approximately refresh-frame limited.
+Reported latency is **SendInput to first desktop capture containing the result**,
+an upper-bound observation with capture quantization; it is not a precise
+physical-key-to-photon measurement. Sampling can add roughly a frame. Subframe
+differences should not be interpreted as renderer speedups.
+
+## Output and limits
+
+Each case saves metadata, samples, capture times and calibration/completion
+screenshots. Failed cases retain `samples.partial.json` and failure details but
+are excluded from the complete summary. `summarize.mjs` writes combined raw CSV,
+nearest-rank p50/p95/max, and a Markdown table. A timeout is a failed observation,
+not proof of a lost key.
+
+This tests ASCII keyboard delivery and default document-word completion in plain
+text. It does not measure real IME composition, LSP/server completion, syntax-heavy
+documents, Narrator, ARM64, Native AOT, startup, remote-display transport, physical
+display response, or peak throughput. The Monaco prototype has incomplete feature
+parity and a host synchronization bridge; its results describe this implementation,
+not standalone Monaco or a fully equivalent replacement. Re-run on other machines
+and refresh rates before treating the numbers as general.

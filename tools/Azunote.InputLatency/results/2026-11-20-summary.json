@@ -1,0 +1,404 @@
+{
+  "revisions": {
+    "monaco": "aa93f542c0831f3b8d94634e7c43e5a928aa289e",
+    "master": "938fc209b99de622809ecc192e8bb7a9ac53624a"
+  },
+  "metadata": [
+    {
+      "name": "final1-master-10k",
+      "variant": "master",
+      "characters": 10058,
+      "samples": 40,
+      "processId": 71180,
+      "dpi": 96,
+      "x": 362,
+      "y": 138,
+      "pitch": 7.6875,
+      "height": 17,
+      "stopwatchFrequency": 10000000,
+      "os": "Microsoft Windows NT 10.0.26300.0",
+      "framework": ".NET 10.0.15",
+      "started": "2026-11-20T06:02:56.6063785+09:00"
+    },
+    {
+      "name": "final1-master-1m",
+      "variant": "master",
+      "characters": 1000082,
+      "samples": 40,
+      "processId": 91396,
+      "dpi": 96,
+      "x": 378,
+      "y": 138,
+      "pitch": 7.6875,
+      "height": 17,
+      "stopwatchFrequency": 10000000,
+      "os": "Microsoft Windows NT 10.0.26300.0",
+      "framework": ".NET 10.0.15",
+      "started": "2026-11-20T06:05:04.8076665+09:00"
+    },
+    {
+      "name": "final1-monaco-10k",
+      "variant": "monaco",
+      "characters": 10058,
+      "samples": 40,
+      "processId": 71424,
+      "dpi": 96,
+      "x": 378,
+      "y": 132,
+      "pitch": 7.6875,
+      "height": 19,
+      "stopwatchFrequency": 10000000,
+      "os": "Microsoft Windows NT 10.0.26300.0",
+      "framework": ".NET 10.0.15",
+      "started": "2026-11-20T06:03:34.6585086+09:00"
+    },
+    {
+      "name": "final1-monaco-1m",
+      "variant": "monaco",
+      "characters": 1000082,
+      "samples": 40,
+      "processId": 79772,
+      "dpi": 96,
+      "x": 378,
+      "y": 132,
+      "pitch": 7.6875,
+      "height": 19,
+      "stopwatchFrequency": 10000000,
+      "os": "Microsoft Windows NT 10.0.26300.0",
+      "framework": ".NET 10.0.15",
+      "started": "2026-11-20T06:04:07.04634+09:00"
+    },
+    {
+      "name": "final2-master-10k",
+      "variant": "master",
+      "characters": 10058,
+      "samples": 40,
+      "processId": 19216,
+      "dpi": 96,
+      "x": 362,
+      "y": 138,
+      "pitch": 7.6875,
+      "height": 17,
+      "stopwatchFrequency": 10000000,
+      "os": "Microsoft Windows NT 10.0.26300.0",
+      "framework": ".NET 10.0.15",
+      "started": "2026-11-20T06:06:21.0784051+09:00"
+    },
+    {
+      "name": "final2-master-1m",
+      "variant": "master",
+      "characters": 1000082,
+      "samples": 40,
+      "processId": 102884,
+      "dpi": 96,
+      "x": 378,
+      "y": 138,
+      "pitch": 7.6875,
+      "height": 17,
+      "stopwatchFrequency": 10000000,
+      "os": "Microsoft Windows NT 10.0.26300.0",
+      "framework": ".NET 10.0.15",
+      "started": "2026-11-20T06:06:59.5407797+09:00"
+    },
+    {
+      "name": "final2-monaco-10k",
+      "variant": "monaco",
+      "characters": 10058,
+      "samples": 40,
+      "processId": 96944,
+      "dpi": 96,
+      "x": 378,
+      "y": 132,
+      "pitch": 7.6875,
+      "height": 19,
+      "stopwatchFrequency": 10000000,
+      "os": "Microsoft Windows NT 10.0.26300.0",
+      "framework": ".NET 10.0.15",
+      "started": "2026-11-20T06:05:50.468638+09:00"
+    },
+    {
+      "name": "final2-monaco-1m",
+      "variant": "monaco",
+      "characters": 1000082,
+      "samples": 40,
+      "processId": 86644,
+      "dpi": 96,
+      "x": 378,
+      "y": 132,
+      "pitch": 7.6875,
+      "height": 19,
+      "stopwatchFrequency": 10000000,
+      "os": "Microsoft Windows NT 10.0.26300.0",
+      "framework": ".NET 10.0.15",
+      "started": "2026-11-20T06:07:45.3425202+09:00"
+    }
+  ],
+  "summary": [
+    {
+      "characters": 10058,
+      "variant": "master",
+      "operation": "backspace",
+      "n": 80,
+      "p50": 33.5224,
+      "p95": 50.1852,
+      "max": 51.3692
+    },
+    {
+      "characters": 10058,
+      "variant": "monaco",
+      "operation": "backspace",
+      "n": 80,
+      "p50": 17.0341,
+      "p95": 33.9942,
+      "max": 34.6212
+    },
+    {
+      "characters": 10058,
+      "variant": "master",
+      "operation": "completion-first-explicit",
+      "n": 2,
+      "p50": 151.1464,
+      "p95": 152.2523,
+      "max": 152.2523
+    },
+    {
+      "characters": 10058,
+      "variant": "monaco",
+      "operation": "completion-first-explicit",
+      "n": 2,
+      "p50": 34.9541,
+      "p95": 35.5149,
+      "max": 35.5149
+    },
+    {
+      "characters": 10058,
+      "variant": "master",
+      "operation": "completion-warm",
+      "n": 80,
+      "p50": 121.6154,
+      "p95": 137.9115,
+      "max": 140.5927
+    },
+    {
+      "characters": 10058,
+      "variant": "monaco",
+      "operation": "completion-warm",
+      "n": 80,
+      "p50": 38.0485,
+      "p95": 52.3403,
+      "max": 61.5768
+    },
+    {
+      "characters": 10058,
+      "variant": "master",
+      "operation": "continuous-100keys-s",
+      "n": 192,
+      "p50": 145.8225,
+      "p95": 298.5376,
+      "max": 347.0495
+    },
+    {
+      "characters": 10058,
+      "variant": "monaco",
+      "operation": "continuous-100keys-s",
+      "n": 192,
+      "p50": 23.2391,
+      "p95": 33.1393,
+      "max": 39.3803
+    },
+    {
+      "characters": 10058,
+      "variant": "master",
+      "operation": "continuous-20keys-s",
+      "n": 192,
+      "p50": 49.4011,
+      "p95": 50.9139,
+      "max": 98.9562
+    },
+    {
+      "characters": 10058,
+      "variant": "monaco",
+      "operation": "continuous-20keys-s",
+      "n": 192,
+      "p50": 16.3336,
+      "p95": 31.7458,
+      "max": 32.5379
+    },
+    {
+      "characters": 10058,
+      "variant": "master",
+      "operation": "single-key",
+      "n": 80,
+      "p50": 52.6152,
+      "p95": 59.1968,
+      "max": 71.4068
+    },
+    {
+      "characters": 10058,
+      "variant": "monaco",
+      "operation": "single-key",
+      "n": 80,
+      "p50": 20.0968,
+      "p95": 32.4876,
+      "max": 35.3571
+    },
+    {
+      "characters": 1000082,
+      "variant": "master",
+      "operation": "backspace",
+      "n": 80,
+      "p50": 66.5795,
+      "p95": 67.4134,
+      "max": 69.3959
+    },
+    {
+      "characters": 1000082,
+      "variant": "monaco",
+      "operation": "backspace",
+      "n": 80,
+      "p50": 100.2769,
+      "p95": 117.147,
+      "max": 118.6137
+    },
+    {
+      "characters": 1000082,
+      "variant": "master",
+      "operation": "completion-first-explicit",
+      "n": 2,
+      "p50": 167.6859,
+      "p95": 168.9441,
+      "max": 168.9441
+    },
+    {
+      "characters": 1000082,
+      "variant": "monaco",
+      "operation": "completion-first-explicit",
+      "n": 2,
+      "p50": 36.399,
+      "p95": 37.476,
+      "max": 37.476
+    },
+    {
+      "characters": 1000082,
+      "variant": "master",
+      "operation": "completion-warm",
+      "n": 80,
+      "p50": 131.604,
+      "p95": 140.6602,
+      "max": 146.796
+    },
+    {
+      "characters": 1000082,
+      "variant": "monaco",
+      "operation": "completion-warm",
+      "n": 80,
+      "p50": 40.0278,
+      "p95": 53.2358,
+      "max": 59.2473
+    },
+    {
+      "characters": 1000082,
+      "variant": "master",
+      "operation": "continuous-100keys-s",
+      "n": 192,
+      "p50": 566.3639,
+      "p95": 792.764,
+      "max": 883.4713
+    },
+    {
+      "characters": 1000082,
+      "variant": "monaco",
+      "operation": "continuous-100keys-s",
+      "n": 192,
+      "p50": 1142.6821,
+      "p95": 2556.3243,
+      "max": 2758.8204
+    },
+    {
+      "characters": 1000082,
+      "variant": "master",
+      "operation": "continuous-20keys-s",
+      "n": 192,
+      "p50": 266.6554,
+      "p95": 847.0352,
+      "max": 1033.4988
+    },
+    {
+      "characters": 1000082,
+      "variant": "monaco",
+      "operation": "continuous-20keys-s",
+      "n": 192,
+      "p50": 582.3349,
+      "p95": 1349.3422,
+      "max": 1567.0373
+    },
+    {
+      "characters": 1000082,
+      "variant": "master",
+      "operation": "single-key",
+      "n": 80,
+      "p50": 73.0437,
+      "p95": 86.9321,
+      "max": 94.2201
+    },
+    {
+      "characters": 1000082,
+      "variant": "monaco",
+      "operation": "single-key",
+      "n": 80,
+      "p50": 20.3731,
+      "p95": 28.6835,
+      "max": 37.1539
+    }
+  ],
+  "captures": [
+    {
+      "name": "final1-master-10k",
+      "p50": 15.6128,
+      "p95": 17.3465,
+      "n": 1027
+    },
+    {
+      "name": "final1-master-1m",
+      "p50": 15.6032,
+      "p95": 17.1976,
+      "n": 1476
+    },
+    {
+      "name": "final1-monaco-10k",
+      "p50": 16.3014,
+      "p95": 17.6241,
+      "n": 601
+    },
+    {
+      "name": "final1-monaco-1m",
+      "p50": 15.915,
+      "p95": 17.3728,
+      "n": 2163
+    },
+    {
+      "name": "final2-master-10k",
+      "p50": 15.5581,
+      "p95": 17.4164,
+      "n": 1023
+    },
+    {
+      "name": "final2-master-1m",
+      "p50": 15.51,
+      "p95": 17.2116,
+      "n": 1431
+    },
+    {
+      "name": "final2-monaco-10k",
+      "p50": 16.1968,
+      "p95": 17.7608,
+      "n": 591
+    },
+    {
+      "name": "final2-monaco-1m",
+      "p50": 15.882,
+      "p95": 17.3061,
+      "n": 2191
+    }
+  ]
+}
