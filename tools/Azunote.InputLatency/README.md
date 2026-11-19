@@ -1,6 +1,8 @@
 # Input-to-screen comparison
 
 Recorded results: [2026-11-20 comparison](RESULTS-2026-11-20.md).
+Follow-up: [native stage tracing](NATIVE-TRACE-2026-11-20.md) and
+[first native optimizations](OPTIMIZATION-2026-11-20.md).
 
 Windows-only, foreground desktop benchmark comparing the actual Azunote binaries.
 It sends Windows `SendInput` keyboard events to each editor and observes rendered
