@@ -265,6 +265,8 @@ internal static class Program
         {
             File.WriteAllText(Path.Combine(_output, "samples.partial.json"), JsonSerializer.Serialize(Results, Pretty));
             File.WriteAllText(Path.Combine(_output, "capture-times.json"), JsonSerializer.Serialize(ScreenProbe.CaptureMilliseconds, Pretty));
+            File.WriteAllText(Path.Combine(_output, "capture-spans.json"), JsonSerializer.Serialize(
+                new { probes = ScreenProbe.Geometries, spans = ScreenProbe.CaptureSpans }, Pretty));
             if (cdp is not null) await cdp.DisposeAsync();
             var restore = Native.GetForegroundWindow() == window;
             if (!process.HasExited) { process.Kill(entireProcessTree: true); await process.WaitForExitAsync(); }
@@ -373,12 +375,18 @@ internal sealed class Cdp : IAsyncDisposable
 internal sealed unsafe class ScreenProbe : IDisposable
 {
     internal static readonly List<double> CaptureMilliseconds = [];
+    internal static readonly List<object> Geometries = [];
+    internal static readonly List<CaptureSpan> CaptureSpans = [];
+    internal readonly record struct CaptureSpan(int ProbeId, long StartedTicks, long EndedTicks);
+    private readonly int _probeId;
     private readonly nint _screen, _memory, _bitmap, _previous, _pixels;
     private readonly int _x, _y, _width, _height;
     public int Captures;
     public ScreenProbe(int x, int y, int width, int height)
     {
         _x = x; _y = y; _width = width; _height = height;
+        _probeId = Geometries.Count;
+        Geometries.Add(new { probeId = _probeId, x, y, width, height });
         _screen = Native.GetDC(0); _memory = Native.CreateCompatibleDC(_screen);
         var info = new Native.BitmapInfo { Size = 40, Width = width, Height = -height, Planes = 1, BitCount = 32 };
         _bitmap = Native.CreateDIBSection(_screen, ref info, 0, out _pixels, 0, 0);
@@ -389,7 +397,9 @@ internal sealed unsafe class ScreenProbe : IDisposable
         var started = Stopwatch.GetTimestamp();
         if (!Native.BitBlt(_memory, 0, 0, _width, _height, _screen, _x, _y, 0x00CC0020)) throw new InvalidOperationException("Screen capture failed.");
         Native.GdiFlush(); Captures++;
-        CaptureMilliseconds.Add(Stopwatch.GetElapsedTime(started).TotalMilliseconds);
+        var ended = Stopwatch.GetTimestamp();
+        CaptureMilliseconds.Add((ended - started) * 1000.0 / Stopwatch.Frequency);
+        CaptureSpans.Add(new CaptureSpan(_probeId, started, ended));
     }
     public int CaptureInk() { Capture(); return Ink(0, _width); }
     public int Ink(int x, int width)

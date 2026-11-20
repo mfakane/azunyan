@@ -7,20 +7,33 @@ if (!outputPath) throw new Error('trace-summary.mjs trace.log metadata.json outp
 const { stopwatchFrequency } = JSON.parse(fs.readFileSync(metadataPath, 'utf8'));
 const inputs = new Map();
 const keys = new Map();
+const keyEvents = [], draws = [], presents = [], xamlFrames = [];
 for (const line of fs.readFileSync(logPath, 'utf8').split(/\r?\n/)) {
   const stamp = line.match(/^ticks=(\d+); (.*)$/);
   if (!stamp) continue;
   const message = stamp[2];
-  const key = message.match(/^keydown key=\w+; keySequence=(\d+)/);
-  if (key) keys.set(Number(key[1]), Number(stamp[1]));
+  const key = message.match(/^keydown key=(\w+); keySequence=(\d+)/);
+  if (key) {
+    keys.set(Number(key[2]), Number(stamp[1]));
+    keyEvents.push({ key: key[1], sequence: Number(key[2]), ticks: Number(stamp[1]) });
+  }
   const id = message.match(/\binput=(\d+)/)?.[1];
   if (!id || id === '0') continue;
   const values = Object.fromEntries([...message.matchAll(/\b(\w+)=(-?\d+(?:\.\d+)?)/g)]
     .map(match => [match[1], Number(match[2])]));
+  if (message.startsWith('canvas-text-draw ')) draws.push({ ticks: Number(stamp[1]), ...values });
+  if (message.startsWith('swapchain-text-presented ')) presents.push({ ticks: Number(stamp[1]), ...values });
+  if (message.startsWith('xaml-rendered ')) xamlFrames.push({ ticks: Number(stamp[1]), ...values });
   if (message.startsWith('native-text-changed ') || message.startsWith('BEGIN key-edit-')) {
     inputs.set(id, { input: Number(id), kind: message.startsWith('BEGIN') ? 'key-edit' : 'native-text',
       startTicks: Number(stamp[1]), keyTicks: keys.get(values.latestKey ?? values.keySequence),
       keyToInputMs: values.keyElapsedMs ?? values.keyQueueMs });
+    if (message.startsWith('native-text-changed ')) {
+      const range = message.match(/oldRange=\[(\d+)\.\.(\d+)\)/);
+      Object.assign(inputs.get(id), { newTextLength: values.newTextLength,
+        changeStart: range ? Number(range[1]) : undefined, changeEnd: range ? Number(range[2]) : undefined,
+        caret: Number(message.match(/selection=Caret\((\d+)\)/)?.[1]) });
+    }
   }
   const row = inputs.get(id);
   if (!row) continue;
@@ -39,7 +52,7 @@ for (const line of fs.readFileSync(logPath, 'utf8').split(/\r?\n/)) {
     row.firstDrawMs = values.inputElapsedMs;
     row.canvasQueueMs = values.queueMs;
     row.drawMs = values.drawMs;
-    row.drawEndTicks = Number(stamp[1]);
+    row.drawEndTicks = values.drawEndedTicks ?? Number(stamp[1]);
   }
 }
 const rows = [...inputs.values()];
@@ -81,5 +94,6 @@ const isolated = samples.filter(sample => ['single-key', 'backspace'].includes(s
 const isolatedGroups = Object.fromEntries(['single-key', 'backspace'].map(operation => [operation,
   Object.fromEntries(['sendToKeyMs', 'keyToInputMs', 'inputToDrawMs', 'drawToObservedMs', 'totalMs'].map(field =>
     [field, stats(isolated.filter(row => row.operation === operation).map(row => row[field]).filter(Number.isFinite))]))]));
-fs.writeFileSync(outputPath, JSON.stringify({ stopwatchFrequency, groups, isolatedGroups, isolated, inputs: rows }, null, 2) + '\n');
+fs.writeFileSync(outputPath, JSON.stringify({ stopwatchFrequency, groups, isolatedGroups, isolated, inputs: rows,
+  keyEvents, draws, presents, xamlFrames }, null, 2) + '\n');
 console.log(JSON.stringify({ groups, isolatedGroups }, null, 2));

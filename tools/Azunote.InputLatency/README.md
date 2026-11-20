@@ -5,6 +5,7 @@ Follow-up: [native stage tracing](NATIVE-TRACE-2026-11-20.md) and
 [first native optimizations](OPTIMIZATION-2026-11-20.md), followed by
 [earlier input notification and status reuse](NOTIFICATION-2026-11-20.md).
 Next: [empty provider updates and deletion pairs](UPDATES-2026-11-20.md).
+Current native rendering: [direct text presentation](PRESENTATION-2026-11-20.md).
 
 Windows-only, foreground desktop benchmark comparing the actual Azunote binaries.
 It sends Windows `SendInput` keyboard events to each editor and observes rendered
@@ -115,6 +116,35 @@ for measuring shell updates with a listener such as `dotnet-counters`.
 The two-build runner and `summarize-notification.mjs` can be reused for later
 native changes. Supply `provenance.json` beside `builds.json`, with `controlCode`
 and `updatedCode` strings, to identify the actual source of both builds.
+
+## Frame and capture timing
+
+The harness writes `capture-spans.json`, containing probe rectangles and each
+capture's monotonic start/end ticks. Captures often block for about one refresh
+frame; their ending timestamps must not be mistaken for the exact moment pixels
+became visible. Existing sample endpoints remain unchanged.
+
+With native render diagnostics enabled, `trace-summary.mjs` retains Canvas draws,
+swap-chain Present calls, XAML Rendered callbacks and key events. Canvas records
+include both the oldest and newest pending invalidation waits and the number of
+coalesced invalidations. `Rendered` and a returned `Present` are **not** physical
+display timestamps. Only diagnostic logging subscribes to `Rendered`; normal
+operation does not add a continuous Rendering callback.
+
+After `Trace.ps1` completes on a frame-instrumented native build:
+
+```powershell
+node tools/Azunote.InputLatency/frame-summary.mjs artifacts/frame-trace artifacts/frame-trace/frame-summary.json
+```
+
+The frame summary associates every burst character with its first containing
+draw/submission, including characters coalesced into a later frame. It requires
+exactly 32 key callbacks and 32 one-character append edits at offsets 32–63,
+then checks the draw snapshot length and caret. Unmatched bursts are reported
+and excluded from character stage summaries. This association applies to the
+benchmark's ASCII workload, not general typing or IME composition. Character
+samples sharing a draw are correlated. In the swap-chain path, `drawEndedTicks`
+denotes the return from Present; the underlying Canvas draws remain separate.
 
 ## Native pipeline tracing
 

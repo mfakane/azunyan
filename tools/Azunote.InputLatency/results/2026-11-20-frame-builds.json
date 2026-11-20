@@ -1,0 +1,26 @@
+{
+  "nativeBase": "Native master 938fc20 with native changes through 5778263 and f1307a7 status metrics, excluding Monaco host",
+  "frameLatency": "Added oldest/newest invalidation, frame snapshot/caret, Rendered and capture-span diagnostics",
+  "framePulse": "Diagnostic candidate only: 80 ms Rendering keepalive, rejected",
+  "swapchainFinal": "Direct text swap-chain presentation plus resource lifecycle handling",
+  "assemblies": {
+    "frame-latency": {
+      "Azunote.dll": "7CE460F411C4D38B9745408F380EFCD9232C5D6147BC62E25AB9DFD75216A678",
+      "Azunyan.WinUI.dll": "5D89E96DEEA3CA9372DF901A7B5C46AF0ED4E96D324283459BF4F54000760135",
+      "Azunyan.Core.dll": "74ACB376EF0B91778A2E8D59F17DDDD148A66C3C9FEFBDD0CB6F27609C10A9DE",
+      "Microsoft.Graphics.Canvas.dll": "441BB11F9B29F7F67755E953CF1E59E64F89C3AABBFBE26D93F4A028DDB35B20"
+    },
+    "frame-pulse": {
+      "Azunote.dll": "3A77DFD8AC9AAB61EDB35F6AB50DFE81E9726B59F4FC8514A86970D4865F893C",
+      "Azunyan.WinUI.dll": "2720D3C3993DD0B717371A288D3F23C5498FE2017A048A2A41EAFD76C648E250",
+      "Azunyan.Core.dll": "3FCE58F9B5040CADB784B9828D537A7F530A4A4BDE63D4E6E07587AF3D7F7C39",
+      "Microsoft.Graphics.Canvas.dll": "441BB11F9B29F7F67755E953CF1E59E64F89C3AABBFBE26D93F4A028DDB35B20"
+    },
+    "swapchain-final": {
+      "Azunote.dll": "A8A44C2F17246E6924529817EE6A969CC539C5E1FC9BA562CE777AEB2478882B",
+      "Azunyan.WinUI.dll": "50D349ACCC23824207269AFCBE2FDF8A2B7B65F51418C011A82ED3C04D4643B5",
+      "Azunyan.Core.dll": "A653B48B2BD275B9EBFA4A88896B43972F6CF629F0339FC6F19A4AE6AA3EB700",
+      "Microsoft.Graphics.Canvas.dll": "441BB11F9B29F7F67755E953CF1E59E64F89C3AABBFBE26D93F4A028DDB35B20"
+    }
+  }
+}
