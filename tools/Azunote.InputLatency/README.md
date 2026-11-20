@@ -4,6 +4,7 @@ Recorded results: [2026-11-20 comparison](RESULTS-2026-11-20.md).
 Follow-up: [native stage tracing](NATIVE-TRACE-2026-11-20.md) and
 [first native optimizations](OPTIMIZATION-2026-11-20.md), followed by
 [earlier input notification and status reuse](NOTIFICATION-2026-11-20.md).
+Next: [empty provider updates and deletion pairs](UPDATES-2026-11-20.md).
 
 Windows-only, foreground desktop benchmark comparing the actual Azunote binaries.
 It sends Windows `SendInput` keyboard events to each editor and observes rendered
@@ -83,6 +84,37 @@ display response, or peak throughput. The Monaco prototype has incomplete featur
 parity and a host synchronization bridge; its results describe this implementation,
 not standalone Monaco or a fully equivalent replacement. Re-run on other machines
 and refresh rates before treating the numbers as general.
+
+## Deletion pairs
+
+To distinguish deletion immediately after a visible insertion from deletion
+after the editor settles, run the optional workload on an isolated build:
+
+```powershell
+./tools/Azunote.InputLatency/bin/Release/net10.0-windows/Azunote.InputLatency.exe master <exe> 1000000 artifacts/delete-pairs 40 delete-pairs
+node tools/Azunote.InputLatency/summarize-delete-pairs.mjs artifacts/delete-summary native=artifacts/delete-pairs
+```
+
+Each of four conditions has three warm-ups followed by the requested sample
+count: delete immediately after observing insertion, wait 100 or 500 ms after
+observing it, or target 100 ms after sending insertion. The last condition still
+waits until insertion is observed, so actual key gaps are recorded. Each pair
+records deletion latency, insertion latency, total insertion-to-deletion time,
+actual key gap, and observed hold. Totals include intentional waits and must be
+compared within the same condition. The full document must match its initial
+text after every condition. Use reversed process order for stronger comparisons;
+one short process run is exploratory evidence.
+
+`trace-summary.mjs` also counts render preparations and Canvas draws attributed
+to the most recent input sequence. Provider callbacks can arrive after another
+input, so these counts describe update load, not exact causal ownership. Native
+Canvas invalidations may coalesce; fewer preparations need not mean fewer draws.
+`Azunote.Shell` metrics include `status.refresh` and `status.indentation-infer`
+for measuring shell updates with a listener such as `dotnet-counters`.
+
+The two-build runner and `summarize-notification.mjs` can be reused for later
+native changes. Supply `provenance.json` beside `builds.json`, with `controlCode`
+and `updatedCode` strings, to identify the actual source of both builds.
 
 ## Native pipeline tracing
 

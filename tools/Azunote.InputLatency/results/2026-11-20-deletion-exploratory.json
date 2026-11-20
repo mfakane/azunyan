@@ -1,0 +1,326 @@
+{
+  "runs": [
+    {
+      "variant": "early",
+      "run": 0,
+      "metadata": {
+        "variant": "master",
+        "characters": 1000082,
+        "samples": 20,
+        "workload": "delete-pairs",
+        "processId": 77896,
+        "dpi": 96,
+        "x": 378,
+        "y": 138,
+        "pitch": 7.6875,
+        "height": 17,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T18:02:36.4859235+09:00"
+      }
+    },
+    {
+      "variant": "previous",
+      "run": 1,
+      "metadata": {
+        "variant": "master",
+        "characters": 1000082,
+        "samples": 20,
+        "workload": "delete-pairs",
+        "processId": 93736,
+        "dpi": 96,
+        "x": 378,
+        "y": 138,
+        "pitch": 7.6875,
+        "height": 17,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T18:03:15.6496052+09:00"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "variant": "early",
+      "characters": 1000082,
+      "operation": "delete-pair-visible+0",
+      "milliseconds": {
+        "count": 20,
+        "p50": 33.4188,
+        "p95": 66.563,
+        "max": 67.2789
+      },
+      "pairMilliseconds": {
+        "count": 20,
+        "p50": 73.5057,
+        "p95": 104.2343,
+        "max": 105.6568
+      },
+      "insertMilliseconds": {
+        "count": 20,
+        "p50": 34.7797,
+        "p95": 42.4618,
+        "max": 54.2718
+      },
+      "actualKeyGapMs": {
+        "count": 20,
+        "p50": 34.7819,
+        "p95": 42.4639,
+        "max": 54.2796
+      },
+      "observedHoldMs": {
+        "count": 20,
+        "p50": 0.0023,
+        "p95": 0.0078,
+        "max": 0.0127
+      }
+    },
+    {
+      "variant": "early",
+      "characters": 1000082,
+      "operation": "delete-pair-visible+100",
+      "milliseconds": {
+        "count": 20,
+        "p50": 34.1342,
+        "p95": 50.473,
+        "max": 51.8779
+      },
+      "pairMilliseconds": {
+        "count": 20,
+        "p50": 178.715,
+        "p95": 190.1052,
+        "max": 194.8766
+      },
+      "insertMilliseconds": {
+        "count": 20,
+        "p50": 36.2548,
+        "p95": 45.0783,
+        "max": 45.1698
+      },
+      "actualKeyGapMs": {
+        "count": 20,
+        "p50": 137.0418,
+        "p95": 144.9859,
+        "max": 145.1049
+      },
+      "observedHoldMs": {
+        "count": 20,
+        "p50": 100.0672,
+        "p95": 101.3553,
+        "max": 101.4872
+      }
+    },
+    {
+      "variant": "early",
+      "characters": 1000082,
+      "operation": "delete-pair-visible+500",
+      "milliseconds": {
+        "count": 20,
+        "p50": 33.7506,
+        "p95": 54.8479,
+        "max": 66.8758
+      },
+      "pairMilliseconds": {
+        "count": 20,
+        "p50": 574.3553,
+        "p95": 599.1733,
+        "max": 604.2259
+      },
+      "insertMilliseconds": {
+        "count": 20,
+        "p50": 38.9133,
+        "p95": 45.6157,
+        "max": 51.9399
+      },
+      "actualKeyGapMs": {
+        "count": 20,
+        "p50": 538.8355,
+        "p95": 545.4488,
+        "max": 552.2093
+      },
+      "observedHoldMs": {
+        "count": 20,
+        "p50": 500.0456,
+        "p95": 500.5763,
+        "max": 500.961
+      }
+    },
+    {
+      "variant": "early",
+      "characters": 1000082,
+      "operation": "delete-pair-send+100",
+      "milliseconds": {
+        "count": 20,
+        "p50": 38.3857,
+        "p95": 64.8502,
+        "max": 72.6942
+      },
+      "pairMilliseconds": {
+        "count": 20,
+        "p50": 139.4753,
+        "p95": 165.4286,
+        "max": 173.3455
+      },
+      "insertMilliseconds": {
+        "count": 20,
+        "p50": 36.345,
+        "p95": 44.2767,
+        "max": 53.9996
+      },
+      "actualKeyGapMs": {
+        "count": 20,
+        "p50": 100.5784,
+        "p95": 101.6817,
+        "max": 102.1477
+      },
+      "observedHoldMs": {
+        "count": 20,
+        "p50": 63.3084,
+        "p95": 70.9877,
+        "max": 71.5067
+      }
+    },
+    {
+      "variant": "previous",
+      "characters": 1000082,
+      "operation": "delete-pair-visible+0",
+      "milliseconds": {
+        "count": 20,
+        "p50": 33.3429,
+        "p95": 50.982,
+        "max": 66.6898
+      },
+      "pairMilliseconds": {
+        "count": 20,
+        "p50": 89.6211,
+        "p95": 109.0562,
+        "max": 118.9441
+      },
+      "insertMilliseconds": {
+        "count": 20,
+        "p50": 54.283,
+        "p95": 59.8847,
+        "max": 60.6019
+      },
+      "actualKeyGapMs": {
+        "count": 20,
+        "p50": 54.2844,
+        "p95": 59.8862,
+        "max": 60.6043
+      },
+      "observedHoldMs": {
+        "count": 20,
+        "p50": 0.0018,
+        "p95": 0.0026,
+        "max": 0.0298
+      }
+    },
+    {
+      "variant": "previous",
+      "characters": 1000082,
+      "operation": "delete-pair-visible+100",
+      "milliseconds": {
+        "count": 20,
+        "p50": 33.7549,
+        "p95": 51.2168,
+        "max": 65.7306
+      },
+      "pairMilliseconds": {
+        "count": 20,
+        "p50": 195.2013,
+        "p95": 208.0142,
+        "max": 221.6038
+      },
+      "insertMilliseconds": {
+        "count": 20,
+        "p50": 54.5536,
+        "p95": 64.8618,
+        "max": 66.5792
+      },
+      "actualKeyGapMs": {
+        "count": 20,
+        "p50": 153.8211,
+        "p95": 165.3293,
+        "max": 166.4912
+      },
+      "observedHoldMs": {
+        "count": 20,
+        "p50": 100.1302,
+        "p95": 100.608,
+        "max": 100.8725
+      }
+    },
+    {
+      "variant": "previous",
+      "characters": 1000082,
+      "operation": "delete-pair-visible+500",
+      "milliseconds": {
+        "count": 20,
+        "p50": 33.6294,
+        "p95": 51.0989,
+        "max": 51.4989
+      },
+      "pairMilliseconds": {
+        "count": 20,
+        "p50": 590.405,
+        "p95": 612.1102,
+        "max": 620.5258
+      },
+      "insertMilliseconds": {
+        "count": 20,
+        "p50": 56.1239,
+        "p95": 66.5092,
+        "max": 69.0043
+      },
+      "actualKeyGapMs": {
+        "count": 20,
+        "p50": 556.067,
+        "p95": 566.6281,
+        "max": 569.0269
+      },
+      "observedHoldMs": {
+        "count": 20,
+        "p50": 500.0226,
+        "p95": 501.1051,
+        "max": 501.2806
+      }
+    },
+    {
+      "variant": "previous",
+      "characters": 1000082,
+      "operation": "delete-pair-send+100",
+      "milliseconds": {
+        "count": 20,
+        "p50": 38.7097,
+        "p95": 53.1011,
+        "max": 67.5446
+      },
+      "pairMilliseconds": {
+        "count": 20,
+        "p50": 138.6746,
+        "p95": 151.9516,
+        "max": 167.7741
+      },
+      "insertMilliseconds": {
+        "count": 20,
+        "p50": 54.1029,
+        "p95": 60.6296,
+        "max": 64.62
+      },
+      "actualKeyGapMs": {
+        "count": 20,
+        "p50": 100.3626,
+        "p95": 101.82,
+        "max": 101.997
+      },
+      "observedHoldMs": {
+        "count": 20,
+        "p50": 45.6769,
+        "p95": 52.0079,
+        "max": 55.6054
+      }
+    }
+  ]
+}

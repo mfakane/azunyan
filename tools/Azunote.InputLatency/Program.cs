@@ -27,12 +27,14 @@ internal static class Program
     private static async Task Main(string[] args)
     {
         if (args.Length < 4)
-            throw new ArgumentException("variant executable documentCharacters outputDirectory [samples=40]");
+            throw new ArgumentException("variant executable documentCharacters outputDirectory [samples=40] [all|delete-pairs]");
         var variant = args[0];
         var executable = Path.GetFullPath(args[1]);
         var characters = int.Parse(args[2], CultureInfo.InvariantCulture);
         _output = Path.GetFullPath(args[3]);
         var samples = args.Length > 4 ? int.Parse(args[4], CultureInfo.InvariantCulture) : 40;
+        var workload = args.Length > 5 ? args[5] : "all";
+        if (samples <= 0 || workload is not ("all" or "delete-pairs")) throw new ArgumentException("Invalid sample count or workload.");
         Directory.CreateDirectory(_output);
         var documentPath = Path.Combine(_output, "document.txt");
         var text = new StringBuilder(new string(' ', PrefixLength) + "\r\n" + string.Concat(Enumerable.Repeat("\r\n", 32)));
@@ -101,7 +103,7 @@ internal static class Program
                 x = bounds[0].Left; y = bounds[0].Top; height = bounds[0].Height; pitch = (x - beginning[0].Left) / PrefixLength;
             }
             await Task.Delay(1200);
-            var metadata = new { variant, characters = text.Length, samples, processId = process.Id,
+            var metadata = new { variant, characters = text.Length, samples, workload, processId = process.Id,
                 dpi = Native.GetDpiForWindow(window), x, y, pitch, height,
                 stopwatchFrequency = Stopwatch.Frequency, os = Environment.OSVersion.ToString(),
                 framework = RuntimeInformation.FrameworkDescription, started = DateTimeOffset.Now };
@@ -122,6 +124,39 @@ internal static class Program
             Console.WriteLine($"Glyph baseline={baseline}, typed={calibration}");
             if (calibration < baseline + 4) throw new InvalidOperationException("Glyph calibration failed.");
             var threshold = baseline + Math.Max(3, (calibration - baseline) / 3);
+
+            if (workload == "delete-pairs")
+            {
+                foreach (var condition in new[] { "visible+0", "visible+100", "visible+500", "send+100" })
+                {
+                    for (var i = -3; i < samples; i++)
+                    {
+                        await Task.Delay(Random.Next(80, 131));
+                        EnsureForeground(window);
+                        var inserted = Stopwatch.GetTimestamp(); Native.Character();
+                        var visible = Poll(() => glyph.CaptureInk() >= threshold);
+                        var hold = condition switch { "visible+100" => 100, "visible+500" => 500, _ => 0 };
+                        if (condition == "send+100")
+                            hold = Math.Max(0, (int)Math.Ceiling(100 - Ms(inserted, Stopwatch.GetTimestamp())));
+                        if (hold > 0) await Task.Delay(hold);
+                        EnsureForeground(window);
+                        var erased = Stopwatch.GetTimestamp(); Native.Chord(0x08);
+                        var absent = Poll(() => glyph.CaptureInk() < threshold);
+                        if (i >= 0) Results.Add(new { operation = $"delete-pair-{condition}", sample = i,
+                            milliseconds = Ms(erased, absent), pairMilliseconds = Ms(inserted, absent),
+                            insertMilliseconds = Ms(inserted, visible), actualKeyGapMs = Ms(inserted, erased),
+                            observedHoldMs = Ms(visible, erased), sentTicks = erased, observedTicks = absent,
+                            insertSentTicks = inserted, insertObservedTicks = visible });
+                    }
+                    var actual = await ReadText(editor!, cdp);
+                    if (actual != text.ToString() && actual.Replace("\n", "\r\n", StringComparison.Ordinal) != text.ToString())
+                        throw new InvalidOperationException("Deletion pair text verification failed.");
+                    Console.WriteLine($"Deletion pairs completed: {condition}");
+                }
+                File.WriteAllText(Path.Combine(_output, "samples.json"), JsonSerializer.Serialize(Results, Pretty));
+                SnapshotWindow(window, Path.Combine(_output, "final-window.png"));
+                return;
+            }
 
             for (var i = -5; i < samples; i++)
             {

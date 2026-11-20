@@ -1,0 +1,438 @@
+{
+  "controlCode": "Native master 938fc20 plus native changes through 5778263 (early input notification and status caching), excluding the Monaco shell; same archived control as the notification comparison.",
+  "updatedCode": "Rejected experimental candidate: control plus skipping empty caret-position provider replies and listener-enabled status refresh/inference metrics. The provider shortcut is not retained in production; see report and candidate patch.",
+  "note": "Two processes per variant/size; reversed variant ordering. Logging disabled; no builds or UI tests ran during final measurements. Same pixel endpoint and nearest-rank percentiles as original comparison. Continuous character samples within each burst are correlated.",
+  "patchSha256": "7a3f94bc5eb43659145af75cf6348f1fea6a460106da3d5707f29fc964e9a2b6",
+  "assemblies": {
+    "updated": {
+      "Azunyan.WinUI.dll": "D8A30C3EBA61E7664796F3765782B56A4950444BA6C9B02B67424E87D2120926",
+      "Azunote.dll": "BB7ADCE7C84E488C53E31BE1CE3FC8F8D7EA89D95D55BA3531E36CFF511B42A8",
+      "Azunyan.Core.dll": "C9695B506BB1F0C2A56DAC28D6C1BAF21F1DDE95853565D27A80EB20A8911771"
+    },
+    "control": {
+      "Azunyan.WinUI.dll": "45E38D0B3D8FDF80B1576F8FBE603A30B6FEEE1AD5482B5788FBCB6C36BCF25B",
+      "Azunote.dll": "14E73CF23A4F02053DC3AF5734B79611F78E7899C3FEACA0F757B7387D37E001",
+      "Azunyan.Core.dll": "9B59AA6156E228A9F9C845DC9AA402795DDC12846F075B4C6A0D5162FC405DE5"
+    }
+  },
+  "cases": [
+    {
+      "name": "final1-control-10k",
+      "metadata": {
+        "variant": "master",
+        "characters": 10058,
+        "samples": 40,
+        "workload": "all",
+        "processId": 103408,
+        "dpi": 96,
+        "x": 362,
+        "y": 138,
+        "pitch": 7.6875,
+        "height": 17,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T18:11:27.0761425+09:00"
+      },
+      "captureMs": {
+        "count": 815,
+        "p50": 15.8546,
+        "p95": 17.3982,
+        "max": 20.8033
+      }
+    },
+    {
+      "name": "final1-control-1m",
+      "metadata": {
+        "variant": "master",
+        "characters": 1000082,
+        "samples": 40,
+        "workload": "all",
+        "processId": 26076,
+        "dpi": 96,
+        "x": 378,
+        "y": 138,
+        "pitch": 7.6875,
+        "height": 17,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T18:13:11.1320729+09:00"
+      },
+      "captureMs": {
+        "count": 866,
+        "p50": 15.7905,
+        "p95": 17.3446,
+        "max": 20.9687
+      }
+    },
+    {
+      "name": "final1-updated-10k",
+      "metadata": {
+        "variant": "master",
+        "characters": 10058,
+        "samples": 40,
+        "workload": "all",
+        "processId": 101956,
+        "dpi": 96,
+        "x": 362,
+        "y": 138,
+        "pitch": 7.6875,
+        "height": 17,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T18:12:00.8784409+09:00"
+      },
+      "captureMs": {
+        "count": 810,
+        "p50": 15.8139,
+        "p95": 17.4248,
+        "max": 20.8137
+      }
+    },
+    {
+      "name": "final1-updated-1m",
+      "metadata": {
+        "variant": "master",
+        "characters": 1000082,
+        "samples": 40,
+        "workload": "all",
+        "processId": 14380,
+        "dpi": 96,
+        "x": 378,
+        "y": 138,
+        "pitch": 7.6875,
+        "height": 17,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T18:12:35.5714646+09:00"
+      },
+      "captureMs": {
+        "count": 866,
+        "p50": 15.7843,
+        "p95": 17.3734,
+        "max": 25.1223
+      }
+    },
+    {
+      "name": "final2-control-10k",
+      "metadata": {
+        "variant": "master",
+        "characters": 10058,
+        "samples": 40,
+        "workload": "all",
+        "processId": 66348,
+        "dpi": 96,
+        "x": 362,
+        "y": 138,
+        "pitch": 7.6875,
+        "height": 17,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T18:14:19.3342127+09:00"
+      },
+      "captureMs": {
+        "count": 819,
+        "p50": 15.7368,
+        "p95": 17.5481,
+        "max": 21.2041
+      }
+    },
+    {
+      "name": "final2-control-1m",
+      "metadata": {
+        "variant": "master",
+        "characters": 1000082,
+        "samples": 40,
+        "workload": "all",
+        "processId": 6104,
+        "dpi": 96,
+        "x": 378,
+        "y": 138,
+        "pitch": 7.6875,
+        "height": 17,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T18:14:54.0212217+09:00"
+      },
+      "captureMs": {
+        "count": 886,
+        "p50": 15.8433,
+        "p95": 17.4042,
+        "max": 22.5292
+      }
+    },
+    {
+      "name": "final2-updated-10k",
+      "metadata": {
+        "variant": "master",
+        "characters": 10058,
+        "samples": 40,
+        "workload": "all",
+        "processId": 88940,
+        "dpi": 96,
+        "x": 362,
+        "y": 138,
+        "pitch": 7.6875,
+        "height": 17,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T18:13:45.7865134+09:00"
+      },
+      "captureMs": {
+        "count": 804,
+        "p50": 15.8305,
+        "p95": 17.4306,
+        "max": 27.4605
+      }
+    },
+    {
+      "name": "final2-updated-1m",
+      "metadata": {
+        "variant": "master",
+        "characters": 1000082,
+        "samples": 40,
+        "workload": "all",
+        "processId": 52004,
+        "dpi": 96,
+        "x": 378,
+        "y": 138,
+        "pitch": 7.6875,
+        "height": 17,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T18:15:29.9761197+09:00"
+      },
+      "captureMs": {
+        "count": 864,
+        "p50": 15.7671,
+        "p95": 17.5507,
+        "max": 27.7164
+      }
+    }
+  ],
+  "groups": [
+    {
+      "characters": 10058,
+      "variant": "control",
+      "operation": "single-key",
+      "count": 80,
+      "p50": 36.9575,
+      "p95": 44.315,
+      "max": 50.801
+    },
+    {
+      "characters": 10058,
+      "variant": "control",
+      "operation": "backspace",
+      "count": 80,
+      "p50": 33.3461,
+      "p95": 49.4431,
+      "max": 50.54
+    },
+    {
+      "characters": 10058,
+      "variant": "control",
+      "operation": "continuous-20keys-s",
+      "count": 192,
+      "p50": 32.8703,
+      "p95": 48.2744,
+      "max": 50.0392
+    },
+    {
+      "characters": 10058,
+      "variant": "control",
+      "operation": "continuous-100keys-s",
+      "count": 192,
+      "p50": 126.7875,
+      "p95": 250.0953,
+      "max": 307.4935
+    },
+    {
+      "characters": 10058,
+      "variant": "control",
+      "operation": "completion-first-explicit",
+      "count": 2,
+      "p50": 84.8226,
+      "p95": 86.0372,
+      "max": 86.0372
+    },
+    {
+      "characters": 10058,
+      "variant": "control",
+      "operation": "completion-warm",
+      "count": 80,
+      "p50": 54.8247,
+      "p95": 65.7179,
+      "max": 78.0863
+    },
+    {
+      "characters": 10058,
+      "variant": "updated",
+      "operation": "single-key",
+      "count": 80,
+      "p50": 37.1408,
+      "p95": 44.3489,
+      "max": 55.0331
+    },
+    {
+      "characters": 10058,
+      "variant": "updated",
+      "operation": "backspace",
+      "count": 80,
+      "p50": 33.3566,
+      "p95": 34.2468,
+      "max": 50.1429
+    },
+    {
+      "characters": 10058,
+      "variant": "updated",
+      "operation": "continuous-20keys-s",
+      "count": 192,
+      "p50": 32.7234,
+      "p95": 48.4661,
+      "max": 53.4818
+    },
+    {
+      "characters": 10058,
+      "variant": "updated",
+      "operation": "continuous-100keys-s",
+      "count": 192,
+      "p50": 137.509,
+      "p95": 286.9288,
+      "max": 340.0717
+    },
+    {
+      "characters": 10058,
+      "variant": "updated",
+      "operation": "completion-first-explicit",
+      "count": 2,
+      "p50": 85.1212,
+      "p95": 85.726,
+      "max": 85.726
+    },
+    {
+      "characters": 10058,
+      "variant": "updated",
+      "operation": "completion-warm",
+      "count": 80,
+      "p50": 53.3187,
+      "p95": 62.6734,
+      "max": 68.5148
+    },
+    {
+      "characters": 1000082,
+      "variant": "control",
+      "operation": "single-key",
+      "count": 80,
+      "p50": 38.0295,
+      "p95": 48.2888,
+      "max": 58.6929
+    },
+    {
+      "characters": 1000082,
+      "variant": "control",
+      "operation": "backspace",
+      "count": 80,
+      "p50": 34.1115,
+      "p95": 66.7014,
+      "max": 76.4246
+    },
+    {
+      "characters": 1000082,
+      "variant": "control",
+      "operation": "continuous-20keys-s",
+      "count": 192,
+      "p50": 32.9659,
+      "p95": 35.2396,
+      "max": 50.0487
+    },
+    {
+      "characters": 1000082,
+      "variant": "control",
+      "operation": "continuous-100keys-s",
+      "count": 192,
+      "p50": 123.8391,
+      "p95": 262.1941,
+      "max": 293.4786
+    },
+    {
+      "characters": 1000082,
+      "variant": "control",
+      "operation": "completion-first-explicit",
+      "count": 2,
+      "p50": 85.1549,
+      "p95": 102.2386,
+      "max": 102.2386
+    },
+    {
+      "characters": 1000082,
+      "variant": "control",
+      "operation": "completion-warm",
+      "count": 80,
+      "p50": 61.7176,
+      "p95": 73.0164,
+      "max": 89.6881
+    },
+    {
+      "characters": 1000082,
+      "variant": "updated",
+      "operation": "single-key",
+      "count": 80,
+      "p50": 37.1068,
+      "p95": 45.01,
+      "max": 57.8435
+    },
+    {
+      "characters": 1000082,
+      "variant": "updated",
+      "operation": "backspace",
+      "count": 80,
+      "p50": 33.9578,
+      "p95": 64.6293,
+      "max": 66.6766
+    },
+    {
+      "characters": 1000082,
+      "variant": "updated",
+      "operation": "continuous-20keys-s",
+      "count": 192,
+      "p50": 33.0056,
+      "p95": 47.1308,
+      "max": 51.9081
+    },
+    {
+      "characters": 1000082,
+      "variant": "updated",
+      "operation": "continuous-100keys-s",
+      "count": 192,
+      "p50": 140.2095,
+      "p95": 267.0717,
+      "max": 306.1461
+    },
+    {
+      "characters": 1000082,
+      "variant": "updated",
+      "operation": "completion-first-explicit",
+      "count": 2,
+      "p50": 85.3933,
+      "p95": 102.298,
+      "max": 102.298
+    },
+    {
+      "characters": 1000082,
+      "variant": "updated",
+      "operation": "completion-warm",
+      "count": 80,
+      "p50": 62.0732,
+      "p95": 74.9281,
+      "max": 84.7849
+    }
+  ]
+}

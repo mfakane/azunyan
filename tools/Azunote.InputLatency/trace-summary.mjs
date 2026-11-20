@@ -24,6 +24,8 @@ for (const line of fs.readFileSync(logPath, 'utf8').split(/\r?\n/)) {
   }
   const row = inputs.get(id);
   if (!row) continue;
+  if (/\brender-start;/.test(message)) row.renderCount = (row.renderCount ?? 0) + 1;
+  if (message.startsWith('canvas-text-draw ')) row.drawCount = (row.drawCount ?? 0) + 1;
   if (message.startsWith('input-document-applied ')) row.documentAppliedMs = values.inputElapsedMs;
   if (message.startsWith('input-window-checked ')) row.windowCheckedMs = values.inputElapsedMs;
   if (message.startsWith('input-automation-notified ')) row.automationNotifiedMs = values.inputElapsedMs;
@@ -54,6 +56,12 @@ for (const kind of ['native-text', 'key-edit']) {
     'renderStartMs', 'renderPrepareMs', 'firstDrawMs', 'canvasQueueMs', 'drawMs'].map(field =>
     [field, stats(selected.map(row => row[field]).filter(Number.isFinite))]));
   groups[kind].inputsWithoutDraw = selected.filter(row => row.firstDrawMs === undefined).length;
+  groups[kind].updates = {
+    inputs: selected.length,
+    renders: selected.reduce((sum, row) => sum + (row.renderCount ?? 0), 0),
+    draws: selected.reduce((sum, row) => sum + (row.drawCount ?? 0), 0),
+    renderCount: stats(selected.map(row => row.renderCount ?? 0)),
+  };
 }
 const samples = JSON.parse(fs.readFileSync(path.join(path.dirname(metadataPath), 'samples.json'), 'utf8'));
 const isolated = samples.filter(sample => ['single-key', 'backspace'].includes(sample.operation) && sample.sentTicks)

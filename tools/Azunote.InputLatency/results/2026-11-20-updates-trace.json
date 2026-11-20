@@ -1,0 +1,319 @@
+{
+  "note": "One logging-enabled 10k process per variant, 10 isolated samples, three 32-character bursts per rate. Update counts are attributed to latest input; late callbacks need not belong causally to that input. Timing is diagnostic, excluded from final speed comparison.",
+  "cases": [
+    {
+      "variant": "before",
+      "metadata": {
+        "variant": "master",
+        "characters": 10058,
+        "samples": 10,
+        "workload": "all",
+        "processId": 101320,
+        "dpi": 96,
+        "x": 362,
+        "y": 138,
+        "pitch": 7.6875,
+        "height": 17,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T18:09:07.375331+09:00"
+      },
+      "groups": {
+        "native-text": {
+          "keyToInputMs": {
+            "count": 211,
+            "p50": 3.323,
+            "p95": 6.053,
+            "max": 12.199
+          },
+          "documentAppliedMs": {
+            "count": 211,
+            "p50": 0.032,
+            "p95": 0.071,
+            "max": 3.091
+          },
+          "windowCheckedMs": {
+            "count": 211,
+            "p50": 0.035,
+            "p95": 0.08,
+            "max": 3.447
+          },
+          "automationNotifiedMs": {
+            "count": 211,
+            "p50": 0.036,
+            "p95": 0.082,
+            "max": 3.697
+          },
+          "dispatchedMs": {
+            "count": 211,
+            "p50": 0.303,
+            "p95": 0.754,
+            "max": 11.204
+          },
+          "renderStartMs": {
+            "count": 211,
+            "p50": 0.045,
+            "p95": 0.113,
+            "max": 7.81
+          },
+          "renderPrepareMs": {
+            "count": 211,
+            "p50": 0.213,
+            "p95": 0.475,
+            "max": 11.003
+          },
+          "firstDrawMs": {
+            "count": 122,
+            "p50": 2.143,
+            "p95": 13.696,
+            "max": 48.471
+          },
+          "canvasQueueMs": {
+            "count": 122,
+            "p50": 1.156,
+            "p95": 5.94,
+            "max": 47.619
+          },
+          "drawMs": {
+            "count": 122,
+            "p50": 0.127,
+            "p95": 0.234,
+            "max": 0.411
+          },
+          "inputsWithoutDraw": 89,
+          "updates": {
+            "inputs": 211,
+            "renders": 1040,
+            "draws": 137,
+            "renderCount": {
+              "count": 211,
+              "p50": 5,
+              "p95": 5,
+              "max": 26
+            }
+          }
+        },
+        "key-edit": {
+          "keyToInputMs": {
+            "count": 210,
+            "p50": 0.934,
+            "p95": 1.636,
+            "max": 2.378
+          },
+          "documentAppliedMs": {
+            "count": 0
+          },
+          "windowCheckedMs": {
+            "count": 0
+          },
+          "automationNotifiedMs": {
+            "count": 0
+          },
+          "dispatchedMs": {
+            "count": 0
+          },
+          "renderStartMs": {
+            "count": 210,
+            "p50": 0.733,
+            "p95": 1.431,
+            "max": 6.191
+          },
+          "renderPrepareMs": {
+            "count": 210,
+            "p50": 0.418,
+            "p95": 0.748,
+            "max": 11.481
+          },
+          "firstDrawMs": {
+            "count": 206,
+            "p50": 12.688,
+            "p95": 19.128,
+            "max": 26.463
+          },
+          "canvasQueueMs": {
+            "count": 206,
+            "p50": 9,
+            "p95": 15.783,
+            "max": 23.578
+          },
+          "drawMs": {
+            "count": 206,
+            "p50": 0.101,
+            "p95": 0.179,
+            "max": 8.574
+          },
+          "inputsWithoutDraw": 4,
+          "updates": {
+            "inputs": 210,
+            "renders": 1361,
+            "draws": 229,
+            "renderCount": {
+              "count": 210,
+              "p50": 6,
+              "p95": 9,
+              "max": 11
+            }
+          }
+        }
+      }
+    },
+    {
+      "variant": "after",
+      "metadata": {
+        "variant": "master",
+        "characters": 10058,
+        "samples": 10,
+        "workload": "all",
+        "processId": 91316,
+        "dpi": 96,
+        "x": 362,
+        "y": 138,
+        "pitch": 7.6875,
+        "height": 17,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T18:10:51.7883443+09:00"
+      },
+      "groups": {
+        "native-text": {
+          "keyToInputMs": {
+            "count": 211,
+            "p50": 3.517,
+            "p95": 6.257,
+            "max": 10.354
+          },
+          "documentAppliedMs": {
+            "count": 211,
+            "p50": 0.032,
+            "p95": 0.075,
+            "max": 2.722
+          },
+          "windowCheckedMs": {
+            "count": 211,
+            "p50": 0.036,
+            "p95": 0.083,
+            "max": 3.101
+          },
+          "automationNotifiedMs": {
+            "count": 211,
+            "p50": 0.037,
+            "p95": 0.083,
+            "max": 3.296
+          },
+          "dispatchedMs": {
+            "count": 211,
+            "p50": 0.331,
+            "p95": 0.767,
+            "max": 12.812
+          },
+          "renderStartMs": {
+            "count": 211,
+            "p50": 0.049,
+            "p95": 0.122,
+            "max": 7.234
+          },
+          "renderPrepareMs": {
+            "count": 211,
+            "p50": 0.221,
+            "p95": 0.431,
+            "max": 4.231
+          },
+          "firstDrawMs": {
+            "count": 123,
+            "p50": 2.063,
+            "p95": 10.643,
+            "max": 64.766
+          },
+          "canvasQueueMs": {
+            "count": 123,
+            "p50": 1.203,
+            "p95": 6.444,
+            "max": 22.224
+          },
+          "drawMs": {
+            "count": 123,
+            "p50": 0.133,
+            "p95": 0.217,
+            "max": 0.517
+          },
+          "inputsWithoutDraw": 88,
+          "updates": {
+            "inputs": 211,
+            "renders": 826,
+            "draws": 138,
+            "renderCount": {
+              "count": 211,
+              "p50": 4,
+              "p95": 4,
+              "max": 25
+            }
+          }
+        },
+        "key-edit": {
+          "keyToInputMs": {
+            "count": 210,
+            "p50": 0.853,
+            "p95": 1.629,
+            "max": 2.031
+          },
+          "documentAppliedMs": {
+            "count": 0
+          },
+          "windowCheckedMs": {
+            "count": 0
+          },
+          "automationNotifiedMs": {
+            "count": 0
+          },
+          "dispatchedMs": {
+            "count": 0
+          },
+          "renderStartMs": {
+            "count": 210,
+            "p50": 0.742,
+            "p95": 1.42,
+            "max": 4.772
+          },
+          "renderPrepareMs": {
+            "count": 210,
+            "p50": 0.404,
+            "p95": 0.652,
+            "max": 1.064
+          },
+          "firstDrawMs": {
+            "count": 198,
+            "p50": 12.085,
+            "p95": 20.412,
+            "max": 27.976
+          },
+          "canvasQueueMs": {
+            "count": 198,
+            "p50": 8.386,
+            "p95": 16.805,
+            "max": 25.13
+          },
+          "drawMs": {
+            "count": 198,
+            "p50": 0.097,
+            "p95": 0.187,
+            "max": 0.476
+          },
+          "inputsWithoutDraw": 12,
+          "updates": {
+            "inputs": 210,
+            "renders": 1147,
+            "draws": 219,
+            "renderCount": {
+              "count": 210,
+              "p50": 5,
+              "p95": 8,
+              "max": 9
+            }
+          }
+        }
+      }
+    }
+  ]
+}

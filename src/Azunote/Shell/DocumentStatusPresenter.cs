@@ -31,6 +31,7 @@ internal sealed class DocumentStatusPresenter
 
     public void Refresh(LineEndingKind? lineEnding = null)
     {
+        using var measurement = ShellPerformance.Measure("status.refresh");
         var snapshot = _editor.Snapshot;
         var selectionStart = Math.Clamp(_editor.Selection.Start, 0, snapshot.Length);
         var lineColumn = snapshot.Lines.GetLineColumn(selectionStart);
@@ -63,6 +64,7 @@ internal sealed class DocumentStatusPresenter
             || cached.TabSize != tabSize
             || cached.Mode != mode)
         {
+            using var measurement = ShellPerformance.Measure("status.indentation-infer");
             cached = (snapshot, indentSize, tabSize, mode,
                 TextEditorCommands.GetDocumentIndentationSettings(snapshot, indentSize, tabSize, mode).DisplayName);
             _indentation = cached;

@@ -35,8 +35,13 @@ for (const characters of [10058, 1000082]) for (const variant of ['control', 'up
     groups.push({ characters, variant, operation, ...stats(selected.filter(row => row.operation === operation).map(row => row.milliseconds)) });
 }
 const builds = JSON.parse(fs.readFileSync(path.join(root, 'builds.json'), 'utf8'));
-const summary = { controlCode: 'Native master 938fc20 with the tracing, completion and Core optimizations at 50b24b7; Monaco shell excluded.',
-  updatedCode: 'Control plus early queued native input notification and DocumentStatusPresenter indentation caching.',
+const provenancePath = path.join(root, 'provenance.json');
+const provenance = fs.existsSync(provenancePath)
+  ? JSON.parse(fs.readFileSync(provenancePath, 'utf8'))
+  : { controlCode: 'Native master 938fc20 with the tracing, completion and Core optimizations at 50b24b7; Monaco shell excluded.',
+      updatedCode: 'Control plus early queued native input notification and DocumentStatusPresenter indentation caching.' };
+if (!provenance.controlCode || !provenance.updatedCode) throw new Error('Comparison provenance must name both builds.');
+const summary = { ...provenance,
   note: 'Two processes per variant/size; reversed variant ordering. Logging disabled; no builds or UI tests ran during final measurements. Same pixel endpoint and nearest-rank percentiles as original comparison. Continuous character samples within each burst are correlated.',
   patchSha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(root, '../changes.patch'))).digest('hex'),
   assemblies: Object.fromEntries(Object.entries(builds).map(([key, value]) => [key, value.assemblies])),

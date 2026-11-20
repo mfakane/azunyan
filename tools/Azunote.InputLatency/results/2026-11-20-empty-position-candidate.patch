@@ -1,0 +1,19 @@
+diff --git a/src/Azunyan.WinUI/Editor/AzunyanEditorView.Providers.cs b/src/Azunyan.WinUI/Editor/AzunyanEditorView.Providers.cs
+index 7ad169f..fb13bde 100644
+--- a/src/Azunyan.WinUI/Editor/AzunyanEditorView.Providers.cs
++++ b/src/Azunyan.WinUI/Editor/AzunyanEditorView.Providers.cs
+@@ -116,6 +116,14 @@ public sealed partial class AzunyanEditorView
+                     frame?.Viewport);
+                 RenderViewport();
+             }
++            // Hover has its own channel. With no completion request, both
++            // position providers would be excluded and the empty reply would
++            // only enqueue another frame. Keep the generation and provisional
++            // frame above so an older completion cannot reappear.
++            if (!requestCompletion || _providers.Completion is null)
++            {
++                return;
++            }
+             _ = ApplyPositionProviderResultAsync(
+                 _providerScheduler.RequestPositionAsync(
+                     snapshot,
