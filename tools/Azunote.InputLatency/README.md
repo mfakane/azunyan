@@ -6,6 +6,7 @@ Follow-up: [native stage tracing](NATIVE-TRACE-2026-11-20.md) and
 [earlier input notification and status reuse](NOTIFICATION-2026-11-20.md).
 Next: [empty provider updates and deletion pairs](UPDATES-2026-11-20.md).
 Current native rendering: [direct text presentation](PRESENTATION-2026-11-20.md).
+Fresh comparison: [optimized native versus current Monaco](HEAD-TO-HEAD-2026-11-20.md).
 
 Windows-only, foreground desktop benchmark comparing the actual Azunote binaries.
 It sends Windows `SendInput` keyboard events to each editor and observes rendered
@@ -23,6 +24,13 @@ x64 applications with the same SDK, and run the comparison:
 pwsh tools/Azunote.InputLatency/Prepare.ps1 -MasterRef master -MonacoRef aa93f54 -OutputDirectory artifacts/editor-comparison
 pwsh tools/Azunote.InputLatency/Run.ps1 -PreparedDirectory artifacts/editor-comparison
 ```
+
+To compare a newer native component against Monaco while retaining the native
+shell, add `-NativeEditorRef <commit>` to preparation. This replaces the complete
+Core/WinUI source trees and status presenter from that commit, and aligns the
+native application's Windows App SDK with the component's version. Source
+replacement is confined to the newly extracted native archive. The summary labels that column with the component
+revision, and records both the shell and component revisions plus build hashes.
 
 The runner temporarily brings each test window forward and sends real keyboard
 input. Do not cover it or use the keyboard while measuring. If it loses the

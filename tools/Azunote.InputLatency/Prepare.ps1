@@ -1,7 +1,8 @@
 param(
     [string]$MasterRef = 'master',
     [string]$MonacoRef = 'HEAD',
-    [string]$OutputDirectory = "artifacts/editor-latency-$(Get-Date -Format yyyyMMdd-HHmmss)"
+    [string]$OutputDirectory = "artifacts/editor-latency-$(Get-Date -Format yyyyMMdd-HHmmss)",
+    [string]$NativeEditorRef
 )
 $ErrorActionPreference = 'Stop'
 $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
@@ -20,6 +21,32 @@ try {
         if ($LASTEXITCODE -ne 0) { throw "Could not archive $reference" }
         $source = Join-Path $output "$variant-source"
         Expand-Archive -LiteralPath $archive -DestinationPath $source
+        if ($variant -eq 'master' -and $NativeEditorRef) {
+            # Retain the native shell while using the requested native component.
+            $revisions.nativeEditor = (git rev-parse $NativeEditorRef).Trim()
+            if ($LASTEXITCODE -ne 0) { throw "Could not resolve $NativeEditorRef" }
+            $nativeArchive = Join-Path $output 'native-editor.zip'
+            git archive $NativeEditorRef --format=zip "--output=$nativeArchive" src/Azunyan.Core src/Azunyan.WinUI src/Azunote/Shell/DocumentStatusPresenter.cs
+            if ($LASTEXITCODE -ne 0) { throw 'Could not archive native components.' }
+            $sourceRoot = [IO.Path]::GetFullPath($source)
+            foreach ($module in @('src/Azunyan.Core', 'src/Azunyan.WinUI')) {
+                $modulePath = [IO.Path]::GetFullPath((Join-Path $sourceRoot $module))
+                if (-not $modulePath.StartsWith($sourceRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
+                    throw "Native component escaped the fresh source archive: $modulePath"
+                }
+                Remove-Item -LiteralPath $modulePath -Recurse -Force
+            }
+            Expand-Archive -LiteralPath $nativeArchive -DestinationPath $source -Force
+            # Match the component's SDK instead of retaining an older shell SDK.
+            $component = [xml][IO.File]::ReadAllText((Join-Path $source 'src/Azunyan.WinUI/Azunyan.WinUI.csproj'))
+            $sdkVersion = $component.SelectSingleNode('//PackageReference[@Include="Microsoft.WindowsAppSDK"]').Version
+            $appProject = Join-Path $source 'src/Azunote/Azunote.csproj'
+            $app = [xml][IO.File]::ReadAllText($appProject)
+            $app.SelectSingleNode('//PackageReference[@Include="Microsoft.WindowsAppSDK"]').SetAttribute('Version', $sdkVersion)
+            $app.Save($appProject)
+            $revisions.nativeSdkVersion = $sdkVersion
+            $revisions.nativeLabel = "Native $($revisions.nativeEditor.Substring(0, 7))"
+        }
         $localPackages = Join-Path $repository 'artifacts/packages'
         if (Test-Path -LiteralPath $localPackages) {
             $packageDestination = Join-Path $source 'artifacts/packages'
@@ -46,6 +73,19 @@ windowSnapping = false
 powerShellWarmIdleProcesses = 0
 '@)
     }
+    $builds = @{}
+    foreach ($variant in @('master', 'monaco')) {
+        $directory = Join-Path $output "$variant-source/src/Azunote/bin/Release/net10.0-windows10.0.19041.0/win-x64"
+        $assemblies = @{}
+        foreach ($file in @('Azunote.dll', 'Azunyan.WinUI.dll', 'Azunyan.Core.dll', 'Microsoft.Graphics.Canvas.dll')) {
+            $assemblies[$file] = (Get-FileHash -LiteralPath (Join-Path $directory $file) -Algorithm SHA256).Hash
+        }
+        if (Test-Path (Join-Path $directory 'Monaco/editor.js')) {
+            $assemblies['Monaco/editor.js'] = (Get-FileHash -LiteralPath (Join-Path $directory 'Monaco/editor.js') -Algorithm SHA256).Hash
+        }
+        $builds[$variant] = $assemblies
+    }
+    $builds | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $output 'builds.json')
     $revisions | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $output 'revisions.json')
     Write-Output "Prepared benchmark builds: $output"
 } finally { Pop-Location }

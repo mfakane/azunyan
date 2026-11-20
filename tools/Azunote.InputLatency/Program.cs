@@ -103,7 +103,8 @@ internal static class Program
                 x = bounds[0].Left; y = bounds[0].Top; height = bounds[0].Height; pitch = (x - beginning[0].Left) / PrefixLength;
             }
             await Task.Delay(1200);
-            var metadata = new { variant, characters = text.Length, samples, workload, processId = process.Id,
+            var browserUserAgent = cdp is null ? null : (await cdp.Eval("navigator.userAgent")).GetString();
+            var metadata = new { variant, characters = text.Length, samples, workload, processId = process.Id, browserUserAgent,
                 dpi = Native.GetDpiForWindow(window), x, y, pitch, height,
                 stopwatchFrequency = Stopwatch.Frequency, os = Environment.OSVersion.ToString(),
                 framework = RuntimeInformation.FrameworkDescription, started = DateTimeOffset.Now };
