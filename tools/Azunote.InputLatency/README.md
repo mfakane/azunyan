@@ -9,6 +9,8 @@ Current native rendering: [direct text presentation](PRESENTATION-2026-11-20.md)
 Fresh comparison: [optimized native versus current Monaco](HEAD-TO-HEAD-2026-11-20.md).
 Completion follow-up: [virtualized labels and snapshot word indexing](COMPLETION-2026-11-20.md).
 Popup follow-up: [position-only provider presentation](POPUP-2026-11-20.md).
+Capture diagnostics: [GDI and desktop duplication](CAPTURE-2026-11-20.md).
+Completion startup: [offscreen realization buffer](REALIZATION-2026-11-20.md).
 
 Windows-only, foreground desktop benchmark comparing the actual Azunote binaries.
 It sends Windows `SendInput` keyboard events to each editor and observes rendered
