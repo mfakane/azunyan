@@ -45,10 +45,17 @@ public sealed partial class CompletionPopup : UserControl
     private bool _updatingItems;
     private readonly SolidColorBrush _labelForeground = new();
     private readonly SolidColorBrush _highlightForeground = new();
+    private int _diagnosticRenderedFrames;
+    private bool _tracingPresentation;
+
+    internal Action<string>? DiagnosticSink { get; set; }
 
     public CompletionPopup()
     {
         InitializeComponent();
+        PopupHost.Opened += (_, _) => DiagnosticSink?.Invoke("completion-popup-opened");
+        PopupBorder.Loaded += (_, _) => DiagnosticSink?.Invoke("completion-popup-loaded");
+        Unloaded += (_, _) => Hide();
         CompletionList.ItemClick += CompletionList_ItemClick;
         CompletionList.SelectionChanged += CompletionList_SelectionChanged;
         CompletionList.ContainerContentChanging += CompletionList_ContainerContentChanging;
@@ -101,6 +108,16 @@ public sealed partial class CompletionPopup : UserControl
 
         PopupHost.XamlRoot = xamlRoot;
 
+        if (DiagnosticSink is not null)
+        {
+            PopupBorder.LayoutUpdated -= CompletionPopup_LayoutUpdated;
+            PopupBorder.LayoutUpdated += CompletionPopup_LayoutUpdated;
+            _diagnosticRenderedFrames = 0;
+            CompositionTarget.Rendered -= CompletionPopup_Rendered;
+            CompositionTarget.Rendered += CompletionPopup_Rendered;
+            _tracingPresentation = true;
+        }
+
         var updateItems = !ReferenceEquals(_result, result) || _word != word;
         if (updateItems)
         {
@@ -138,6 +155,13 @@ public sealed partial class CompletionPopup : UserControl
 
     public void Hide()
     {
+        if (_tracingPresentation)
+        {
+            PopupBorder.LayoutUpdated -= CompletionPopup_LayoutUpdated;
+            CompositionTarget.Rendered -= CompletionPopup_Rendered;
+            _tracingPresentation = false;
+        }
+        DiagnosticSink = null;
         PopupHost.IsOpen = false;
         CompletionList.ItemsSource = null;
         CompletionList.SelectedIndex = -1;
@@ -235,6 +259,24 @@ public sealed partial class CompletionPopup : UserControl
 
             inlines.Add(run);
             start = end;
+        }
+    }
+
+    private void CompletionPopup_LayoutUpdated(object? sender, object args)
+    {
+        if (CompletionList.ContainerFromIndex(CompletionList.SelectedIndex) is FrameworkElement { ActualHeight: > 0 } row)
+        {
+            PopupBorder.LayoutUpdated -= CompletionPopup_LayoutUpdated;
+            DiagnosticSink?.Invoke($"completion-popup-layout; rowHeight={row.ActualHeight:F3}; height={PopupBorder.ActualHeight:F3}");
+        }
+    }
+
+    private void CompletionPopup_Rendered(object? sender, RenderedEventArgs args)
+    {
+        DiagnosticSink?.Invoke($"completion-popup-rendered; frame={++_diagnosticRenderedFrames}; frameMs={args.FrameDuration.TotalMilliseconds:F3}");
+        if (_diagnosticRenderedFrames >= 2)
+        {
+            CompositionTarget.Rendered -= CompletionPopup_Rendered;
         }
     }
 

@@ -84,6 +84,9 @@ public sealed partial class AzunyanEditorView
             .TransformPoint(new Point(0, 0));
         var start = completions.ReplacementRange.Start;
         var trace = IsDiagnosticEnabled(AzunyanDiagnosticCategory.Input);
+        CompletionPopup.DiagnosticSink = trace
+            ? message => LogDiagnostic(AzunyanDiagnosticCategory.Input, message)
+            : null;
         var started = trace ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
         CompletionPopup.Show(
             completions,

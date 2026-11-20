@@ -1,0 +1,739 @@
+{
+  "note": "Separate diagnostic runs with logging enabled. Counted events are between SendInput and first containing capture; unrelated UI work may occur in that interval. renderPreparationMs sums RenderViewport duration, including popup work performed inside it. Rendered is a global XAML callback, not proof that this popup was presented. Null lifecycle stages mean no corresponding marker was recorded. Stage medians must not be added.",
+  "control": {
+    "metadata": {
+      "variant": "master",
+      "characters": 1000082,
+      "samples": 8,
+      "workload": "all",
+      "processId": 33740,
+      "browserUserAgent": null,
+      "dpi": 96,
+      "x": 378,
+      "y": 138,
+      "pitch": 7.6875,
+      "height": 17,
+      "stopwatchFrequency": 10000000,
+      "os": "Microsoft Windows NT 10.0.26300.0",
+      "framework": ".NET 10.0.15",
+      "started": "2026-11-20T20:02:28.5627116+09:00"
+    },
+    "rows": [
+      {
+        "sample": 0,
+        "sentTicks": 563473816115,
+        "observedTicks": 563474255483,
+        "request": {
+          "ticks": 563473891653,
+          "text": "completion-request; generation=422; completion=True"
+        },
+        "apply": {
+          "ticks": 563473906692,
+          "text": "completion-apply; generation=422; readyTicks=563473905024; count=100"
+        },
+        "shown": {
+          "ticks": 563473934871,
+          "text": "completion-shown; count=100; showMs=2.043"
+        },
+        "lifecycle": [],
+        "nativePresents": 2,
+        "renderPreparations": 2,
+        "renderPreparationMs": 3.77,
+        "requestToReadyMs": 1.3371,
+        "showMethodMs": 2.043,
+        "showToRenderedMs": null,
+        "renderedToCaptureMs": null,
+        "showToCaptureMs": 32.0612,
+        "totalMs": 43.9368
+      },
+      {
+        "sample": 1,
+        "sentTicks": 563476218009,
+        "observedTicks": 563476756936,
+        "request": {
+          "ticks": 563476285102,
+          "text": "completion-request; generation=423; completion=True"
+        },
+        "apply": {
+          "ticks": 563476309482,
+          "text": "completion-apply; generation=423; readyTicks=563476305869; count=100"
+        },
+        "shown": {
+          "ticks": 563476335860,
+          "text": "completion-shown; count=100; showMs=1.998"
+        },
+        "lifecycle": [],
+        "nativePresents": 2,
+        "renderPreparations": 2,
+        "renderPreparationMs": 4.4559999999999995,
+        "requestToReadyMs": 2.0767,
+        "showMethodMs": 1.998,
+        "showToRenderedMs": null,
+        "renderedToCaptureMs": null,
+        "showToCaptureMs": 42.1076,
+        "totalMs": 53.8927
+      },
+      {
+        "sample": 2,
+        "sentTicks": 563478520232,
+        "observedTicks": 563479092717,
+        "request": {
+          "ticks": 563478602874,
+          "text": "completion-request; generation=424; completion=True"
+        },
+        "apply": {
+          "ticks": 563478636202,
+          "text": "completion-apply; generation=424; readyTicks=563478623705; count=100"
+        },
+        "shown": {
+          "ticks": 563478668480,
+          "text": "completion-shown; count=100; showMs=2.270"
+        },
+        "lifecycle": [],
+        "nativePresents": 2,
+        "renderPreparations": 2,
+        "renderPreparationMs": 4.936,
+        "requestToReadyMs": 2.0831,
+        "showMethodMs": 2.27,
+        "showToRenderedMs": null,
+        "renderedToCaptureMs": null,
+        "showToCaptureMs": 42.4237,
+        "totalMs": 57.2485
+      },
+      {
+        "sample": 3,
+        "sentTicks": 563480877637,
+        "observedTicks": 563481432226,
+        "request": {
+          "ticks": 563480954900,
+          "text": "completion-request; generation=425; completion=True"
+        },
+        "apply": {
+          "ticks": 563480976687,
+          "text": "completion-apply; generation=425; readyTicks=563480968813; count=100"
+        },
+        "shown": {
+          "ticks": 563481009928,
+          "text": "completion-shown; count=100; showMs=2.449"
+        },
+        "lifecycle": [],
+        "nativePresents": 2,
+        "renderPreparations": 2,
+        "renderPreparationMs": 4.539,
+        "requestToReadyMs": 1.3913,
+        "showMethodMs": 2.449,
+        "showToRenderedMs": null,
+        "renderedToCaptureMs": null,
+        "showToCaptureMs": 42.2298,
+        "totalMs": 55.4589
+      },
+      {
+        "sample": 4,
+        "sentTicks": 563483074444,
+        "observedTicks": 563483592807,
+        "request": {
+          "ticks": 563483146285,
+          "text": "completion-request; generation=426; completion=True"
+        },
+        "apply": {
+          "ticks": 563483163950,
+          "text": "completion-apply; generation=426; readyTicks=563483160012; count=100"
+        },
+        "shown": {
+          "ticks": 563483197743,
+          "text": "completion-shown; count=100; showMs=2.744"
+        },
+        "lifecycle": [],
+        "nativePresents": 2,
+        "renderPreparations": 2,
+        "renderPreparationMs": 4.640000000000001,
+        "requestToReadyMs": 1.3727,
+        "showMethodMs": 2.744,
+        "showToRenderedMs": null,
+        "renderedToCaptureMs": null,
+        "showToCaptureMs": 39.5064,
+        "totalMs": 51.8363
+      },
+      {
+        "sample": 5,
+        "sentTicks": 563485197968,
+        "observedTicks": 563485758433,
+        "request": {
+          "ticks": 563485308843,
+          "text": "completion-request; generation=427; completion=True"
+        },
+        "apply": {
+          "ticks": 563485322721,
+          "text": "completion-apply; generation=427; readyTicks=563485320826; count=100"
+        },
+        "shown": {
+          "ticks": 563485347518,
+          "text": "completion-shown; count=100; showMs=1.958"
+        },
+        "lifecycle": [],
+        "nativePresents": 2,
+        "renderPreparations": 2,
+        "renderPreparationMs": 3.5549999999999997,
+        "requestToReadyMs": 1.1983,
+        "showMethodMs": 1.958,
+        "showToRenderedMs": null,
+        "renderedToCaptureMs": null,
+        "showToCaptureMs": 41.0915,
+        "totalMs": 56.0465
+      },
+      {
+        "sample": 6,
+        "sentTicks": 563487207577,
+        "observedTicks": 563487760582,
+        "request": {
+          "ticks": 563487326743,
+          "text": "completion-request; generation=428; completion=True"
+        },
+        "apply": {
+          "ticks": 563487352308,
+          "text": "completion-apply; generation=428; readyTicks=563487341254; count=100"
+        },
+        "shown": {
+          "ticks": 563487378925,
+          "text": "completion-shown; count=100; showMs=1.986"
+        },
+        "lifecycle": [],
+        "nativePresents": 2,
+        "renderPreparations": 2,
+        "renderPreparationMs": 3.928,
+        "requestToReadyMs": 1.4511,
+        "showMethodMs": 1.986,
+        "showToRenderedMs": null,
+        "renderedToCaptureMs": null,
+        "showToCaptureMs": 38.1657,
+        "totalMs": 55.3005
+      },
+      {
+        "sample": 7,
+        "sentTicks": 563489189040,
+        "observedTicks": 563489759072,
+        "request": {
+          "ticks": 563489282701,
+          "text": "completion-request; generation=429; completion=True"
+        },
+        "apply": {
+          "ticks": 563489305895,
+          "text": "completion-apply; generation=429; readyTicks=563489302084; count=100"
+        },
+        "shown": {
+          "ticks": 563489332000,
+          "text": "completion-shown; count=100; showMs=1.914"
+        },
+        "lifecycle": [],
+        "nativePresents": 2,
+        "renderPreparations": 2,
+        "renderPreparationMs": 4.426,
+        "requestToReadyMs": 1.9383,
+        "showMethodMs": 1.914,
+        "showToRenderedMs": null,
+        "renderedToCaptureMs": null,
+        "showToCaptureMs": 42.7072,
+        "totalMs": 57.0032
+      }
+    ],
+    "groups": {
+      "nativePresents": {
+        "count": 8,
+        "p50": 2,
+        "p95": 2
+      },
+      "renderPreparations": {
+        "count": 8,
+        "p50": 2,
+        "p95": 2
+      },
+      "renderPreparationMs": {
+        "count": 8,
+        "p50": 4.426,
+        "p95": 4.936
+      },
+      "requestToReadyMs": {
+        "count": 8,
+        "p50": 1.3913,
+        "p95": 2.0831
+      },
+      "showMethodMs": {
+        "count": 8,
+        "p50": 1.998,
+        "p95": 2.744
+      },
+      "showToRenderedMs": {
+        "count": 0,
+        "p50": null,
+        "p95": null
+      },
+      "renderedToCaptureMs": {
+        "count": 0,
+        "p50": null,
+        "p95": null
+      },
+      "showToCaptureMs": {
+        "count": 8,
+        "p50": 41.0915,
+        "p95": 42.7072
+      },
+      "totalMs": {
+        "count": 8,
+        "p50": 55.3005,
+        "p95": 57.2485
+      }
+    }
+  },
+  "updated": {
+    "metadata": {
+      "variant": "master",
+      "characters": 1000082,
+      "samples": 8,
+      "workload": "all",
+      "processId": 101868,
+      "browserUserAgent": null,
+      "dpi": 96,
+      "x": 378,
+      "y": 138,
+      "pitch": 7.6875,
+      "height": 17,
+      "stopwatchFrequency": 10000000,
+      "os": "Microsoft Windows NT 10.0.26300.0",
+      "framework": ".NET 10.0.15",
+      "started": "2026-11-20T20:03:22.1303556+09:00"
+    },
+    "rows": [
+      {
+        "sample": 0,
+        "sentTicks": 564010245521,
+        "observedTicks": 564010667995,
+        "request": {
+          "ticks": 564010354627,
+          "text": "completion-request; generation=422; completion=True"
+        },
+        "apply": {
+          "ticks": 564010371741,
+          "text": "completion-apply; generation=422; readyTicks=564010359472; count=100"
+        },
+        "shown": {
+          "ticks": 564010393322,
+          "text": "completion-shown; count=100; showMs=2.079"
+        },
+        "lifecycle": [
+          {
+            "ticks": 564010445946,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 564010447283,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 564010465862,
+            "text": "completion-popup-rendered; frame=1; frameMs=6.857"
+          },
+          {
+            "ticks": 564010467109,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 564010482653,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.202"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.4845,
+        "showMethodMs": 2.079,
+        "showToRenderedMs": 7.254,
+        "renderedToCaptureMs": 20.2133,
+        "showToCaptureMs": 27.4673,
+        "totalMs": 42.2474
+      },
+      {
+        "sample": 1,
+        "sentTicks": 564012633662,
+        "observedTicks": 564013167842,
+        "request": {
+          "ticks": 564012704063,
+          "text": "completion-request; generation=423; completion=True"
+        },
+        "apply": {
+          "ticks": 564012722728,
+          "text": "completion-apply; generation=423; readyTicks=564012706967; count=100"
+        },
+        "shown": {
+          "ticks": 564012745751,
+          "text": "completion-shown; count=100; showMs=2.255"
+        },
+        "lifecycle": [
+          {
+            "ticks": 564012801957,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 564012803551,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 564012825426,
+            "text": "completion-popup-rendered; frame=1; frameMs=6.918"
+          },
+          {
+            "ticks": 564012827246,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 564012985647,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.334"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.2904,
+        "showMethodMs": 2.255,
+        "showToRenderedMs": 7.9675,
+        "renderedToCaptureMs": 34.2416,
+        "showToCaptureMs": 42.2091,
+        "totalMs": 53.418
+      },
+      {
+        "sample": 2,
+        "sentTicks": 564014933814,
+        "observedTicks": 564015502327,
+        "request": {
+          "ticks": 564015039613,
+          "text": "completion-request; generation=424; completion=True"
+        },
+        "apply": {
+          "ticks": 564015042366,
+          "text": "completion-apply; generation=424; readyTicks=564015040928; count=100"
+        },
+        "shown": {
+          "ticks": 564015062409,
+          "text": "completion-shown; count=100; showMs=1.963"
+        },
+        "lifecycle": [
+          {
+            "ticks": 564015127463,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 564015128629,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 564015146839,
+            "text": "completion-popup-rendered; frame=1; frameMs=6.752"
+          },
+          {
+            "ticks": 564015148586,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 564015151736,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.156"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.1315,
+        "showMethodMs": 1.963,
+        "showToRenderedMs": 8.443,
+        "renderedToCaptureMs": 35.5488,
+        "showToCaptureMs": 43.9918,
+        "totalMs": 56.8513
+      },
+      {
+        "sample": 3,
+        "sentTicks": 564017296699,
+        "observedTicks": 564017839866,
+        "request": {
+          "ticks": 564017406793,
+          "text": "completion-request; generation=425; completion=True"
+        },
+        "apply": {
+          "ticks": 564017411205,
+          "text": "completion-apply; generation=425; readyTicks=564017408156; count=100"
+        },
+        "shown": {
+          "ticks": 564017431786,
+          "text": "completion-shown; count=100; showMs=2.003"
+        },
+        "lifecycle": [
+          {
+            "ticks": 564017489852,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 564017491288,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 564017510304,
+            "text": "completion-popup-rendered; frame=1; frameMs=7.078"
+          },
+          {
+            "ticks": 564017512112,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 564017656217,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.444"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.1363,
+        "showMethodMs": 2.003,
+        "showToRenderedMs": 7.8518,
+        "renderedToCaptureMs": 32.9562,
+        "showToCaptureMs": 40.808,
+        "totalMs": 54.3167
+      },
+      {
+        "sample": 4,
+        "sentTicks": 564019477350,
+        "observedTicks": 564020008488,
+        "request": {
+          "ticks": 564019561708,
+          "text": "completion-request; generation=426; completion=True"
+        },
+        "apply": {
+          "ticks": 564019564949,
+          "text": "completion-apply; generation=426; readyTicks=564019563040; count=100"
+        },
+        "shown": {
+          "ticks": 564019585887,
+          "text": "completion-shown; count=100; showMs=2.037"
+        },
+        "lifecycle": [
+          {
+            "ticks": 564019642405,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 564019643678,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 564019663825,
+            "text": "completion-popup-rendered; frame=1; frameMs=6.742"
+          },
+          {
+            "ticks": 564019665791,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 564019824268,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.437"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.1332,
+        "showMethodMs": 2.037,
+        "showToRenderedMs": 7.7938,
+        "renderedToCaptureMs": 34.4663,
+        "showToCaptureMs": 42.2601,
+        "totalMs": 53.1138
+      },
+      {
+        "sample": 5,
+        "sentTicks": 564021610576,
+        "observedTicks": 564022021994,
+        "request": {
+          "ticks": 564021702398,
+          "text": "completion-request; generation=427; completion=True"
+        },
+        "apply": {
+          "ticks": 564021710889,
+          "text": "completion-apply; generation=427; readyTicks=564021703852; count=100"
+        },
+        "shown": {
+          "ticks": 564021731329,
+          "text": "completion-shown; count=100; showMs=1.991"
+        },
+        "lifecycle": [
+          {
+            "ticks": 564021786065,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 564021787271,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 564021813768,
+            "text": "completion-popup-rendered; frame=1; frameMs=7.011"
+          },
+          {
+            "ticks": 564021826640,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 564021831422,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.288"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.1454,
+        "showMethodMs": 1.991,
+        "showToRenderedMs": 8.2439,
+        "renderedToCaptureMs": 20.8226,
+        "showToCaptureMs": 29.0665,
+        "totalMs": 41.1418
+      },
+      {
+        "sample": 6,
+        "sentTicks": 564023472626,
+        "observedTicks": 564024016548,
+        "request": {
+          "ticks": 564023551777,
+          "text": "completion-request; generation=428; completion=True"
+        },
+        "apply": {
+          "ticks": 564023562764,
+          "text": "completion-apply; generation=428; readyTicks=564023553247; count=100"
+        },
+        "shown": {
+          "ticks": 564023585161,
+          "text": "completion-shown; count=100; showMs=2.181"
+        },
+        "lifecycle": [
+          {
+            "ticks": 564023658828,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 564023660503,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 564023682992,
+            "text": "completion-popup-rendered; frame=1; frameMs=8.236"
+          },
+          {
+            "ticks": 564023693820,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 564023826249,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.460"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.147,
+        "showMethodMs": 2.181,
+        "showToRenderedMs": 9.7831,
+        "renderedToCaptureMs": 33.3556,
+        "showToCaptureMs": 43.1387,
+        "totalMs": 54.3922
+      },
+      {
+        "sample": 7,
+        "sentTicks": 564025436973,
+        "observedTicks": 564025846859,
+        "request": {
+          "ticks": 564025522945,
+          "text": "completion-request; generation=429; completion=True"
+        },
+        "apply": {
+          "ticks": 564025536561,
+          "text": "completion-apply; generation=429; readyTicks=564025524687; count=100"
+        },
+        "shown": {
+          "ticks": 564025557725,
+          "text": "completion-shown; count=100; showMs=2.055"
+        },
+        "lifecycle": [
+          {
+            "ticks": 564025619841,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 564025621316,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 564025643518,
+            "text": "completion-popup-rendered; frame=1; frameMs=6.731"
+          },
+          {
+            "ticks": 564025645810,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 564025657024,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.254"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.1742,
+        "showMethodMs": 2.055,
+        "showToRenderedMs": 8.5793,
+        "renderedToCaptureMs": 20.3341,
+        "showToCaptureMs": 28.9134,
+        "totalMs": 40.9886
+      }
+    ],
+    "groups": {
+      "nativePresents": {
+        "count": 8,
+        "p50": 0,
+        "p95": 0
+      },
+      "renderPreparations": {
+        "count": 8,
+        "p50": 0,
+        "p95": 0
+      },
+      "renderPreparationMs": {
+        "count": 8,
+        "p50": 0,
+        "p95": 0
+      },
+      "requestToReadyMs": {
+        "count": 8,
+        "p50": 0.1454,
+        "p95": 0.4845
+      },
+      "showMethodMs": {
+        "count": 8,
+        "p50": 2.037,
+        "p95": 2.255
+      },
+      "showToRenderedMs": {
+        "count": 8,
+        "p50": 7.9675,
+        "p95": 9.7831
+      },
+      "renderedToCaptureMs": {
+        "count": 8,
+        "p50": 32.9562,
+        "p95": 35.5488
+      },
+      "showToCaptureMs": {
+        "count": 8,
+        "p50": 40.808,
+        "p95": 43.9918
+      },
+      "totalMs": {
+        "count": 8,
+        "p50": 53.1138,
+        "p95": 56.8513
+      }
+    }
+  }
+}
