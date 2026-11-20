@@ -199,3 +199,38 @@ Detailed logging adds overhead. Canvas draw completion is not presentation, and
 draw-to-capture includes compositor scheduling and the observer's quantization.
 Use this trace to locate stages; validate speedups with logging disabled using
 the common pixel endpoint.
+
+## Desktop duplication observer
+
+The harness accepts an optional final `gdi|dxgi` argument after the workload
+(`all` or `delete-pairs`). GDI remains the default, preserving the historical
+endpoint. DXGI uses one Desktop Duplication session and a cached GPU desktop
+image, then reads back each small probe rectangle. It requires one unrotated
+output containing every probe; unsupported output/format or capture loss fails
+the run rather than switching backends. The tool alone depends on pinned
+Vortice.Direct3D11 3.8.3; the editor has no added dependency.
+
+`observedTicks` and `milliseconds` still describe completion of image detection.
+DXGI samples additionally record `desktop.UpdatedTicks` and `AccumulatedFrames`.
+The former is LastPresentTime from the first acquired image containing the
+expected pixels, in QPC/Stopwatch ticks. It timestamps a desktop image update,
+not photons or an application's Present. More than one accumulated frame means
+intermediate updates were skipped. Cursor-only acquisitions do not replace the
+cached desktop timestamp. Capture spans retain these companion timestamps too.
+The full workload records companions for typing, Backspace, bursts and completion;
+the older optional delete-pairs output retains its historical fields.
+
+Compare the capture methods on identical isolated binaries, with logging off:
+
+```powershell
+pwsh tools/Azunote.InputLatency/Run-Capture.ps1 -NativeExecutable <native.exe> -MonacoExecutable <monaco.exe> -OutputDirectory artifacts/capture-comparison -Samples 40
+node tools/Azunote.InputLatency/capture-summary.mjs artifacts/capture-comparison tools/Azunote.InputLatency/results/capture-comparison.json
+```
+
+This runs two reversed-order rounds of four cases at 1m characters, retaining
+assembly hashes, metadata, raw samples, capture durations and screenshots.
+The summary rejects missing/duplicate samples and desktop timestamps outside
+the send/observation interval. Capture backends can themselves alter compositor
+behavior and CPU/GPU load: differences between their results are a measurement
+method comparison, not an editor optimization. Keep method-specific results
+separate when comparing future editor changes.

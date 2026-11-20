@@ -1,0 +1,1023 @@
+{
+  "note": "Separate diagnostic runs with logging enabled. Counted events are between SendInput and first containing capture; unrelated UI work may occur in that interval. renderPreparationMs sums RenderViewport duration, including popup work performed inside it. Rendered is a global XAML callback, not proof that this popup was presented. Null lifecycle stages mean no corresponding marker was recorded. Stage medians must not be added.",
+  "control": {
+    "metadata": {
+      "variant": "master",
+      "characters": 1000082,
+      "samples": 8,
+      "workload": "all",
+      "processId": 95724,
+      "browserUserAgent": null,
+      "captureBackend": "gdi",
+      "captureOutput": null,
+      "dpi": 96,
+      "x": 378,
+      "y": 138,
+      "pitch": 7.6875,
+      "height": 17,
+      "stopwatchFrequency": 10000000,
+      "os": "Microsoft Windows NT 10.0.26300.0",
+      "framework": ".NET 10.0.15",
+      "started": "2026-11-20T20:43:31.2173356+09:00"
+    },
+    "rows": [
+      {
+        "sample": 0,
+        "sentTicks": 588101705754,
+        "observedTicks": 588102139393,
+        "request": {
+          "ticks": 588101778155,
+          "text": "completion-request; generation=422; completion=True"
+        },
+        "apply": {
+          "ticks": 588101803662,
+          "text": "completion-apply; generation=422; readyTicks=588101781342; count=100"
+        },
+        "shown": {
+          "ticks": 588101828185,
+          "text": "completion-shown; count=100; showMs=2.387"
+        },
+        "lifecycle": [
+          {
+            "ticks": 588101872969,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 588101874212,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 588101892728,
+            "text": "completion-popup-rendered; frame=1; frameMs=6.098"
+          },
+          {
+            "ticks": 588101895042,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 588101951796,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.212"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.3187,
+        "showMethodMs": 2.387,
+        "showToRenderedMs": 6.4543,
+        "renderedToCaptureMs": 24.6665,
+        "showToCaptureMs": 31.1208,
+        "showToDesktopUpdateMs": null,
+        "renderedToDesktopUpdateMs": null,
+        "desktopUpdateToCaptureMs": null,
+        "desktopAccumulatedFrames": null,
+        "totalMs": 43.3639
+      },
+      {
+        "sample": 1,
+        "sentTicks": 588104100778,
+        "observedTicks": 588104637941,
+        "request": {
+          "ticks": 588104180454,
+          "text": "completion-request; generation=423; completion=True"
+        },
+        "apply": {
+          "ticks": 588104191891,
+          "text": "completion-apply; generation=423; readyTicks=588104182831; count=100"
+        },
+        "shown": {
+          "ticks": 588104223607,
+          "text": "completion-shown; count=100; showMs=3.015"
+        },
+        "lifecycle": [
+          {
+            "ticks": 588104271998,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 588104273168,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 588104292523,
+            "text": "completion-popup-rendered; frame=1; frameMs=6.155"
+          },
+          {
+            "ticks": 588104305274,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 588104461067,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.391"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.2377,
+        "showMethodMs": 3.015,
+        "showToRenderedMs": 6.8916,
+        "renderedToCaptureMs": 34.5418,
+        "showToCaptureMs": 41.4334,
+        "showToDesktopUpdateMs": null,
+        "renderedToDesktopUpdateMs": null,
+        "desktopUpdateToCaptureMs": null,
+        "desktopAccumulatedFrames": null,
+        "totalMs": 53.7163
+      },
+      {
+        "sample": 2,
+        "sentTicks": 588106399446,
+        "observedTicks": 588106819285,
+        "request": {
+          "ticks": 588106477779,
+          "text": "completion-request; generation=424; completion=True"
+        },
+        "apply": {
+          "ticks": 588106486576,
+          "text": "completion-apply; generation=424; readyTicks=588106479546; count=100"
+        },
+        "shown": {
+          "ticks": 588106509248,
+          "text": "completion-shown; count=100; showMs=2.217"
+        },
+        "lifecycle": [
+          {
+            "ticks": 588106572537,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 588106573758,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 588106594343,
+            "text": "completion-popup-rendered; frame=1; frameMs=6.441"
+          },
+          {
+            "ticks": 588106597478,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 588106622732,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.357"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.1767,
+        "showMethodMs": 2.217,
+        "showToRenderedMs": 8.5095,
+        "renderedToCaptureMs": 22.4942,
+        "showToCaptureMs": 31.0037,
+        "showToDesktopUpdateMs": null,
+        "renderedToDesktopUpdateMs": null,
+        "desktopUpdateToCaptureMs": null,
+        "desktopAccumulatedFrames": null,
+        "totalMs": 41.9839
+      },
+      {
+        "sample": 3,
+        "sentTicks": 588108608030,
+        "observedTicks": 588109146126,
+        "request": {
+          "ticks": 588108705747,
+          "text": "completion-request; generation=425; completion=True"
+        },
+        "apply": {
+          "ticks": 588108712745,
+          "text": "completion-apply; generation=425; readyTicks=588108707995; count=100"
+        },
+        "shown": {
+          "ticks": 588108733726,
+          "text": "completion-shown; count=100; showMs=2.050"
+        },
+        "lifecycle": [
+          {
+            "ticks": 588108795034,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 588108796291,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 588108824761,
+            "text": "completion-popup-rendered; frame=1; frameMs=7.332"
+          },
+          {
+            "ticks": 588108830482,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 588108957883,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.410"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.2248,
+        "showMethodMs": 2.05,
+        "showToRenderedMs": 9.1035,
+        "renderedToCaptureMs": 32.1365,
+        "showToCaptureMs": 41.24,
+        "showToDesktopUpdateMs": null,
+        "renderedToDesktopUpdateMs": null,
+        "desktopUpdateToCaptureMs": null,
+        "desktopAccumulatedFrames": null,
+        "totalMs": 53.8096
+      },
+      {
+        "sample": 4,
+        "sentTicks": 588110788882,
+        "observedTicks": 588111307404,
+        "request": {
+          "ticks": 588110907070,
+          "text": "completion-request; generation=426; completion=True"
+        },
+        "apply": {
+          "ticks": 588110910221,
+          "text": "completion-apply; generation=426; readyTicks=588110908797; count=100"
+        },
+        "shown": {
+          "ticks": 588110931500,
+          "text": "completion-shown; count=100; showMs=2.057"
+        },
+        "lifecycle": [
+          {
+            "ticks": 588110981879,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 588110983242,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 588111008667,
+            "text": "completion-popup-rendered; frame=1; frameMs=7.090"
+          },
+          {
+            "ticks": 588111020055,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 588111125789,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.376"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.1727,
+        "showMethodMs": 2.057,
+        "showToRenderedMs": 7.7167,
+        "renderedToCaptureMs": 29.8737,
+        "showToCaptureMs": 37.5904,
+        "showToDesktopUpdateMs": null,
+        "renderedToDesktopUpdateMs": null,
+        "desktopUpdateToCaptureMs": null,
+        "desktopAccumulatedFrames": null,
+        "totalMs": 51.8522
+      },
+      {
+        "sample": 5,
+        "sentTicks": 588112912653,
+        "observedTicks": 588113310204,
+        "request": {
+          "ticks": 588112989396,
+          "text": "completion-request; generation=427; completion=True"
+        },
+        "apply": {
+          "ticks": 588113000973,
+          "text": "completion-apply; generation=427; readyTicks=588112994501; count=100"
+        },
+        "shown": {
+          "ticks": 588113024241,
+          "text": "completion-shown; count=100; showMs=2.237"
+        },
+        "lifecycle": [
+          {
+            "ticks": 588113088535,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 588113089732,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 588113108265,
+            "text": "completion-popup-rendered; frame=1; frameMs=6.086"
+          },
+          {
+            "ticks": 588113109838,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 588113123294,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.198"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.5105,
+        "showMethodMs": 2.237,
+        "showToRenderedMs": 8.4024,
+        "renderedToCaptureMs": 20.1939,
+        "showToCaptureMs": 28.5963,
+        "showToDesktopUpdateMs": null,
+        "renderedToDesktopUpdateMs": null,
+        "desktopUpdateToCaptureMs": null,
+        "desktopAccumulatedFrames": null,
+        "totalMs": 39.7551
+      },
+      {
+        "sample": 6,
+        "sentTicks": 588114756908,
+        "observedTicks": 588115312628,
+        "request": {
+          "ticks": 588114847224,
+          "text": "completion-request; generation=428; completion=True"
+        },
+        "apply": {
+          "ticks": 588114853208,
+          "text": "completion-apply; generation=428; readyTicks=588114849043; count=100"
+        },
+        "shown": {
+          "ticks": 588114875657,
+          "text": "completion-shown; count=100; showMs=2.193"
+        },
+        "lifecycle": [
+          {
+            "ticks": 588114965004,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 588114966315,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 588115014962,
+            "text": "completion-popup-rendered; frame=1; frameMs=11.824"
+          },
+          {
+            "ticks": 588115017168,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 588115143142,
+            "text": "completion-popup-rendered; frame=2; frameMs=2.020"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.1819,
+        "showMethodMs": 2.193,
+        "showToRenderedMs": 13.9305,
+        "renderedToCaptureMs": 29.7666,
+        "showToCaptureMs": 43.6971,
+        "showToDesktopUpdateMs": null,
+        "renderedToDesktopUpdateMs": null,
+        "desktopUpdateToCaptureMs": null,
+        "desktopAccumulatedFrames": null,
+        "totalMs": 55.572
+      },
+      {
+        "sample": 7,
+        "sentTicks": 588116760213,
+        "observedTicks": 588117310600,
+        "request": {
+          "ticks": 588116857877,
+          "text": "completion-request; generation=429; completion=True"
+        },
+        "apply": {
+          "ticks": 588116869938,
+          "text": "completion-apply; generation=429; readyTicks=588116860232; count=100"
+        },
+        "shown": {
+          "ticks": 588116890562,
+          "text": "completion-shown; count=100; showMs=2.006"
+        },
+        "lifecycle": [
+          {
+            "ticks": 588116948006,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 588116949133,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 588116969470,
+            "text": "completion-popup-rendered; frame=1; frameMs=5.958"
+          },
+          {
+            "ticks": 588116978853,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 588117128514,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.420"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.2355,
+        "showMethodMs": 2.006,
+        "showToRenderedMs": 7.8908,
+        "renderedToCaptureMs": 34.113,
+        "showToCaptureMs": 42.0038,
+        "showToDesktopUpdateMs": null,
+        "renderedToDesktopUpdateMs": null,
+        "desktopUpdateToCaptureMs": null,
+        "desktopAccumulatedFrames": null,
+        "totalMs": 55.0387
+      }
+    ],
+    "groups": {
+      "nativePresents": {
+        "count": 8,
+        "p50": 0,
+        "p95": 0
+      },
+      "renderPreparations": {
+        "count": 8,
+        "p50": 0,
+        "p95": 0
+      },
+      "renderPreparationMs": {
+        "count": 8,
+        "p50": 0,
+        "p95": 0
+      },
+      "requestToReadyMs": {
+        "count": 8,
+        "p50": 0.2248,
+        "p95": 0.5105
+      },
+      "showMethodMs": {
+        "count": 8,
+        "p50": 2.193,
+        "p95": 3.015
+      },
+      "showToRenderedMs": {
+        "count": 8,
+        "p50": 7.8908,
+        "p95": 13.9305
+      },
+      "renderedToCaptureMs": {
+        "count": 8,
+        "p50": 29.7666,
+        "p95": 34.5418
+      },
+      "showToCaptureMs": {
+        "count": 8,
+        "p50": 37.5904,
+        "p95": 43.6971
+      },
+      "showToDesktopUpdateMs": {
+        "count": 0,
+        "p50": null,
+        "p95": null
+      },
+      "renderedToDesktopUpdateMs": {
+        "count": 0,
+        "p50": null,
+        "p95": null
+      },
+      "desktopUpdateToCaptureMs": {
+        "count": 0,
+        "p50": null,
+        "p95": null
+      },
+      "desktopAccumulatedFrames": {
+        "count": 0,
+        "p50": null,
+        "p95": null
+      },
+      "totalMs": {
+        "count": 8,
+        "p50": 51.8522,
+        "p95": 55.572
+      }
+    }
+  },
+  "updated": {
+    "metadata": {
+      "variant": "master",
+      "characters": 1000082,
+      "samples": 8,
+      "workload": "all",
+      "processId": 100888,
+      "browserUserAgent": null,
+      "captureBackend": "dxgi",
+      "captureOutput": {
+        "DeviceName": "\\\\.\\DISPLAY1",
+        "Left": 0,
+        "Top": 0,
+        "Right": 2560,
+        "Bottom": 1440,
+        "rotation": "Identity",
+        "adapter": "NVIDIA GeForce RTX 2070 SUPER"
+      },
+      "dpi": 96,
+      "x": 378,
+      "y": 138,
+      "pitch": 7.6875,
+      "height": 17,
+      "stopwatchFrequency": 10000000,
+      "os": "Microsoft Windows NT 10.0.26300.0",
+      "framework": ".NET 10.0.15",
+      "started": "2026-11-20T20:43:54.8939651+09:00"
+    },
+    "rows": [
+      {
+        "sample": 0,
+        "sentTicks": 588337332575,
+        "observedTicks": 588337977747,
+        "request": {
+          "ticks": 588337407896,
+          "text": "completion-request; generation=422; completion=True"
+        },
+        "apply": {
+          "ticks": 588337412304,
+          "text": "completion-apply; generation=422; readyTicks=588337411197; count=100"
+        },
+        "shown": {
+          "ticks": 588337433938,
+          "text": "completion-shown; count=100; showMs=2.103"
+        },
+        "lifecycle": [
+          {
+            "ticks": 588337487534,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 588337488723,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 588337515007,
+            "text": "completion-popup-rendered; frame=1; frameMs=6.886"
+          },
+          {
+            "ticks": 588337517294,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 588337562726,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.349"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.3301,
+        "showMethodMs": 2.103,
+        "showToRenderedMs": 8.1069,
+        "renderedToCaptureMs": 46.274,
+        "showToCaptureMs": 54.3809,
+        "showToDesktopUpdateMs": 52.1452,
+        "renderedToDesktopUpdateMs": 44.0383,
+        "desktopUpdateToCaptureMs": 2.2357,
+        "desktopAccumulatedFrames": 2,
+        "totalMs": 64.5172
+      },
+      {
+        "sample": 1,
+        "sentTicks": 588339875573,
+        "observedTicks": 588340436389,
+        "request": {
+          "ticks": 588339961372,
+          "text": "completion-request; generation=423; completion=True"
+        },
+        "apply": {
+          "ticks": 588339965507,
+          "text": "completion-apply; generation=423; readyTicks=588339964020; count=100"
+        },
+        "shown": {
+          "ticks": 588339988785,
+          "text": "completion-shown; count=100; showMs=2.272"
+        },
+        "lifecycle": [
+          {
+            "ticks": 588340060060,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 588340061385,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 588340081235,
+            "text": "completion-popup-rendered; frame=1; frameMs=6.489"
+          },
+          {
+            "ticks": 588340088229,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 588340231583,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.421"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.2648,
+        "showMethodMs": 2.272,
+        "showToRenderedMs": 9.245,
+        "renderedToCaptureMs": 35.5154,
+        "showToCaptureMs": 44.7604,
+        "showToDesktopUpdateMs": 41.9046,
+        "renderedToDesktopUpdateMs": 32.6596,
+        "desktopUpdateToCaptureMs": 2.8558,
+        "desktopAccumulatedFrames": 1,
+        "totalMs": 56.0816
+      },
+      {
+        "sample": 2,
+        "sentTicks": 588342196769,
+        "observedTicks": 588342592390,
+        "request": {
+          "ticks": 588342267267,
+          "text": "completion-request; generation=424; completion=True"
+        },
+        "apply": {
+          "ticks": 588342269942,
+          "text": "completion-apply; generation=424; readyTicks=588342268486; count=100"
+        },
+        "shown": {
+          "ticks": 588342295037,
+          "text": "completion-shown; count=100; showMs=2.466"
+        },
+        "lifecycle": [
+          {
+            "ticks": 588342342853,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 588342344166,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 588342363122,
+            "text": "completion-popup-rendered; frame=1; frameMs=6.266"
+          },
+          {
+            "ticks": 588342365043,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 588342396954,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.250"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.1219,
+        "showMethodMs": 2.466,
+        "showToRenderedMs": 6.8085,
+        "renderedToCaptureMs": 22.9268,
+        "showToCaptureMs": 29.7353,
+        "showToDesktopUpdateMs": 27.9554,
+        "renderedToDesktopUpdateMs": 21.1469,
+        "desktopUpdateToCaptureMs": 1.7799,
+        "desktopAccumulatedFrames": 1,
+        "totalMs": 39.5621
+      },
+      {
+        "sample": 3,
+        "sentTicks": 588344378180,
+        "observedTicks": 588344750831,
+        "request": {
+          "ticks": 588344458509,
+          "text": "completion-request; generation=425; completion=True"
+        },
+        "apply": {
+          "ticks": 588344462117,
+          "text": "completion-apply; generation=425; readyTicks=588344459898; count=100"
+        },
+        "shown": {
+          "ticks": 588344482245,
+          "text": "completion-shown; count=100; showMs=1.965"
+        },
+        "lifecycle": [
+          {
+            "ticks": 588344535039,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 588344536373,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 588344558088,
+            "text": "completion-popup-rendered; frame=1; frameMs=7.069"
+          },
+          {
+            "ticks": 588344559924,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 588344563679,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.198"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.1389,
+        "showMethodMs": 1.965,
+        "showToRenderedMs": 7.5843,
+        "renderedToCaptureMs": 19.2743,
+        "showToCaptureMs": 26.8586,
+        "showToDesktopUpdateMs": 26.0864,
+        "renderedToDesktopUpdateMs": 18.5021,
+        "desktopUpdateToCaptureMs": 0.7722,
+        "desktopAccumulatedFrames": 1,
+        "totalMs": 37.2651
+      },
+      {
+        "sample": 4,
+        "sentTicks": 588346398412,
+        "observedTicks": 588346922067,
+        "request": {
+          "ticks": 588346461570,
+          "text": "completion-request; generation=426; completion=True"
+        },
+        "apply": {
+          "ticks": 588346464022,
+          "text": "completion-apply; generation=426; readyTicks=588346462861; count=100"
+        },
+        "shown": {
+          "ticks": 588346484038,
+          "text": "completion-shown; count=100; showMs=1.957"
+        },
+        "lifecycle": [
+          {
+            "ticks": 588346559043,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 588346560383,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 588346580805,
+            "text": "completion-popup-rendered; frame=1; frameMs=6.487"
+          },
+          {
+            "ticks": 588346586272,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 588346734195,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.381"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.1291,
+        "showMethodMs": 1.957,
+        "showToRenderedMs": 9.6767,
+        "renderedToCaptureMs": 34.1262,
+        "showToCaptureMs": 43.8029,
+        "showToDesktopUpdateMs": 42.6739,
+        "renderedToDesktopUpdateMs": 32.9972,
+        "desktopUpdateToCaptureMs": 1.129,
+        "desktopAccumulatedFrames": 1,
+        "totalMs": 52.3655
+      },
+      {
+        "sample": 5,
+        "sentTicks": 588348525157,
+        "observedTicks": 588349087085,
+        "request": {
+          "ticks": 588348612096,
+          "text": "completion-request; generation=427; completion=True"
+        },
+        "apply": {
+          "ticks": 588348614664,
+          "text": "completion-apply; generation=427; readyTicks=588348613606; count=100"
+        },
+        "shown": {
+          "ticks": 588348636357,
+          "text": "completion-shown; count=100; showMs=2.125"
+        },
+        "lifecycle": [
+          {
+            "ticks": 588348700860,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 588348703100,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 588348731910,
+            "text": "completion-popup-rendered; frame=1; frameMs=7.252"
+          },
+          {
+            "ticks": 588348734851,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 588348903434,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.406"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.151,
+        "showMethodMs": 2.125,
+        "showToRenderedMs": 9.5553,
+        "renderedToCaptureMs": 35.5175,
+        "showToCaptureMs": 45.0728,
+        "showToDesktopUpdateMs": 43.967,
+        "renderedToDesktopUpdateMs": 34.4117,
+        "desktopUpdateToCaptureMs": 1.1058,
+        "desktopAccumulatedFrames": 1,
+        "totalMs": 56.1928
+      },
+      {
+        "sample": 6,
+        "sentTicks": 588350555642,
+        "observedTicks": 588351080950,
+        "request": {
+          "ticks": 588350627488,
+          "text": "completion-request; generation=428; completion=True"
+        },
+        "apply": {
+          "ticks": 588350634729,
+          "text": "completion-apply; generation=428; readyTicks=588350628878; count=100"
+        },
+        "shown": {
+          "ticks": 588350654302,
+          "text": "completion-shown; count=100; showMs=1.910"
+        },
+        "lifecycle": [
+          {
+            "ticks": 588350668398,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 588350801458,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 588350802720,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 588350840707,
+            "text": "completion-popup-rendered; frame=1; frameMs=10.895"
+          },
+          {
+            "ticks": 588350922061,
+            "text": "completion-popup-rendered; frame=2; frameMs=2.310"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.139,
+        "showMethodMs": 1.91,
+        "showToRenderedMs": 18.6405,
+        "renderedToCaptureMs": 24.0243,
+        "showToCaptureMs": 42.6648,
+        "showToDesktopUpdateMs": 41.9307,
+        "renderedToDesktopUpdateMs": 23.2902,
+        "desktopUpdateToCaptureMs": 0.7341,
+        "desktopAccumulatedFrames": 1,
+        "totalMs": 52.5308
+      },
+      {
+        "sample": 7,
+        "sentTicks": 588352530807,
+        "observedTicks": 588353098689,
+        "request": {
+          "ticks": 588352642934,
+          "text": "completion-request; generation=429; completion=True"
+        },
+        "apply": {
+          "ticks": 588352646062,
+          "text": "completion-apply; generation=429; readyTicks=588352644773; count=100"
+        },
+        "shown": {
+          "ticks": 588352666696,
+          "text": "completion-shown; count=100; showMs=2.018"
+        },
+        "lifecycle": [
+          {
+            "ticks": 588352736418,
+            "text": "completion-popup-layout; rowHeight=40.000; height=240.000"
+          },
+          {
+            "ticks": 588352738195,
+            "text": "completion-popup-loaded"
+          },
+          {
+            "ticks": 588352762785,
+            "text": "completion-popup-rendered; frame=1; frameMs=7.883"
+          },
+          {
+            "ticks": 588352773949,
+            "text": "completion-popup-opened"
+          },
+          {
+            "ticks": 588352903804,
+            "text": "completion-popup-rendered; frame=2; frameMs=0.389"
+          }
+        ],
+        "nativePresents": 0,
+        "renderPreparations": 0,
+        "renderPreparationMs": 0,
+        "requestToReadyMs": 0.1839,
+        "showMethodMs": 2.018,
+        "showToRenderedMs": 9.6089,
+        "renderedToCaptureMs": 33.5904,
+        "showToCaptureMs": 43.1993,
+        "showToDesktopUpdateMs": 41.4737,
+        "renderedToDesktopUpdateMs": 31.8648,
+        "desktopUpdateToCaptureMs": 1.7256,
+        "desktopAccumulatedFrames": 1,
+        "totalMs": 56.7882
+      }
+    ],
+    "groups": {
+      "nativePresents": {
+        "count": 8,
+        "p50": 0,
+        "p95": 0
+      },
+      "renderPreparations": {
+        "count": 8,
+        "p50": 0,
+        "p95": 0
+      },
+      "renderPreparationMs": {
+        "count": 8,
+        "p50": 0,
+        "p95": 0
+      },
+      "requestToReadyMs": {
+        "count": 8,
+        "p50": 0.139,
+        "p95": 0.3301
+      },
+      "showMethodMs": {
+        "count": 8,
+        "p50": 2.018,
+        "p95": 2.466
+      },
+      "showToRenderedMs": {
+        "count": 8,
+        "p50": 9.245,
+        "p95": 18.6405
+      },
+      "renderedToCaptureMs": {
+        "count": 8,
+        "p50": 33.5904,
+        "p95": 46.274
+      },
+      "showToCaptureMs": {
+        "count": 8,
+        "p50": 43.1993,
+        "p95": 54.3809
+      },
+      "showToDesktopUpdateMs": {
+        "count": 8,
+        "p50": 41.9046,
+        "p95": 52.1452
+      },
+      "renderedToDesktopUpdateMs": {
+        "count": 8,
+        "p50": 31.8648,
+        "p95": 44.0383
+      },
+      "desktopUpdateToCaptureMs": {
+        "count": 8,
+        "p50": 1.129,
+        "p95": 2.8558
+      },
+      "desktopAccumulatedFrames": {
+        "count": 8,
+        "p50": 1,
+        "p95": 2
+      },
+      "totalMs": {
+        "count": 8,
+        "p50": 52.5308,
+        "p95": 64.5172
+      }
+    }
+  }
+}

@@ -1,0 +1,1547 @@
+{
+  "builds": {
+    "native": {
+      "assemblies": {
+        "Azunyan.WinUI.dll": "3FD6C28B038E20956073CBBE9AAD1BB6913AAF91DAA35E03B15A19DA8B385225",
+        "Azunyan.Core.dll": "B952FACA3A570B2373724BD4697CB693067D00890F5786ACDED81FAA69287E94",
+        "Azunote.dll": "D3C99C035C61844A3516DE98F1A3397DA32E82C82F08D90274EDE674B35AD690"
+      },
+      "executable": "C:\\Users\\fumika\\orca\\workspaces\\azunyan\\monaco\\artifacts\\completion-presentation\\candidate-source\\src\\Azunote\\bin\\Release\\net10.0-windows10.0.19041.0\\win-x64\\Azunote.exe"
+    },
+    "monaco": {
+      "assemblies": {
+        "Azunyan.WinUI.dll": "BD3B7C6331322BF0CE1C44AED21576ED81144FB1E93F7489AD0965EE70F1DCB4",
+        "Azunyan.Core.dll": "34C5463FBFAB7DCC3DDD92911C651681376EABEED06B1F488E27E9B875B49BC5",
+        "Azunote.dll": "5337E31C9EC8D47DB68908FEC96BBA3EE8A0D95BF661291503D07B9A5D23DA49"
+      },
+      "executable": "C:\\Users\\fumika\\orca\\workspaces\\azunyan\\monaco\\artifacts\\head-to-head-6032953\\monaco-source\\src\\Azunote\\bin\\Release\\net10.0-windows10.0.19041.0\\win-x64\\Azunote.exe"
+    },
+    "observer": {
+      "assemblySha256": "37EBBB65218342B6BE22032182C0481AEDE8FAE86BAF539ACA6EC8357B4B13EB"
+    }
+  },
+  "cases": [
+    {
+      "name": "round1-native-gdi",
+      "metadata": {
+        "variant": "native",
+        "characters": 1000082,
+        "samples": 40,
+        "workload": "all",
+        "processId": 60068,
+        "browserUserAgent": null,
+        "captureBackend": "gdi",
+        "captureOutput": null,
+        "dpi": 96,
+        "x": 378,
+        "y": 138,
+        "pitch": 7.6875,
+        "height": 17,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T20:38:35.9216185+09:00"
+      },
+      "operations": {
+        "single-key": {
+          "observedMs": {
+            "n": 40,
+            "p50": 18.5605,
+            "p95": 24.9781,
+            "min": 7.441,
+            "max": 26.8537
+          }
+        },
+        "backspace": {
+          "observedMs": {
+            "n": 40,
+            "p50": 16.5881,
+            "p95": 18.5177,
+            "min": 14.8701,
+            "max": 33.5627
+          }
+        },
+        "continuous-20keys-s": {
+          "observedMs": {
+            "n": 96,
+            "p50": 16.1052,
+            "p95": 17.0686,
+            "min": 14.922,
+            "max": 17.2497
+          }
+        },
+        "continuous-100keys-s": {
+          "observedMs": {
+            "n": 96,
+            "p50": 20.4874,
+            "p95": 29.6284,
+            "min": 8.4535,
+            "max": 33.105
+          }
+        },
+        "completion-first-explicit": {
+          "observedMs": {
+            "n": 1,
+            "p50": 102.6239,
+            "p95": 102.6239,
+            "min": 102.6239,
+            "max": 102.6239
+          }
+        },
+        "completion-warm": {
+          "observedMs": {
+            "n": 40,
+            "p50": 48.069,
+            "p95": 57.1356,
+            "min": 37.8187,
+            "max": 58.7121
+          }
+        }
+      },
+      "captureMs": {
+        "n": 682,
+        "p50": 16.0398,
+        "p95": 17.4751,
+        "min": 2.0232,
+        "max": 29.4611
+      }
+    },
+    {
+      "name": "round1-native-dxgi",
+      "metadata": {
+        "variant": "native",
+        "characters": 1000082,
+        "samples": 40,
+        "workload": "all",
+        "processId": 60756,
+        "browserUserAgent": null,
+        "captureBackend": "dxgi",
+        "captureOutput": {
+          "DeviceName": "\\\\.\\DISPLAY1",
+          "Left": 0,
+          "Top": 0,
+          "Right": 2560,
+          "Bottom": 1440,
+          "rotation": "Identity",
+          "adapter": "NVIDIA GeForce RTX 2070 SUPER"
+        },
+        "dpi": 96,
+        "x": 378,
+        "y": 138,
+        "pitch": 7.6875,
+        "height": 17,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T20:39:08.8379336+09:00"
+      },
+      "operations": {
+        "single-key": {
+          "observedMs": {
+            "n": 40,
+            "p50": 17.9091,
+            "p95": 26.5151,
+            "min": 9.8991,
+            "max": 28.5434
+          },
+          "desktopUpdatedMs": {
+            "n": 40,
+            "p50": 16.0535,
+            "p95": 24.9881,
+            "min": 8.7934,
+            "max": 26.9875
+          },
+          "updateToObservationMs": {
+            "n": 40,
+            "p50": 1.3293,
+            "p95": 2.7834,
+            "min": 0.4712,
+            "max": 3.3563
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "backspace": {
+          "observedMs": {
+            "n": 40,
+            "p50": 17.3036,
+            "p95": 26.5226,
+            "min": 13.6083,
+            "max": 33.6111
+          },
+          "desktopUpdatedMs": {
+            "n": 40,
+            "p50": 15.7616,
+            "p95": 24.9355,
+            "min": 12.2584,
+            "max": 32.4985
+          },
+          "updateToObservationMs": {
+            "n": 40,
+            "p50": 1.3796,
+            "p95": 2.3741,
+            "min": 0.5092,
+            "max": 3.0557
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "continuous-20keys-s": {
+          "observedMs": {
+            "n": 96,
+            "p50": 15.8862,
+            "p95": 17.7874,
+            "min": 8.6134,
+            "max": 33.2985
+          },
+          "desktopUpdatedMs": {
+            "n": 96,
+            "p50": 15.1539,
+            "p95": 16.9419,
+            "min": 8.0144,
+            "max": 32.3354
+          },
+          "updateToObservationMs": {
+            "n": 96,
+            "p50": 0.6395,
+            "p95": 0.9106,
+            "min": 0.4655,
+            "max": 1.5132
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "continuous-100keys-s": {
+          "observedMs": {
+            "n": 96,
+            "p50": 32.2232,
+            "p95": 63.1232,
+            "min": 13.807,
+            "max": 73.1958
+          },
+          "desktopUpdatedMs": {
+            "n": 96,
+            "p50": 31.3146,
+            "p95": 62.2641,
+            "min": 12.9202,
+            "max": 72.6088
+          },
+          "updateToObservationMs": {
+            "n": 96,
+            "p50": 0.7201,
+            "p95": 1.0514,
+            "min": 0.4793,
+            "max": 1.2972
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "completion-first-explicit": {
+          "observedMs": {
+            "n": 1,
+            "p50": 105.4749,
+            "p95": 105.4749,
+            "min": 105.4749,
+            "max": 105.4749
+          },
+          "desktopUpdatedMs": {
+            "n": 1,
+            "p50": 104.7343,
+            "p95": 104.7343,
+            "min": 104.7343,
+            "max": 104.7343
+          },
+          "updateToObservationMs": {
+            "n": 1,
+            "p50": 0.7406,
+            "p95": 0.7406,
+            "min": 0.7406,
+            "max": 0.7406
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "completion-warm": {
+          "observedMs": {
+            "n": 40,
+            "p50": 51.0867,
+            "p95": 61.9999,
+            "min": 37.6671,
+            "max": 74.0262
+          },
+          "desktopUpdatedMs": {
+            "n": 40,
+            "p50": 49.3741,
+            "p95": 60.2936,
+            "min": 36.5884,
+            "max": 72.5973
+          },
+          "updateToObservationMs": {
+            "n": 40,
+            "p50": 1.3708,
+            "p95": 2.6486,
+            "min": 0.68,
+            "max": 2.9344
+          },
+          "accumulatedMoreThanOne": 7
+        }
+      },
+      "captureMs": {
+        "n": 128555,
+        "p50": 0.0318,
+        "p95": 0.1052,
+        "min": 0.0216,
+        "max": 4.6561
+      }
+    },
+    {
+      "name": "round1-monaco-gdi",
+      "metadata": {
+        "variant": "monaco",
+        "characters": 1000082,
+        "samples": 40,
+        "workload": "all",
+        "processId": 51336,
+        "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+        "captureBackend": "gdi",
+        "captureOutput": null,
+        "dpi": 96,
+        "x": 378,
+        "y": 132,
+        "pitch": 7.6875,
+        "height": 19,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T20:40:15.5376258+09:00"
+      },
+      "operations": {
+        "single-key": {
+          "observedMs": {
+            "n": 40,
+            "p50": 19.5965,
+            "p95": 28.3562,
+            "min": 10.3634,
+            "max": 40.3391
+          }
+        },
+        "backspace": {
+          "observedMs": {
+            "n": 40,
+            "p50": 33.2632,
+            "p95": 34.8237,
+            "min": 16.0436,
+            "max": 48.7894
+          }
+        },
+        "continuous-20keys-s": {
+          "observedMs": {
+            "n": 96,
+            "p50": 18.3787,
+            "p95": 34.6419,
+            "min": 14.802,
+            "max": 35.9652
+          }
+        },
+        "continuous-100keys-s": {
+          "observedMs": {
+            "n": 96,
+            "p50": 114.0935,
+            "p95": 193.718,
+            "min": 15.7298,
+            "max": 214.2093
+          }
+        },
+        "completion-first-explicit": {
+          "observedMs": {
+            "n": 1,
+            "p50": 35.2536,
+            "p95": 35.2536,
+            "min": 35.2536,
+            "max": 35.2536
+          }
+        },
+        "completion-warm": {
+          "observedMs": {
+            "n": 40,
+            "p50": 39.9667,
+            "p95": 48.7037,
+            "min": 29.7455,
+            "max": 53.0984
+          }
+        }
+      },
+      "captureMs": {
+        "n": 659,
+        "p50": 16.1182,
+        "p95": 17.6751,
+        "min": 2.2666,
+        "max": 22.5486
+      }
+    },
+    {
+      "name": "round1-monaco-dxgi",
+      "metadata": {
+        "variant": "monaco",
+        "characters": 1000082,
+        "samples": 40,
+        "workload": "all",
+        "processId": 79756,
+        "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+        "captureBackend": "dxgi",
+        "captureOutput": {
+          "DeviceName": "\\\\.\\DISPLAY1",
+          "Left": 0,
+          "Top": 0,
+          "Right": 2560,
+          "Bottom": 1440,
+          "rotation": "Identity",
+          "adapter": "NVIDIA GeForce RTX 2070 SUPER"
+        },
+        "dpi": 96,
+        "x": 378,
+        "y": 132,
+        "pitch": 7.6875,
+        "height": 19,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T20:39:42.4821413+09:00"
+      },
+      "operations": {
+        "single-key": {
+          "observedMs": {
+            "n": 40,
+            "p50": 20.4513,
+            "p95": 36.9628,
+            "min": 10.6039,
+            "max": 38.7561
+          },
+          "desktopUpdatedMs": {
+            "n": 40,
+            "p50": 18.6961,
+            "p95": 35.5381,
+            "min": 9.5009,
+            "max": 36.0351
+          },
+          "updateToObservationMs": {
+            "n": 40,
+            "p50": 1.3215,
+            "p95": 2.8065,
+            "min": 0.6699,
+            "max": 3.3866
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "backspace": {
+          "observedMs": {
+            "n": 40,
+            "p50": 18.836,
+            "p95": 35.4456,
+            "min": 15.4023,
+            "max": 36.6926
+          },
+          "desktopUpdatedMs": {
+            "n": 40,
+            "p50": 16.1048,
+            "p95": 33.542,
+            "min": 13.4443,
+            "max": 33.6314
+          },
+          "updateToObservationMs": {
+            "n": 40,
+            "p50": 1.3761,
+            "p95": 3.199,
+            "min": 0.5977,
+            "max": 3.7275
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "continuous-20keys-s": {
+          "observedMs": {
+            "n": 96,
+            "p50": 21.9549,
+            "p95": 32.5733,
+            "min": 8.3966,
+            "max": 33.5504
+          },
+          "desktopUpdatedMs": {
+            "n": 96,
+            "p50": 21.3313,
+            "p95": 32.0203,
+            "min": 7.9291,
+            "max": 32.5343
+          },
+          "updateToObservationMs": {
+            "n": 96,
+            "p50": 0.6023,
+            "p95": 1.001,
+            "min": 0.4164,
+            "max": 1.1347
+          },
+          "accumulatedMoreThanOne": 1
+        },
+        "continuous-100keys-s": {
+          "observedMs": {
+            "n": 96,
+            "p50": 131.0979,
+            "p95": 190.382,
+            "min": 14.2616,
+            "max": 204.662
+          },
+          "desktopUpdatedMs": {
+            "n": 96,
+            "p50": 130.1733,
+            "p95": 189.2087,
+            "min": 13.6282,
+            "max": 204.1794
+          },
+          "updateToObservationMs": {
+            "n": 96,
+            "p50": 0.6383,
+            "p95": 1.0824,
+            "min": 0.4377,
+            "max": 1.5565
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "completion-first-explicit": {
+          "observedMs": {
+            "n": 1,
+            "p50": 49.6352,
+            "p95": 49.6352,
+            "min": 49.6352,
+            "max": 49.6352
+          },
+          "desktopUpdatedMs": {
+            "n": 1,
+            "p50": 48.1115,
+            "p95": 48.1115,
+            "min": 48.1115,
+            "max": 48.1115
+          },
+          "updateToObservationMs": {
+            "n": 1,
+            "p50": 1.5237,
+            "p95": 1.5237,
+            "min": 1.5237,
+            "max": 1.5237
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "completion-warm": {
+          "observedMs": {
+            "n": 40,
+            "p50": 41.2104,
+            "p95": 60.3813,
+            "min": 30.8203,
+            "max": 66.7923
+          },
+          "desktopUpdatedMs": {
+            "n": 40,
+            "p50": 40.1593,
+            "p95": 58.11,
+            "min": 30.006,
+            "max": 65.0792
+          },
+          "updateToObservationMs": {
+            "n": 40,
+            "p50": 1.2312,
+            "p95": 2.3483,
+            "min": 0.6751,
+            "max": 2.5868
+          },
+          "accumulatedMoreThanOne": 0
+        }
+      },
+      "captureMs": {
+        "n": 129012,
+        "p50": 0.0321,
+        "p95": 0.1565,
+        "min": 0.0218,
+        "max": 5.318
+      }
+    },
+    {
+      "name": "round2-native-gdi",
+      "metadata": {
+        "variant": "native",
+        "characters": 1000082,
+        "samples": 40,
+        "workload": "all",
+        "processId": 14392,
+        "browserUserAgent": null,
+        "captureBackend": "gdi",
+        "captureOutput": null,
+        "dpi": 96,
+        "x": 378,
+        "y": 138,
+        "pitch": 7.6875,
+        "height": 17,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T20:42:27.4287+09:00"
+      },
+      "operations": {
+        "single-key": {
+          "observedMs": {
+            "n": 40,
+            "p50": 17.7632,
+            "p95": 23.6717,
+            "min": 7.624,
+            "max": 25.1109
+          }
+        },
+        "backspace": {
+          "observedMs": {
+            "n": 40,
+            "p50": 16.7614,
+            "p95": 17.6953,
+            "min": 13.7347,
+            "max": 33.1905
+          }
+        },
+        "continuous-20keys-s": {
+          "observedMs": {
+            "n": 96,
+            "p50": 16.026,
+            "p95": 17.5072,
+            "min": 14.677,
+            "max": 18.8975
+          }
+        },
+        "continuous-100keys-s": {
+          "observedMs": {
+            "n": 96,
+            "p50": 22.965,
+            "p95": 49.0305,
+            "min": 8.4472,
+            "max": 58.2799
+          }
+        },
+        "completion-first-explicit": {
+          "observedMs": {
+            "n": 1,
+            "p50": 101.0475,
+            "p95": 101.0475,
+            "min": 101.0475,
+            "max": 101.0475
+          }
+        },
+        "completion-warm": {
+          "observedMs": {
+            "n": 40,
+            "p50": 46.6512,
+            "p95": 54.3586,
+            "min": 37.6122,
+            "max": 57.8397
+          }
+        }
+      },
+      "captureMs": {
+        "n": 687,
+        "p50": 16.0427,
+        "p95": 17.4413,
+        "min": 1.6891,
+        "max": 22.928
+      }
+    },
+    {
+      "name": "round2-native-dxgi",
+      "metadata": {
+        "variant": "native",
+        "characters": 1000082,
+        "samples": 40,
+        "workload": "all",
+        "processId": 104336,
+        "browserUserAgent": null,
+        "captureBackend": "dxgi",
+        "captureOutput": {
+          "DeviceName": "\\\\.\\DISPLAY1",
+          "Left": 0,
+          "Top": 0,
+          "Right": 2560,
+          "Bottom": 1440,
+          "rotation": "Identity",
+          "adapter": "NVIDIA GeForce RTX 2070 SUPER"
+        },
+        "dpi": 96,
+        "x": 378,
+        "y": 138,
+        "pitch": 7.6875,
+        "height": 17,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T20:41:54.3128546+09:00"
+      },
+      "operations": {
+        "single-key": {
+          "observedMs": {
+            "n": 40,
+            "p50": 21.0299,
+            "p95": 29.0404,
+            "min": 12.6453,
+            "max": 30.1441
+          },
+          "desktopUpdatedMs": {
+            "n": 40,
+            "p50": 20.4337,
+            "p95": 27.8028,
+            "min": 11.4447,
+            "max": 28.9164
+          },
+          "updateToObservationMs": {
+            "n": 40,
+            "p50": 1.0254,
+            "p95": 2.3699,
+            "min": 0.5303,
+            "max": 3.3211
+          },
+          "accumulatedMoreThanOne": 15
+        },
+        "backspace": {
+          "observedMs": {
+            "n": 40,
+            "p50": 17.2162,
+            "p95": 33.6002,
+            "min": 14.8937,
+            "max": 39.2975
+          },
+          "desktopUpdatedMs": {
+            "n": 40,
+            "p50": 15.8399,
+            "p95": 32.432,
+            "min": 14.0349,
+            "max": 38.2047
+          },
+          "updateToObservationMs": {
+            "n": 40,
+            "p50": 1.117,
+            "p95": 2.2436,
+            "min": 0.473,
+            "max": 3.0562
+          },
+          "accumulatedMoreThanOne": 21
+        },
+        "continuous-20keys-s": {
+          "observedMs": {
+            "n": 96,
+            "p50": 14.6415,
+            "p95": 27.2368,
+            "min": 9.8393,
+            "max": 28.9715
+          },
+          "desktopUpdatedMs": {
+            "n": 96,
+            "p50": 13.8713,
+            "p95": 26.5147,
+            "min": 9.3447,
+            "max": 28.3803
+          },
+          "updateToObservationMs": {
+            "n": 96,
+            "p50": 0.5912,
+            "p95": 1.0541,
+            "min": 0.4175,
+            "max": 2.3579
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "continuous-100keys-s": {
+          "observedMs": {
+            "n": 96,
+            "p50": 26.0565,
+            "p95": 42.585,
+            "min": 11.0679,
+            "max": 49.5472
+          },
+          "desktopUpdatedMs": {
+            "n": 96,
+            "p50": 25.4829,
+            "p95": 41.9767,
+            "min": 10.4465,
+            "max": 49.0159
+          },
+          "updateToObservationMs": {
+            "n": 96,
+            "p50": 0.5815,
+            "p95": 0.8597,
+            "min": 0.4478,
+            "max": 1.0664
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "completion-first-explicit": {
+          "observedMs": {
+            "n": 1,
+            "p50": 95.6596,
+            "p95": 95.6596,
+            "min": 95.6596,
+            "max": 95.6596
+          },
+          "desktopUpdatedMs": {
+            "n": 1,
+            "p50": 93.6969,
+            "p95": 93.6969,
+            "min": 93.6969,
+            "max": 93.6969
+          },
+          "updateToObservationMs": {
+            "n": 1,
+            "p50": 1.9627,
+            "p95": 1.9627,
+            "min": 1.9627,
+            "max": 1.9627
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "completion-warm": {
+          "observedMs": {
+            "n": 40,
+            "p50": 48.6478,
+            "p95": 58.9756,
+            "min": 37.0689,
+            "max": 62.9288
+          },
+          "desktopUpdatedMs": {
+            "n": 40,
+            "p50": 47.8928,
+            "p95": 56.9542,
+            "min": 36.3614,
+            "max": 61.2775
+          },
+          "updateToObservationMs": {
+            "n": 40,
+            "p50": 1.7453,
+            "p95": 3.1394,
+            "min": 0.6407,
+            "max": 3.497
+          },
+          "accumulatedMoreThanOne": 0
+        }
+      },
+      "captureMs": {
+        "n": 130157,
+        "p50": 0.0311,
+        "p95": 0.1132,
+        "min": 0.0218,
+        "max": 4.7663
+      }
+    },
+    {
+      "name": "round2-monaco-gdi",
+      "metadata": {
+        "variant": "monaco",
+        "characters": 1000082,
+        "samples": 40,
+        "workload": "all",
+        "processId": 99152,
+        "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+        "captureBackend": "gdi",
+        "captureOutput": null,
+        "dpi": 96,
+        "x": 378,
+        "y": 132,
+        "pitch": 7.6875,
+        "height": 19,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T20:40:48.4771286+09:00"
+      },
+      "operations": {
+        "single-key": {
+          "observedMs": {
+            "n": 40,
+            "p50": 19.2163,
+            "p95": 27.2565,
+            "min": 8.8304,
+            "max": 29.154
+          }
+        },
+        "backspace": {
+          "observedMs": {
+            "n": 40,
+            "p50": 17.202,
+            "p95": 34.1279,
+            "min": 16.0061,
+            "max": 34.6305
+          }
+        },
+        "continuous-20keys-s": {
+          "observedMs": {
+            "n": 96,
+            "p50": 16.3706,
+            "p95": 32.9197,
+            "min": 10.057,
+            "max": 34.0167
+          }
+        },
+        "continuous-100keys-s": {
+          "observedMs": {
+            "n": 96,
+            "p50": 120.1175,
+            "p95": 173.1681,
+            "min": 15.5295,
+            "max": 189.2248
+          }
+        },
+        "completion-first-explicit": {
+          "observedMs": {
+            "n": 1,
+            "p50": 35.2832,
+            "p95": 35.2832,
+            "min": 35.2832,
+            "max": 35.2832
+          }
+        },
+        "completion-warm": {
+          "observedMs": {
+            "n": 40,
+            "p50": 39.9977,
+            "p95": 49.4364,
+            "min": 28.8556,
+            "max": 54.1627
+          }
+        }
+      },
+      "captureMs": {
+        "n": 658,
+        "p50": 16.13,
+        "p95": 17.7204,
+        "min": 1.8928,
+        "max": 21.8167
+      }
+    },
+    {
+      "name": "round2-monaco-dxgi",
+      "metadata": {
+        "variant": "monaco",
+        "characters": 1000082,
+        "samples": 40,
+        "workload": "all",
+        "processId": 94556,
+        "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+        "captureBackend": "dxgi",
+        "captureOutput": {
+          "DeviceName": "\\\\.\\DISPLAY1",
+          "Left": 0,
+          "Top": 0,
+          "Right": 2560,
+          "Bottom": 1440,
+          "rotation": "Identity",
+          "adapter": "NVIDIA GeForce RTX 2070 SUPER"
+        },
+        "dpi": 96,
+        "x": 378,
+        "y": 132,
+        "pitch": 7.6875,
+        "height": 19,
+        "stopwatchFrequency": 10000000,
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "framework": ".NET 10.0.15",
+        "started": "2026-11-20T20:41:21.6606224+09:00"
+      },
+      "operations": {
+        "single-key": {
+          "observedMs": {
+            "n": 40,
+            "p50": 16.4996,
+            "p95": 34.1005,
+            "min": 10.3183,
+            "max": 37.7276
+          },
+          "desktopUpdatedMs": {
+            "n": 40,
+            "p50": 14.8387,
+            "p95": 31.9035,
+            "min": 7.9116,
+            "max": 35.9205
+          },
+          "updateToObservationMs": {
+            "n": 40,
+            "p50": 1.2219,
+            "p95": 2.7739,
+            "min": 0.6239,
+            "max": 3.4266
+          },
+          "accumulatedMoreThanOne": 2
+        },
+        "backspace": {
+          "observedMs": {
+            "n": 40,
+            "p50": 26.8974,
+            "p95": 34.9416,
+            "min": 14.5982,
+            "max": 43.1129
+          },
+          "desktopUpdatedMs": {
+            "n": 40,
+            "p50": 25.2973,
+            "p95": 33.8611,
+            "min": 13.3602,
+            "max": 41.9074
+          },
+          "updateToObservationMs": {
+            "n": 40,
+            "p50": 1.0834,
+            "p95": 2.1149,
+            "min": 0.6558,
+            "max": 2.5463
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "continuous-20keys-s": {
+          "observedMs": {
+            "n": 96,
+            "p50": 15.1694,
+            "p95": 31.5506,
+            "min": 13.7297,
+            "max": 33.1702
+          },
+          "desktopUpdatedMs": {
+            "n": 96,
+            "p50": 14.4833,
+            "p95": 30.5325,
+            "min": 13.2602,
+            "max": 32.3822
+          },
+          "updateToObservationMs": {
+            "n": 96,
+            "p50": 0.6103,
+            "p95": 1.0181,
+            "min": 0.4099,
+            "max": 1.6039
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "continuous-100keys-s": {
+          "observedMs": {
+            "n": 96,
+            "p50": 111.9958,
+            "p95": 187.1902,
+            "min": 13.0821,
+            "max": 217.027
+          },
+          "desktopUpdatedMs": {
+            "n": 96,
+            "p50": 111.3338,
+            "p95": 186.6667,
+            "min": 12.6693,
+            "max": 216.5035
+          },
+          "updateToObservationMs": {
+            "n": 96,
+            "p50": 0.6098,
+            "p95": 0.9846,
+            "min": 0.4128,
+            "max": 1.3663
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "completion-first-explicit": {
+          "observedMs": {
+            "n": 1,
+            "p50": 37.883,
+            "p95": 37.883,
+            "min": 37.883,
+            "max": 37.883
+          },
+          "desktopUpdatedMs": {
+            "n": 1,
+            "p50": 35.8298,
+            "p95": 35.8298,
+            "min": 35.8298,
+            "max": 35.8298
+          },
+          "updateToObservationMs": {
+            "n": 1,
+            "p50": 2.0532,
+            "p95": 2.0532,
+            "min": 2.0532,
+            "max": 2.0532
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "completion-warm": {
+          "observedMs": {
+            "n": 40,
+            "p50": 41.2268,
+            "p95": 61.8938,
+            "min": 32.747,
+            "max": 66.2019
+          },
+          "desktopUpdatedMs": {
+            "n": 40,
+            "p50": 39.95,
+            "p95": 60.4791,
+            "min": 31.4668,
+            "max": 65.5549
+          },
+          "updateToObservationMs": {
+            "n": 40,
+            "p50": 1.1913,
+            "p95": 2.4617,
+            "min": 0.647,
+            "max": 3.038
+          },
+          "accumulatedMoreThanOne": 0
+        }
+      },
+      "captureMs": {
+        "n": 130286,
+        "p50": 0.0321,
+        "p95": 0.157,
+        "min": 0.0219,
+        "max": 5.4204
+      }
+    }
+  ],
+  "pooled": [
+    {
+      "variant": "native",
+      "backend": "gdi",
+      "operations": {
+        "single-key": {
+          "observedMs": {
+            "n": 80,
+            "p50": 17.9589,
+            "p95": 23.8171,
+            "min": 7.441,
+            "max": 26.8537
+          }
+        },
+        "backspace": {
+          "observedMs": {
+            "n": 80,
+            "p50": 16.6859,
+            "p95": 18.5177,
+            "min": 13.7347,
+            "max": 33.5627
+          }
+        },
+        "continuous-20keys-s": {
+          "observedMs": {
+            "n": 192,
+            "p50": 16.0906,
+            "p95": 17.1654,
+            "min": 14.677,
+            "max": 18.8975
+          }
+        },
+        "continuous-100keys-s": {
+          "observedMs": {
+            "n": 192,
+            "p50": 22.0282,
+            "p95": 39.7038,
+            "min": 8.4472,
+            "max": 58.2799
+          }
+        },
+        "completion-first-explicit": {
+          "observedMs": {
+            "n": 2,
+            "p50": 101.0475,
+            "p95": 102.6239,
+            "min": 101.0475,
+            "max": 102.6239
+          }
+        },
+        "completion-warm": {
+          "observedMs": {
+            "n": 80,
+            "p50": 47.9391,
+            "p95": 56.1988,
+            "min": 37.6122,
+            "max": 58.7121
+          }
+        }
+      },
+      "captureMs": {
+        "n": 1369,
+        "p50": 16.0427,
+        "p95": 17.4648,
+        "min": 1.6891,
+        "max": 29.4611
+      }
+    },
+    {
+      "variant": "native",
+      "backend": "dxgi",
+      "operations": {
+        "single-key": {
+          "observedMs": {
+            "n": 80,
+            "p50": 19.9582,
+            "p95": 28.1043,
+            "min": 9.8991,
+            "max": 30.1441
+          },
+          "desktopUpdatedMs": {
+            "n": 80,
+            "p50": 18.6072,
+            "p95": 26.9875,
+            "min": 8.7934,
+            "max": 28.9164
+          },
+          "updateToObservationMs": {
+            "n": 80,
+            "p50": 1.1129,
+            "p95": 2.7834,
+            "min": 0.4712,
+            "max": 3.3563
+          },
+          "accumulatedMoreThanOne": 15
+        },
+        "backspace": {
+          "observedMs": {
+            "n": 80,
+            "p50": 17.2717,
+            "p95": 33.3417,
+            "min": 13.6083,
+            "max": 39.2975
+          },
+          "desktopUpdatedMs": {
+            "n": 80,
+            "p50": 15.8399,
+            "p95": 32.0105,
+            "min": 12.2584,
+            "max": 38.2047
+          },
+          "updateToObservationMs": {
+            "n": 80,
+            "p50": 1.2713,
+            "p95": 2.3741,
+            "min": 0.473,
+            "max": 3.0562
+          },
+          "accumulatedMoreThanOne": 21
+        },
+        "continuous-20keys-s": {
+          "observedMs": {
+            "n": 192,
+            "p50": 15.6719,
+            "p95": 21.1179,
+            "min": 8.6134,
+            "max": 33.2985
+          },
+          "desktopUpdatedMs": {
+            "n": 192,
+            "p50": 14.9858,
+            "p95": 20.6413,
+            "min": 8.0144,
+            "max": 32.3354
+          },
+          "updateToObservationMs": {
+            "n": 192,
+            "p50": 0.6095,
+            "p95": 0.9309,
+            "min": 0.4175,
+            "max": 2.3579
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "continuous-100keys-s": {
+          "observedMs": {
+            "n": 192,
+            "p50": 28.7393,
+            "p95": 50.5807,
+            "min": 11.0679,
+            "max": 73.1958
+          },
+          "desktopUpdatedMs": {
+            "n": 192,
+            "p50": 28.1121,
+            "p95": 50.1014,
+            "min": 10.4465,
+            "max": 72.6088
+          },
+          "updateToObservationMs": {
+            "n": 192,
+            "p50": 0.6272,
+            "p95": 0.9679,
+            "min": 0.4478,
+            "max": 1.2972
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "completion-first-explicit": {
+          "observedMs": {
+            "n": 2,
+            "p50": 95.6596,
+            "p95": 105.4749,
+            "min": 95.6596,
+            "max": 105.4749
+          },
+          "desktopUpdatedMs": {
+            "n": 2,
+            "p50": 93.6969,
+            "p95": 104.7343,
+            "min": 93.6969,
+            "max": 104.7343
+          },
+          "updateToObservationMs": {
+            "n": 2,
+            "p50": 0.7406,
+            "p95": 1.9627,
+            "min": 0.7406,
+            "max": 1.9627
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "completion-warm": {
+          "observedMs": {
+            "n": 80,
+            "p50": 50.2744,
+            "p95": 61.293,
+            "min": 37.0689,
+            "max": 74.0262
+          },
+          "desktopUpdatedMs": {
+            "n": 80,
+            "p50": 48.5495,
+            "p95": 58.9137,
+            "min": 36.3614,
+            "max": 72.5973
+          },
+          "updateToObservationMs": {
+            "n": 80,
+            "p50": 1.5,
+            "p95": 2.9344,
+            "min": 0.6407,
+            "max": 3.497
+          },
+          "accumulatedMoreThanOne": 7
+        }
+      },
+      "captureMs": {
+        "n": 258712,
+        "p50": 0.0315,
+        "p95": 0.1089,
+        "min": 0.0216,
+        "max": 4.7663
+      }
+    },
+    {
+      "variant": "monaco",
+      "backend": "gdi",
+      "operations": {
+        "single-key": {
+          "observedMs": {
+            "n": 80,
+            "p50": 19.5099,
+            "p95": 28.3562,
+            "min": 8.8304,
+            "max": 40.3391
+          }
+        },
+        "backspace": {
+          "observedMs": {
+            "n": 80,
+            "p50": 32.5898,
+            "p95": 34.6575,
+            "min": 16.0061,
+            "max": 48.7894
+          }
+        },
+        "continuous-20keys-s": {
+          "observedMs": {
+            "n": 192,
+            "p50": 17.3335,
+            "p95": 34.2114,
+            "min": 10.057,
+            "max": 35.9652
+          }
+        },
+        "continuous-100keys-s": {
+          "observedMs": {
+            "n": 192,
+            "p50": 118.8072,
+            "p95": 182.9427,
+            "min": 15.5295,
+            "max": 214.2093
+          }
+        },
+        "completion-first-explicit": {
+          "observedMs": {
+            "n": 2,
+            "p50": 35.2536,
+            "p95": 35.2832,
+            "min": 35.2536,
+            "max": 35.2832
+          }
+        },
+        "completion-warm": {
+          "observedMs": {
+            "n": 80,
+            "p50": 39.9977,
+            "p95": 49.1663,
+            "min": 28.8556,
+            "max": 54.1627
+          }
+        }
+      },
+      "captureMs": {
+        "n": 1317,
+        "p50": 16.122,
+        "p95": 17.6761,
+        "min": 1.8928,
+        "max": 22.5486
+      }
+    },
+    {
+      "variant": "monaco",
+      "backend": "dxgi",
+      "operations": {
+        "single-key": {
+          "observedMs": {
+            "n": 80,
+            "p50": 19.5632,
+            "p95": 35.7198,
+            "min": 10.3183,
+            "max": 38.7561
+          },
+          "desktopUpdatedMs": {
+            "n": 80,
+            "p50": 18.4712,
+            "p95": 34.5275,
+            "min": 7.9116,
+            "max": 36.0351
+          },
+          "updateToObservationMs": {
+            "n": 80,
+            "p50": 1.3215,
+            "p95": 2.8065,
+            "min": 0.6239,
+            "max": 3.4266
+          },
+          "accumulatedMoreThanOne": 2
+        },
+        "backspace": {
+          "observedMs": {
+            "n": 80,
+            "p50": 26.8974,
+            "p95": 35.4456,
+            "min": 14.5982,
+            "max": 43.1129
+          },
+          "desktopUpdatedMs": {
+            "n": 80,
+            "p50": 25.2973,
+            "p95": 33.607,
+            "min": 13.3602,
+            "max": 41.9074
+          },
+          "updateToObservationMs": {
+            "n": 80,
+            "p50": 1.2055,
+            "p95": 3.1506,
+            "min": 0.5977,
+            "max": 3.7275
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "continuous-20keys-s": {
+          "observedMs": {
+            "n": 192,
+            "p50": 16.0292,
+            "p95": 32.213,
+            "min": 8.3966,
+            "max": 33.5504
+          },
+          "desktopUpdatedMs": {
+            "n": 192,
+            "p50": 15.3893,
+            "p95": 31.6337,
+            "min": 7.9291,
+            "max": 32.5343
+          },
+          "updateToObservationMs": {
+            "n": 192,
+            "p50": 0.6037,
+            "p95": 1.0048,
+            "min": 0.4099,
+            "max": 1.6039
+          },
+          "accumulatedMoreThanOne": 1
+        },
+        "continuous-100keys-s": {
+          "observedMs": {
+            "n": 192,
+            "p50": 124.3287,
+            "p95": 187.6964,
+            "min": 13.0821,
+            "max": 217.027
+          },
+          "desktopUpdatedMs": {
+            "n": 192,
+            "p50": 123.5646,
+            "p95": 187.2449,
+            "min": 12.6693,
+            "max": 216.5035
+          },
+          "updateToObservationMs": {
+            "n": 192,
+            "p50": 0.6334,
+            "p95": 1.0824,
+            "min": 0.4128,
+            "max": 1.5565
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "completion-first-explicit": {
+          "observedMs": {
+            "n": 2,
+            "p50": 37.883,
+            "p95": 49.6352,
+            "min": 37.883,
+            "max": 49.6352
+          },
+          "desktopUpdatedMs": {
+            "n": 2,
+            "p50": 35.8298,
+            "p95": 48.1115,
+            "min": 35.8298,
+            "max": 48.1115
+          },
+          "updateToObservationMs": {
+            "n": 2,
+            "p50": 1.5237,
+            "p95": 2.0532,
+            "min": 1.5237,
+            "max": 2.0532
+          },
+          "accumulatedMoreThanOne": 0
+        },
+        "completion-warm": {
+          "observedMs": {
+            "n": 80,
+            "p50": 41.2268,
+            "p95": 61.8938,
+            "min": 30.8203,
+            "max": 66.7923
+          },
+          "desktopUpdatedMs": {
+            "n": 80,
+            "p50": 40.1377,
+            "p95": 60.4791,
+            "min": 30.006,
+            "max": 65.5549
+          },
+          "updateToObservationMs": {
+            "n": 80,
+            "p50": 1.2312,
+            "p95": 2.4617,
+            "min": 0.647,
+            "max": 3.038
+          },
+          "accumulatedMoreThanOne": 0
+        }
+      },
+      "captureMs": {
+        "n": 259298,
+        "p50": 0.0321,
+        "p95": 0.1567,
+        "min": 0.0218,
+        "max": 5.4204
+      }
+    }
+  ]
+}

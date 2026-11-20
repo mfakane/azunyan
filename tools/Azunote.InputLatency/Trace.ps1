@@ -2,7 +2,8 @@ param(
     [Parameter(Mandatory)][string]$Executable,
     [Parameter(Mandatory)][string]$OutputDirectory,
     [int]$Characters = 10000,
-    [int]$Samples = 20
+    [int]$Samples = 20,
+    [ValidateSet('gdi', 'dxgi')][string]$CaptureBackend = 'gdi'
 )
 $ErrorActionPreference = 'Stop'
 # Enable [debug] logging = ["key", "input", "render"] in the isolated build first.
@@ -12,7 +13,7 @@ $output = [IO.Path]::GetFullPath($OutputDirectory)
 if (Test-Path -LiteralPath $output) { throw "Choose a new output directory: $output" }
 $log = Join-Path $env:TEMP "Azunote/logs/azunote-$(Get-Date -Format yyyyMMdd).log"
 $before = if (Test-Path -LiteralPath $log) { [IO.File]::ReadAllText($log).Length } else { 0 }
-& "$PSScriptRoot/bin/Release/net10.0-windows/Azunote.InputLatency.exe" master $Executable $Characters $output $Samples
+& "$PSScriptRoot/bin/Release/net10.0-windows/Azunote.InputLatency.exe" master $Executable $Characters $output $Samples all $CaptureBackend
 if ($LASTEXITCODE -ne 0) { throw "Trace workload failed: $output" }
 Start-Sleep -Seconds 1
 $slice = [IO.File]::ReadAllText($log).Substring($before)

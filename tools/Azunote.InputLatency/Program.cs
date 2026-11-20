@@ -27,13 +27,15 @@ internal static class Program
     private static async Task Main(string[] args)
     {
         if (args.Length < 4)
-            throw new ArgumentException("variant executable documentCharacters outputDirectory [samples=40] [all|delete-pairs]");
+            throw new ArgumentException("variant executable documentCharacters outputDirectory [samples=40] [all|delete-pairs] [gdi|dxgi]");
         var variant = args[0];
         var executable = Path.GetFullPath(args[1]);
         var characters = int.Parse(args[2], CultureInfo.InvariantCulture);
         _output = Path.GetFullPath(args[3]);
         var samples = args.Length > 4 ? int.Parse(args[4], CultureInfo.InvariantCulture) : 40;
         var workload = args.Length > 5 ? args[5] : "all";
+        var captureBackend = args.Length > 6 ? args[6] : "gdi";
+        if (captureBackend is not ("gdi" or "dxgi")) throw new ArgumentException("Invalid capture backend.");
         if (samples <= 0 || workload is not ("all" or "delete-pairs")) throw new ArgumentException("Invalid sample count or workload.");
         Directory.CreateDirectory(_output);
         var documentPath = Path.Combine(_output, "document.txt");
@@ -104,7 +106,9 @@ internal static class Program
             }
             await Task.Delay(1200);
             var browserUserAgent = cdp is null ? null : (await cdp.Eval("navigator.userAgent")).GetString();
+            ScreenProbe.InitializeCapture(captureBackend, (int)x, (int)y);
             var metadata = new { variant, characters = text.Length, samples, workload, processId = process.Id, browserUserAgent,
+                captureBackend, captureOutput = ScreenProbe.CaptureDescription,
                 dpi = Native.GetDpiForWindow(window), x, y, pitch, height,
                 stopwatchFrequency = Stopwatch.Frequency, os = Environment.OSVersion.ToString(),
                 framework = RuntimeInformation.FrameworkDescription, started = DateTimeOffset.Now };
@@ -165,10 +169,10 @@ internal static class Program
                 await Task.Delay(Random.Next(80, 131));
                 var started = Stopwatch.GetTimestamp(); Native.Character();
                 var detected = Poll(() => glyph.CaptureInk() >= threshold);
-                if (i >= 0) Results.Add(new { operation = "single-key", sample = i, milliseconds = Ms(started, detected), sentTicks = started, observedTicks = detected, polls = glyph.Captures });
+                if (i >= 0) Results.Add(new { operation = "single-key", sample = i, milliseconds = Ms(started, detected), sentTicks = started, observedTicks = detected, desktop = glyph.DesktopObservation, polls = glyph.Captures });
                 var eraseStarted = Stopwatch.GetTimestamp(); Native.Chord(0x08);
                 var erased = Poll(() => glyph.CaptureInk() < threshold);
-                if (i >= 0) Results.Add(new { operation = "backspace", sample = i, milliseconds = Ms(eraseStarted, erased), sentTicks = eraseStarted, observedTicks = erased });
+                if (i >= 0) Results.Add(new { operation = "backspace", sample = i, milliseconds = Ms(eraseStarted, erased), sentTicks = eraseStarted, observedTicks = erased, desktop = glyph.DesktopObservation });
                 glyph.Captures = 0;
             }
             Console.WriteLine("Single key completed");
@@ -182,6 +186,7 @@ internal static class Program
                 {
                     EnsureForeground(window);
                     var sent = new long[count]; var seen = new long[count]; var sentCount = 0;
+                    var desktop = new ScreenProbe.DesktopFrame?[count];
                     var clock = Stopwatch.GetTimestamp();
                     Exception? sendFailure = null;
                     using var stopSender = new CancellationTokenSource();
@@ -214,13 +219,16 @@ internal static class Program
                             for (var k = 0; k < Volatile.Read(ref sentCount); k++)
                             {
                                 if (seen[k] == 0 && row.Ink((int)Math.Round(k * pitch) + 2, Math.Max(3, (int)Math.Floor(pitch) - 3)) >= threshold)
+                                {
                                     seen[k] = captured;
+                                    desktop[k] = row.DesktopObservation;
+                                }
                             }
                             if (Ms(clock, captured) > count * interval + 10000) throw new TimeoutException("Continuous input glyphs did not appear.");
                         }
                     }
                     finally { stopSender.Cancel(); sender.Join(5000); }
-                    for (var k = 0; k < count; k++) Results.Add(new { operation = $"continuous-{1000 / interval}keys-s", sample = run * count + k, milliseconds = Ms(sent[k], seen[k]), sentTicks = sent[k], observedTicks = seen[k], actualSendOffsetMs = Ms(clock, sent[k]) });
+                    for (var k = 0; k < count; k++) Results.Add(new { operation = $"continuous-{1000 / interval}keys-s", sample = run * count + k, milliseconds = Ms(sent[k], seen[k]), sentTicks = sent[k], observedTicks = seen[k], desktop = desktop[k], actualSendOffsetMs = Ms(clock, sent[k]) });
                     var actual = await ReadText(editor!, cdp);
                     if (!actual.StartsWith(new string(' ', PrefixLength) + new string('m', count) + "\r\n", StringComparison.Ordinal)
                         && !actual.StartsWith(new string(' ', PrefixLength) + new string('m', count) + "\n", StringComparison.Ordinal))
@@ -245,7 +253,7 @@ internal static class Program
                 await Task.Delay(Random.Next(80, 131));
                 var started = Stopwatch.GetTimestamp(); Native.Chord(0x11, 0x20);
                 var detected = Poll(() => popup.CaptureInk() > popupBaseline + 25, timeoutMs: 5000);
-                Results.Add(new { operation = i == -1 ? "completion-first-explicit" : "completion-warm", sample = i, milliseconds = Ms(started, detected), sentTicks = started, observedTicks = detected, polls = popup.Captures });
+                Results.Add(new { operation = i == -1 ? "completion-first-explicit" : "completion-warm", sample = i, milliseconds = Ms(started, detected), sentTicks = started, observedTicks = detected, desktop = popup.DesktopObservation, polls = popup.Captures });
                 if (i == 0) SnapshotWindow(window, Path.Combine(_output, "completion-window.png"));
                 Native.Chord(0x1B);
                 Poll(() => popup.CaptureInk() <= popupBaseline + 5);
@@ -273,6 +281,7 @@ internal static class Program
             if (!process.HasExited) { process.Kill(entireProcessTree: true); await process.WaitForExitAsync(); }
             if (restore && previousForeground != 0) Native.SetForegroundWindow(previousForeground);
             _ = Native.timeEndPeriod(1);
+            ScreenProbe.DisposeCapture();
         }
     }
 
@@ -378,7 +387,17 @@ internal sealed unsafe class ScreenProbe : IDisposable
     internal static readonly List<double> CaptureMilliseconds = [];
     internal static readonly List<object> Geometries = [];
     internal static readonly List<CaptureSpan> CaptureSpans = [];
-    internal readonly record struct CaptureSpan(int ProbeId, long StartedTicks, long EndedTicks);
+    internal readonly record struct CaptureSpan(int ProbeId, long StartedTicks, long EndedTicks, DesktopFrame? Desktop);
+    internal readonly record struct DesktopFrame(long UpdatedTicks, uint AccumulatedFrames);
+    private static DesktopCapture? _desktop;
+    internal static object? CaptureDescription => _desktop?.Description;
+    internal static void InitializeCapture(string backend, int x, int y)
+    {
+        if (backend == "dxgi") _desktop = new DesktopCapture(x, y);
+    }
+    internal static void DisposeCapture() { _desktop?.Dispose(); _desktop = null; }
+    private readonly Vortice.Direct3D11.ID3D11Texture2D? _region;
+    internal DesktopFrame? DesktopObservation { get; private set; }
     private readonly int _probeId;
     private readonly nint _screen, _memory, _bitmap, _previous, _pixels;
     private readonly int _x, _y, _width, _height;
@@ -387,6 +406,7 @@ internal sealed unsafe class ScreenProbe : IDisposable
     {
         _x = x; _y = y; _width = width; _height = height;
         _probeId = Geometries.Count;
+        _region = _desktop?.CreateRegion(x, y, width, height);
         Geometries.Add(new { probeId = _probeId, x, y, width, height });
         _screen = Native.GetDC(0); _memory = Native.CreateCompatibleDC(_screen);
         var info = new Native.BitmapInfo { Size = 40, Width = width, Height = -height, Planes = 1, BitCount = 32 };
@@ -396,11 +416,20 @@ internal sealed unsafe class ScreenProbe : IDisposable
     public void Capture()
     {
         var started = Stopwatch.GetTimestamp();
-        if (!Native.BitBlt(_memory, 0, 0, _width, _height, _screen, _x, _y, 0x00CC0020)) throw new InvalidOperationException("Screen capture failed.");
-        Native.GdiFlush(); Captures++;
+        if (_desktop is not null)
+        {
+            _desktop.Capture(_region!, _x, _y, _width, _height, _pixels);
+            DesktopObservation = new DesktopFrame(_desktop.LastPresentTicks, _desktop.AccumulatedFrames);
+        }
+        else
+        {
+            if (!Native.BitBlt(_memory, 0, 0, _width, _height, _screen, _x, _y, 0x00CC0020)) throw new InvalidOperationException("Screen capture failed.");
+            Native.GdiFlush();
+        }
+        Captures++;
         var ended = Stopwatch.GetTimestamp();
         CaptureMilliseconds.Add((ended - started) * 1000.0 / Stopwatch.Frequency);
-        CaptureSpans.Add(new CaptureSpan(_probeId, started, ended));
+        CaptureSpans.Add(new CaptureSpan(_probeId, started, ended, DesktopObservation));
     }
     public int CaptureInk() { Capture(); return Ink(0, _width); }
     public int Ink(int x, int width)
@@ -421,6 +450,7 @@ internal sealed unsafe class ScreenProbe : IDisposable
     }
     public void Dispose()
     {
+        _region?.Dispose();
         Native.SelectObject(_memory, _previous); Native.DeleteObject(_bitmap);
         Native.DeleteDC(_memory); _ = Native.ReleaseDC(0, _screen);
     }

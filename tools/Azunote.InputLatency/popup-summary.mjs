@@ -32,6 +32,9 @@ function read(directory) {
     const ms = (first, last) => (last - first) * 1000 / metadata.stopwatchFrequency;
     const lifecycle = selected.filter(event => event.ticks >= apply.ticks && event.text.startsWith('completion-popup-'));
     const firstRendered = lifecycle.find(event => event.text.startsWith('completion-popup-rendered;'));
+    const desktop = sample.desktop?.UpdatedTicks;
+    if (desktop !== undefined && (desktop < sample.sentTicks || desktop > sample.observedTicks))
+      throw new Error(`Invalid desktop timestamp: ${directory} sample ${sample.sample}`);
     const renders = selected.filter(event => event.text.startsWith('render-finished;'));
     return { sample: sample.sample, sentTicks: sample.sentTicks, observedTicks: sample.observedTicks,
       request, apply, shown, lifecycle,
@@ -42,10 +45,15 @@ function read(directory) {
       showMethodMs: Number(shown.text.match(/showMs=([\d.]+)/)[1]),
       showToRenderedMs: firstRendered ? ms(shown.ticks, firstRendered.ticks) : null,
       renderedToCaptureMs: firstRendered ? ms(firstRendered.ticks, sample.observedTicks) : null,
-      showToCaptureMs: ms(shown.ticks, sample.observedTicks), totalMs: sample.milliseconds };
+      showToCaptureMs: ms(shown.ticks, sample.observedTicks),
+      showToDesktopUpdateMs: desktop === undefined ? null : ms(shown.ticks, desktop),
+      renderedToDesktopUpdateMs: desktop === undefined || !firstRendered ? null : ms(firstRendered.ticks, desktop),
+      desktopUpdateToCaptureMs: desktop === undefined ? null : ms(desktop, sample.observedTicks),
+      desktopAccumulatedFrames: sample.desktop?.AccumulatedFrames ?? null, totalMs: sample.milliseconds };
   });
   const groups = Object.fromEntries(['nativePresents', 'renderPreparations', 'renderPreparationMs',
-    'requestToReadyMs', 'showMethodMs', 'showToRenderedMs', 'renderedToCaptureMs', 'showToCaptureMs', 'totalMs']
+    'requestToReadyMs', 'showMethodMs', 'showToRenderedMs', 'renderedToCaptureMs', 'showToCaptureMs',
+    'showToDesktopUpdateMs', 'renderedToDesktopUpdateMs', 'desktopUpdateToCaptureMs', 'desktopAccumulatedFrames', 'totalMs']
     .map(key => [key, stats(rows.map(row => row[key]))]));
   return { metadata, rows, groups };
 }
