@@ -26,6 +26,64 @@ public sealed class AzunoteUiTests : IDisposable
     }
 
     [AzunoteUiFact]
+    public void Completion_scrolls_to_last_candidate_and_reopens_with_current_labels()
+    {
+        var editor = _fixture.Editor;
+        var value = AzunoteUiFixture.WaitForValuePattern(editor);
+        var original = value.Current.Value;
+        var words = string.Join(" ", Enumerable.Range(0, 120).Select(i => $"benchmarkAlpha{i:D3}"));
+        var source = "ben\r\nbenchmarkBeta benchmarkBeta " + words;
+        try
+        {
+            void WaitCandidate(string label) => AzunoteUiFixture.WaitFor(
+                () => _fixture.Window.FindFirst(TreeScope.Descendants, new AndCondition(
+                    new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.ListItem),
+                    new PropertyCondition(AutomationElement.NameProperty, label))),
+                $"The completion list did not expose candidate {label}.");
+
+            void Open(string document, string label)
+            {
+                value.SetValue(document);
+                AzunoteUiFixture.WaitForDocumentText(
+                    AzunoteUiFixture.WaitForTextPattern(editor), text => text == document);
+                editor.SetFocus();
+                Assert.Equal(_fixture.Window.Current.NativeWindowHandle, GetForegroundWindow());
+                SendKeyChord(0x11, 0x24); // Ctrl+Home
+                SendKeyChord(0x23); // End of prefix line
+                SendKeyChord(0x11, 0x20);
+                WaitCandidate(label);
+            }
+
+            Open(source, "benchmarkBeta");
+            SendKeyChord(0x26); // Up wraps to the last of 100 candidates, beyond the visible rows.
+            WaitCandidate("benchmarkAlpha098");
+            SendKeyChord(0x0D);
+            AzunoteUiFixture.WaitForDocumentText(AzunoteUiFixture.WaitForTextPattern(editor),
+                text => text == source.Replace("ben\r\n", "benchmarkAlpha098\r\n", StringComparison.Ordinal));
+
+            Open(source, "benchmarkBeta");
+            SendUnicodeText("chmarkAlpha11");
+            WaitCandidate("benchmarkAlpha110");
+            SendKeyChord(0x09);
+            AzunoteUiFixture.WaitForDocumentText(AzunoteUiFixture.WaitForTextPattern(editor),
+                text => text == source.Replace("ben\r\n", "benchmarkAlpha110\r\n", StringComparison.Ordinal));
+
+            Open("uni\r\nuniqueSecond uniqueFirst uniqueSecond", "uniqueSecond");
+            SendKeyChord(0x1B);
+            Assert.Equal("uni\r\nuniqueSecond uniqueFirst uniqueSecond", value.Current.Value);
+            SendKeyChord(0x11, 0x20);
+            WaitCandidate("uniqueSecond");
+            SendKeyChord(0x09); // Tab accepts the current result after Escape/reopen.
+            AzunoteUiFixture.WaitForDocumentText(AzunoteUiFixture.WaitForTextPattern(editor),
+                text => text == "uniqueSecond\r\nuniqueSecond uniqueFirst uniqueSecond");
+        }
+        finally
+        {
+            value.SetValue(original);
+        }
+    }
+
+    [AzunoteUiFact]
     public void Native_unicode_input_replaces_selection_deletes_graphemes_and_saves_crlf()
     {
         var root = Directory.CreateTempSubdirectory("azunote-native-input-");

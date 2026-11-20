@@ -106,6 +106,10 @@ public sealed partial class AzunyanEditorView
         if (requestPosition)
         {
             var generation = NextProviderGeneration(ref _positionProviderGeneration);
+            if (IsDiagnosticEnabled(AzunyanDiagnosticCategory.Input))
+            {
+                LogDiagnostic(AzunyanDiagnosticCategory.Input, $"completion-request; generation={generation}; completion={requestCompletion}");
+            }
             if (!requestDocument)
             {
                 var frame = GetCurrentFrame();
@@ -295,6 +299,7 @@ public sealed partial class AzunyanEditorView
             return;
         }
 
+        var readyTicks = System.Diagnostics.Stopwatch.GetTimestamp();
         DispatcherQueue.TryEnqueueReporting(() =>
         {
             try
@@ -307,6 +312,10 @@ public sealed partial class AzunyanEditorView
                 }
 
                 var currentFrame = GetCurrentFrame();
+                if (IsDiagnosticEnabled(AzunyanDiagnosticCategory.Input))
+                {
+                    LogDiagnostic(AzunyanDiagnosticCategory.Input, $"completion-apply; generation={generation}; readyTicks={readyTicks}; count={result.Completions?.Items.Count ?? 0}");
+                }
                 PublishProviderFrame(new EditorProviderFrame(
                     result.Context.Snapshot,
                     Document.Selection,

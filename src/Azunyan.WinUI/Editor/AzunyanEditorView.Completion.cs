@@ -83,11 +83,17 @@ public sealed partial class AzunyanEditorView
         var inputOrigin = ProjectedSurfaceHost.TransformToVisual(EditorHost)
             .TransformPoint(new Point(0, 0));
         var start = completions.ReplacementRange.Start;
+        var trace = IsDiagnosticEnabled(AzunyanDiagnosticCategory.Input);
+        var started = trace ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
         CompletionPopup.Show(
             completions,
             Snapshot.GetText(start, Document.Selection.CaretPosition - start),
             inputOrigin.X + caretRect.X,
             inputOrigin.Y + caretRect.Y + caretRect.Height);
+        if (trace)
+        {
+            LogDiagnostic(AzunyanDiagnosticCategory.Input, $"completion-shown; count={completions.Items.Count}; showMs={System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalMilliseconds:F3}");
+        }
     }
 
     /// <summary>

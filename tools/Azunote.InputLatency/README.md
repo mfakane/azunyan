@@ -7,6 +7,7 @@ Follow-up: [native stage tracing](NATIVE-TRACE-2026-11-20.md) and
 Next: [empty provider updates and deletion pairs](UPDATES-2026-11-20.md).
 Current native rendering: [direct text presentation](PRESENTATION-2026-11-20.md).
 Fresh comparison: [optimized native versus current Monaco](HEAD-TO-HEAD-2026-11-20.md).
+Completion follow-up: [virtualized labels and snapshot word indexing](COMPLETION-2026-11-20.md).
 
 Windows-only, foreground desktop benchmark comparing the actual Azunote binaries.
 It sends Windows `SendInput` keyboard events to each editor and observes rendered

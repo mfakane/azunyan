@@ -1,0 +1,519 @@
+{
+  "note": "Exploratory 1m traces, eight warm samples each, key/input/render logging enabled. Method-return markers exclude deferred template realization and XAML layout. Not physical presentation timestamps.",
+  "control": {
+    "name": "trace-1m",
+    "rows": [
+      {
+        "sample": 0,
+        "sentTicks": 542470276226,
+        "observedTicks": 542470882855,
+        "request": {
+          "ticks": 542470360053,
+          "generation": 425
+        },
+        "apply": {
+          "ticks": 542470465874,
+          "generation": 425,
+          "readyTicks": 542470465185,
+          "count": 100
+        },
+        "show": {
+          "ticks": 542470541005,
+          "count": 100,
+          "showMs": 6.707
+        },
+        "sendToRequest": 8.3827,
+        "requestToReady": 10.5132,
+        "readyToApply": 0.0689,
+        "applyToShown": 7.5131,
+        "showMethod": 6.707,
+        "shownToCapture": 34.185,
+        "total": 60.6629
+      },
+      {
+        "sample": 1,
+        "sentTicks": 542472855655,
+        "observedTicks": 542473548123,
+        "request": {
+          "ticks": 542472949195,
+          "generation": 426
+        },
+        "apply": {
+          "ticks": 542473065524,
+          "generation": 426,
+          "readyTicks": 542473064830,
+          "count": 100
+        },
+        "show": {
+          "ticks": 542473135356,
+          "count": 100,
+          "showMs": 6.194
+        },
+        "sendToRequest": 9.354,
+        "requestToReady": 11.5635,
+        "readyToApply": 0.0694,
+        "applyToShown": 6.9832,
+        "showMethod": 6.194,
+        "shownToCapture": 41.2767,
+        "total": 69.2468
+      },
+      {
+        "sample": 2,
+        "sentTicks": 542475312771,
+        "observedTicks": 542476050835,
+        "request": {
+          "ticks": 542475441227,
+          "generation": 427
+        },
+        "apply": {
+          "ticks": 542475537182,
+          "generation": 427,
+          "readyTicks": 542475536245,
+          "count": 100
+        },
+        "show": {
+          "ticks": 542475602246,
+          "count": 100,
+          "showMs": 5.62
+        },
+        "sendToRequest": 12.8456,
+        "requestToReady": 9.5018,
+        "readyToApply": 0.0937,
+        "applyToShown": 6.5064,
+        "showMethod": 5.62,
+        "shownToCapture": 44.8589,
+        "total": 73.8064
+      },
+      {
+        "sample": 3,
+        "sentTicks": 542477844377,
+        "observedTicks": 542478555581,
+        "request": {
+          "ticks": 542477935407,
+          "generation": 428
+        },
+        "apply": {
+          "ticks": 542478057320,
+          "generation": 428,
+          "readyTicks": 542478038633,
+          "count": 100
+        },
+        "show": {
+          "ticks": 542478129042,
+          "count": 100,
+          "showMs": 6.491
+        },
+        "sendToRequest": 9.103,
+        "requestToReady": 10.3226,
+        "readyToApply": 1.8687,
+        "applyToShown": 7.1722,
+        "showMethod": 6.491,
+        "shownToCapture": 42.6539,
+        "total": 71.1204
+      },
+      {
+        "sample": 4,
+        "sentTicks": 542480198469,
+        "observedTicks": 542480884948,
+        "request": {
+          "ticks": 542480311713,
+          "generation": 429
+        },
+        "apply": {
+          "ticks": 542480391500,
+          "generation": 429,
+          "readyTicks": 542480390694,
+          "count": 100
+        },
+        "show": {
+          "ticks": 542480448740,
+          "count": 100,
+          "showMs": 4.832
+        },
+        "sendToRequest": 11.3244,
+        "requestToReady": 7.8981,
+        "readyToApply": 0.0806,
+        "applyToShown": 5.724,
+        "showMethod": 4.832,
+        "shownToCapture": 43.6208,
+        "total": 68.6479
+      },
+      {
+        "sample": 5,
+        "sentTicks": 542482491420,
+        "observedTicks": 542483220177,
+        "request": {
+          "ticks": 542482585656,
+          "generation": 430
+        },
+        "apply": {
+          "ticks": 542482723085,
+          "generation": 430,
+          "readyTicks": 542482701261,
+          "count": 100
+        },
+        "show": {
+          "ticks": 542482784534,
+          "count": 100,
+          "showMs": 5.174
+        },
+        "sendToRequest": 9.4236,
+        "requestToReady": 11.5605,
+        "readyToApply": 2.1824,
+        "applyToShown": 6.1449,
+        "showMethod": 5.174,
+        "shownToCapture": 43.5643,
+        "total": 72.8757
+      },
+      {
+        "sample": 6,
+        "sentTicks": 542484683328,
+        "observedTicks": 542485218723,
+        "request": {
+          "ticks": 542484772653,
+          "generation": 431
+        },
+        "apply": {
+          "ticks": 542484852264,
+          "generation": 431,
+          "readyTicks": 542484851794,
+          "count": 100
+        },
+        "show": {
+          "ticks": 542484908447,
+          "count": 100,
+          "showMs": 4.94
+        },
+        "sendToRequest": 8.9325,
+        "requestToReady": 7.9141,
+        "readyToApply": 0.047,
+        "applyToShown": 5.6183,
+        "showMethod": 4.94,
+        "shownToCapture": 31.0276,
+        "total": 53.5395
+      },
+      {
+        "sample": 7,
+        "sentTicks": 542486663814,
+        "observedTicks": 542487385778,
+        "request": {
+          "ticks": 542486790056,
+          "generation": 432
+        },
+        "apply": {
+          "ticks": 542486899811,
+          "generation": 432,
+          "readyTicks": 542486898731,
+          "count": 100
+        },
+        "show": {
+          "ticks": 542486964622,
+          "count": 100,
+          "showMs": 5.538
+        },
+        "sendToRequest": 12.6242,
+        "requestToReady": 10.8675,
+        "readyToApply": 0.108,
+        "applyToShown": 6.4811,
+        "showMethod": 5.538,
+        "shownToCapture": 42.1156,
+        "total": 72.1964
+      }
+    ],
+    "groups": {
+      "sendToRequest": {
+        "count": 8,
+        "p50": 9.354,
+        "p95": 12.8456
+      },
+      "requestToReady": {
+        "count": 8,
+        "p50": 10.3226,
+        "p95": 11.5635
+      },
+      "readyToApply": {
+        "count": 8,
+        "p50": 0.0806,
+        "p95": 2.1824
+      },
+      "applyToShown": {
+        "count": 8,
+        "p50": 6.4811,
+        "p95": 7.5131
+      },
+      "showMethod": {
+        "count": 8,
+        "p50": 5.538,
+        "p95": 6.707
+      },
+      "shownToCapture": {
+        "count": 8,
+        "p50": 42.1156,
+        "p95": 44.8589
+      },
+      "total": {
+        "count": 8,
+        "p50": 69.2468,
+        "p95": 73.8064
+      }
+    }
+  },
+  "updated": {
+    "name": "final-trace-1m",
+    "rows": [
+      {
+        "sample": 0,
+        "sentTicks": 550027938626,
+        "observedTicks": 550028539910,
+        "request": {
+          "ticks": 550028026579,
+          "generation": 422
+        },
+        "apply": {
+          "ticks": 550028073020,
+          "generation": 422,
+          "readyTicks": 550028071875,
+          "count": 100
+        },
+        "show": {
+          "ticks": 550028112346,
+          "count": 100,
+          "showMs": 2.028
+        },
+        "sendToRequest": 8.7953,
+        "requestToReady": 4.5296,
+        "readyToApply": 0.1145,
+        "applyToShown": 3.9326,
+        "showMethod": 2.028,
+        "shownToCapture": 42.7564,
+        "total": 60.1284
+      },
+      {
+        "sample": 1,
+        "sentTicks": 550030504180,
+        "observedTicks": 550031039211,
+        "request": {
+          "ticks": 550030586131,
+          "generation": 423
+        },
+        "apply": {
+          "ticks": 550030610915,
+          "generation": 423,
+          "readyTicks": 550030607105,
+          "count": 100
+        },
+        "show": {
+          "ticks": 550030641714,
+          "count": 100,
+          "showMs": 2.275
+        },
+        "sendToRequest": 8.1951,
+        "requestToReady": 2.0974,
+        "readyToApply": 0.381,
+        "applyToShown": 3.0799,
+        "showMethod": 2.275,
+        "shownToCapture": 39.7497,
+        "total": 53.5031
+      },
+      {
+        "sample": 2,
+        "sentTicks": 550032814472,
+        "observedTicks": 550033376921,
+        "request": {
+          "ticks": 550032889941,
+          "generation": 424
+        },
+        "apply": {
+          "ticks": 550032924588,
+          "generation": 424,
+          "readyTicks": 550032907072,
+          "count": 100
+        },
+        "show": {
+          "ticks": 550032949913,
+          "count": 100,
+          "showMs": 1.917
+        },
+        "sendToRequest": 7.5469,
+        "requestToReady": 1.7131,
+        "readyToApply": 1.7516,
+        "applyToShown": 2.5325,
+        "showMethod": 1.917,
+        "shownToCapture": 42.7008,
+        "total": 56.2449
+      },
+      {
+        "sample": 3,
+        "sentTicks": 550035173931,
+        "observedTicks": 550035710588,
+        "request": {
+          "ticks": 550035252550,
+          "generation": 425
+        },
+        "apply": {
+          "ticks": 550035275100,
+          "generation": 425,
+          "readyTicks": 550035270860,
+          "count": 100
+        },
+        "show": {
+          "ticks": 550035316637,
+          "count": 100,
+          "showMs": 2.289
+        },
+        "sendToRequest": 7.8619,
+        "requestToReady": 1.831,
+        "readyToApply": 0.424,
+        "applyToShown": 4.1537,
+        "showMethod": 2.289,
+        "shownToCapture": 39.3951,
+        "total": 53.6657
+      },
+      {
+        "sample": 4,
+        "sentTicks": 550037360673,
+        "observedTicks": 550037876620,
+        "request": {
+          "ticks": 550037441964,
+          "generation": 426
+        },
+        "apply": {
+          "ticks": 550037464422,
+          "generation": 426,
+          "readyTicks": 550037461015,
+          "count": 100
+        },
+        "show": {
+          "ticks": 550037489829,
+          "count": 100,
+          "showMs": 1.924
+        },
+        "sendToRequest": 8.1291,
+        "requestToReady": 1.9051,
+        "readyToApply": 0.3407,
+        "applyToShown": 2.5407,
+        "showMethod": 1.924,
+        "shownToCapture": 38.6791,
+        "total": 51.5947
+      },
+      {
+        "sample": 5,
+        "sentTicks": 550039478144,
+        "observedTicks": 550040052310,
+        "request": {
+          "ticks": 550039579329,
+          "generation": 427
+        },
+        "apply": {
+          "ticks": 550039595616,
+          "generation": 427,
+          "readyTicks": 550039591404,
+          "count": 100
+        },
+        "show": {
+          "ticks": 550039620868,
+          "count": 100,
+          "showMs": 1.922
+        },
+        "sendToRequest": 10.1185,
+        "requestToReady": 1.2075,
+        "readyToApply": 0.4212,
+        "applyToShown": 2.5252,
+        "showMethod": 1.922,
+        "shownToCapture": 43.1442,
+        "total": 57.4166
+      },
+      {
+        "sample": 6,
+        "sentTicks": 550041510706,
+        "observedTicks": 550042046443,
+        "request": {
+          "ticks": 550041615575,
+          "generation": 428
+        },
+        "apply": {
+          "ticks": 550041631367,
+          "generation": 428,
+          "readyTicks": 550041628021,
+          "count": 100
+        },
+        "show": {
+          "ticks": 550041661268,
+          "count": 100,
+          "showMs": 2.123
+        },
+        "sendToRequest": 10.4869,
+        "requestToReady": 1.2446,
+        "readyToApply": 0.3346,
+        "applyToShown": 2.9901,
+        "showMethod": 2.123,
+        "shownToCapture": 38.5175,
+        "total": 53.5737
+      },
+      {
+        "sample": 7,
+        "sentTicks": 550043491045,
+        "observedTicks": 550044046258,
+        "request": {
+          "ticks": 550043585677,
+          "generation": 429
+        },
+        "apply": {
+          "ticks": 550043599611,
+          "generation": 429,
+          "readyTicks": 550043597429,
+          "count": 100
+        },
+        "show": {
+          "ticks": 550043623715,
+          "count": 100,
+          "showMs": 1.897
+        },
+        "sendToRequest": 9.4632,
+        "requestToReady": 1.1752,
+        "readyToApply": 0.2182,
+        "applyToShown": 2.4104,
+        "showMethod": 1.897,
+        "shownToCapture": 42.2543,
+        "total": 55.5213
+      }
+    ],
+    "groups": {
+      "sendToRequest": {
+        "count": 8,
+        "p50": 8.1951,
+        "p95": 10.4869
+      },
+      "requestToReady": {
+        "count": 8,
+        "p50": 1.7131,
+        "p95": 4.5296
+      },
+      "readyToApply": {
+        "count": 8,
+        "p50": 0.3407,
+        "p95": 1.7516
+      },
+      "applyToShown": {
+        "count": 8,
+        "p50": 2.5407,
+        "p95": 4.1537
+      },
+      "showMethod": {
+        "count": 8,
+        "p50": 1.924,
+        "p95": 2.289
+      },
+      "shownToCapture": {
+        "count": 8,
+        "p50": 39.7497,
+        "p95": 43.1442
+      },
+      "total": {
+        "count": 8,
+        "p50": 53.6657,
+        "p95": 60.1284
+      }
+    }
+  }
+}
