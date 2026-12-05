@@ -2,6 +2,7 @@ using System.Diagnostics;
 using Azunyan.WinUI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Documents;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage;
 using Windows.System;
@@ -124,31 +125,65 @@ internal sealed class WinUiFilePathActions : IFilePathActions
         $"\"{value.Replace("\"", "\\\"", StringComparison.Ordinal)}\"";
 }
 
-internal sealed class WinUiMessageDialog : IMessageDialog
+internal sealed class WinUiAboutDialog
 {
     private readonly Func<XamlRoot?> _xamlRoot;
 
-    public WinUiMessageDialog(Func<XamlRoot?> xamlRoot)
+    public WinUiAboutDialog(Func<XamlRoot?> xamlRoot)
     {
         _xamlRoot = xamlRoot ?? throw new ArgumentNullException(nameof(xamlRoot));
     }
 
-    public async Task ShowAsync(string title, string message)
+    public async Task<bool> ShowAsync(bool hasReadme)
     {
         var root = _xamlRoot();
         if (root is null)
         {
-            return;
+            return false;
         }
+
+        var content = new StackPanel { Spacing = 8 };
+        content.Children.Add(new TextBlock
+        {
+            Text = $"{ApplicationIdentity.DisplayName}\nVersion {typeof(WinUiAboutDialog).Assembly.GetName().Version}\nA small WinUI 3 single-document text editor.",
+            TextWrapping = TextWrapping.Wrap
+        });
+        var website = new TextBlock();
+        var websiteLink = new Hyperlink
+        {
+            NavigateUri = new Uri("https://azunyan.sorairo.pictures/")
+        };
+        websiteLink.Inlines.Add(new Run { Text = "Official website" });
+        website.Inlines.Add(websiteLink);
+        content.Children.Add(website);
 
         var dialog = new ContentDialog
         {
-            Title = title,
-            Content = message,
+            Title = "About Azunote",
+            Content = content,
             CloseButtonText = "OK",
             XamlRoot = root
         };
+        var openReadme = false;
+        var readme = new TextBlock();
+        content.Children.Add(readme);
+        if (hasReadme)
+        {
+            var readmeLink = new Hyperlink();
+            readmeLink.Inlines.Add(new Run { Text = "README" });
+            readmeLink.Click += (_, _) =>
+            {
+                openReadme = true;
+                dialog.Hide();
+            };
+            readme.Inlines.Add(readmeLink);
+        }
+        else
+        {
+            readme.Text = "README";
+        }
         await dialog.ShowAsync();
+        return openReadme;
     }
 }
 

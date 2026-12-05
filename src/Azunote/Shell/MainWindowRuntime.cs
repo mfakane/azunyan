@@ -25,7 +25,7 @@ internal sealed class MainWindowRuntime : IDisposable
     private readonly DocumentStatusPresenter _status;
     private readonly IFilePathActions _filePathActions;
     private readonly Func<string, Task> _openFileInNewWindow;
-    private readonly WinUiMessageDialog _messageDialog;
+    private readonly WinUiAboutDialog _aboutDialog;
     private readonly WinUiExternalToolDialog _externalToolDialog;
     private readonly Action _refreshWindowMenus;
     private readonly Action<string> _recordRecentFile;
@@ -164,7 +164,7 @@ internal sealed class MainWindowRuntime : IDisposable
             _view,
             RefreshDocumentView,
             ObserveTextChanged);
-        _messageDialog = new WinUiMessageDialog(() => _view.XamlRoot);
+        _aboutDialog = new WinUiAboutDialog(() => _view.XamlRoot);
         _externalToolDialog = new WinUiExternalToolDialog(() => _view.XamlRoot);
 
         _backups = new DocumentBackupTracker(backups, _session, () => _view.Text);
@@ -1103,9 +1103,11 @@ internal sealed class MainWindowRuntime : IDisposable
     {
         try
         {
-            await _messageDialog.ShowAsync(
-                "About Azunote",
-                $"{ApplicationIdentity.DisplayName}\nVersion {typeof(MainWindowRuntime).Assembly.GetName().Version}\nA small WinUI 3 single-document text editor.");
+            var readmePath = Path.Combine(ApplicationLocation.DistributionDirectory, "README.md");
+            if (await _aboutDialog.ShowAsync(File.Exists(readmePath)))
+            {
+                await _openFileInNewWindow(readmePath);
+            }
         }
         catch (Exception exception)
         {

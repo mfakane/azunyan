@@ -255,11 +255,6 @@ internal interface IExternalToolDialog
     Task<ExternalToolDefinition?> ShowAsync(CancellationToken cancellationToken = default);
 }
 
-internal interface IMessageDialog
-{
-    Task ShowAsync(string title, string message);
-}
-
 internal interface IUiDispatcher
 {
     bool TryEnqueue(Action action);
