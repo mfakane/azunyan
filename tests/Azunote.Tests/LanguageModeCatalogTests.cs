@@ -17,6 +17,8 @@ public sealed class LanguageModeCatalogTests
 
         Assert.Equal("custom-config", catalog.SelectForPath("settings.config"));
         Assert.Equal("plain-text", catalog.SelectForPath("readme.txt"));
+        Assert.Equal("plain-text", catalog.SelectForPath("README.ja"));
+        Assert.Equal("markdown", catalog.SelectForPath("README.md"));
     }
 
     [Fact]

@@ -76,6 +76,10 @@ public sealed class DocumentLinksTests
     [InlineData("sub/other.md", @"C:\notes\sub\other.md")]
     [InlineData("docs/command-line.md", @"C:\notes\docs\command-line.md")]
     [InlineData("LICENSE", @"C:\notes\LICENSE")]
+    [InlineData("copying", @"C:\notes\copying")]
+    [InlineData("README.ja", @"C:\notes\README.ja")]
+    [InlineData("sub/README.pt_BR", @"C:\notes\sub\README.pt_BR")]
+    [InlineData("README.zh-Hant", @"C:\notes\README.zh-Hant")]
     [InlineData("other%20file.md", @"C:\notes\other file.md")]
     [InlineData("./other.md#section", @"C:\notes\other.md")]
     public void Relative_paths_resolve_against_the_document_folder(
@@ -85,24 +89,27 @@ public sealed class DocumentLinksTests
         var target = DocumentLinks.Resolve(
             text,
             @"C:\notes\index.md",
-            _ => true,
+            LanguageModeCatalog.Create().IsKnownFile,
             path => path == expected);
 
         Assert.Equal(DocumentLinkAction.OpenInEditor, target.Action);
         Assert.Equal(expected, target.Path);
     }
 
-    [Fact]
-    public void A_file_no_language_mode_covers_is_opened_by_windows()
+    [Theory]
+    [InlineData("./assets/icon.png", @"C:\notes\assets\icon.png")]
+    [InlineData("README.zip", @"C:\notes\README.zip")]
+    [InlineData("README.ja.exe", @"C:\notes\README.ja.exe")]
+    public void An_unrecognized_file_is_opened_by_windows(string link, string expected)
     {
         var target = DocumentLinks.Resolve(
-            "./assets/icon.png",
+            link,
             @"C:\notes\index.md",
-            _ => false,
+            LanguageModeCatalog.Create().IsKnownFile,
             _ => true);
 
         Assert.Equal(DocumentLinkAction.OpenWithShell, target.Action);
-        Assert.Equal(@"C:\notes\assets\icon.png", target.Path);
+        Assert.Equal(expected, target.Path);
     }
 
     [Fact]

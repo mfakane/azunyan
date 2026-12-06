@@ -1,3 +1,4 @@
+using System.Globalization;
 using Azunyan.Core;
 using Azunyan.Syntax;
 
@@ -27,6 +28,17 @@ public sealed record LanguageModeEntry(
 /// </summary>
 public sealed class LanguageModeCatalog
 {
+    private static readonly HashSet<string> PlainTextDocumentNames = new(
+        ["AUTHORS", "CHANGELOG", "CHANGES", "CONTRIBUTORS", "COPYING", "COPYRIGHT",
+            "INSTALL", "LICENSE", "NEWS", "NOTICE", "README"],
+        StringComparer.OrdinalIgnoreCase);
+
+    private static readonly HashSet<string> DocumentLocaleNames = new(
+        CultureInfo.GetCultures(CultureTypes.NeutralCultures | CultureTypes.SpecificCultures)
+            .Select(culture => culture.Name)
+            .Where(name => name.Length != 0),
+        StringComparer.OrdinalIgnoreCase);
+
     private readonly IReadOnlyList<LanguageModeEntry> _entries;
     private readonly Dictionary<string, LanguageModeEntry> _byId;
     private readonly int _customModeStartIndex;
@@ -63,15 +75,29 @@ public sealed class LanguageModeCatalog
     }
 
     /// <summary>
-    /// Reports whether a path matches one of the language modes, which is how
-    /// Azunote decides that a linked file is one of its own documents rather
-    /// than something for the Windows default handler.
+    /// Reports whether a path matches a language mode or a conventional
+    /// plain-text document name. Linked files that meet either condition
+    /// open in Azunote.
     /// </summary>
     public bool IsKnownFile(string path)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
         return _entries.Any(entry =>
-            SyntaxLanguageDefinition.GetPatternMatchScore(path, entry.Patterns) >= 0);
+                SyntaxLanguageDefinition.GetPatternMatchScore(path, entry.Patterns) >= 0)
+            || IsPlainTextDocumentName(Path.GetFileName(path));
+    }
+
+    private static bool IsPlainTextDocumentName(string fileName)
+    {
+        if (PlainTextDocumentNames.Contains(fileName))
+        {
+            return true;
+        }
+
+        var dot = fileName.IndexOf('.');
+        return dot > 0
+            && PlainTextDocumentNames.Contains(fileName[..dot])
+            && DocumentLocaleNames.Contains(fileName[(dot + 1)..].Replace('_', '-'));
     }
 
     public IReadOnlyList<FileDialogFilter> GetFileDialogFilters()
