@@ -26,7 +26,9 @@
     <ApplicationDefinition Include="Application\App.xaml" />
     <Content Include="..\..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="..\..\THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="..\..\scripts\Packaging.Readme.md" Link="README.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+    <Content Include="..\..\scripts\Packaging.Readme.md" Link="README.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\docs\user\**\*" Link="docs\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Update="..\..\scripts\Packaging.Readme.md;..\..\docs\user\**\*" CopyToPublishDirectory="Never" Condition="'$(AzunotePackageDocumentationExternally)' == 'true'" />
     <Content Include="..\..\licenses\**\*" Link="licenses\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Page Remove="Application\App.xaml" />
     <EmbeddedResource Include="Resources\DefaultAppData\**\*"
@@ -130,7 +132,7 @@
         The legal documents are read from beside the shim, so they stay in
         the publish root rather than moving in with the application.
       -->
-      <_AzunoteShimRelocationExclude>$(PublishDir)$(PublishShimDirectory)\**;$(PublishDir)LICENSE;$(PublishDir)THIRD-PARTY-NOTICES.md;$(PublishDir)licenses\**</_AzunoteShimRelocationExclude>
+      <_AzunoteShimRelocationExclude>$(PublishDir)$(PublishShimDirectory)\**;$(PublishDir)LICENSE;$(PublishDir)THIRD-PARTY-NOTICES.md;$(PublishDir)README.md;$(PublishDir)docs\**;$(PublishDir)licenses\**</_AzunoteShimRelocationExclude>
     </PropertyGroup>
     <ItemGroup>
       <_AzunoteShimRelocationFiles Include="$(PublishDir)**\*"
