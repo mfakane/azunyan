@@ -74,6 +74,8 @@ public sealed class DocumentLinksTests
     [InlineData("./other.md", @"C:\notes\other.md")]
     [InlineData("../shared/other.md", @"C:\shared\other.md")]
     [InlineData("sub/other.md", @"C:\notes\sub\other.md")]
+    [InlineData("docs/command-line.md", @"C:\notes\docs\command-line.md")]
+    [InlineData("LICENSE", @"C:\notes\LICENSE")]
     [InlineData("other%20file.md", @"C:\notes\other file.md")]
     [InlineData("./other.md#section", @"C:\notes\other.md")]
     public void Relative_paths_resolve_against_the_document_folder(

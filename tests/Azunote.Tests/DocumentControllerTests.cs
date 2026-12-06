@@ -9,6 +9,8 @@ public sealed class DocumentControllerTests
     [InlineData("LICENSE")]
     [InlineData("THIRD-PARTY-NOTICES.md")]
     [InlineData("licenses/Tomlyn/2.10.1/LICENSE.txt")]
+    [InlineData("README.md")]
+    [InlineData("docs/command-line.md")]
     public async Task Bundled_legal_documents_cannot_be_saved_and_reload_preserves_read_only(string relativePath)
     {
         var path = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, relativePath));
@@ -55,7 +57,12 @@ public sealed class DocumentControllerTests
     [InlineData("licenses/package/NOTICE.txt", true)]
     [InlineData("licenses/../notes.txt", false)]
     [InlineData("licenses-other/NOTICE.txt", false)]
-    [InlineData("docs/LICENSE", false)]
+    [InlineData("docs/LICENSE", true)]
+    [InlineData("readme.MD", true)]
+    [InlineData("docs/command-line.md", true)]
+    [InlineData("docs/../notes.txt", false)]
+    [InlineData("docs-other/notes.md", false)]
+    [InlineData("other/README.md", false)]
     public void Only_bundled_legal_paths_are_read_only(string relativePath, bool expected)
     {
         var root = Path.GetFullPath("legal-path-test");

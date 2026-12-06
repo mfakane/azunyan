@@ -73,6 +73,7 @@ function Publish-AzunoteDistribution($Context, [switch] $Portable) {
         '-p:EnableMsixTooling=true'
         '-p:PublishAot=true'
         '-p:PublishTrimmed=true'
+        '-p:AzunotePackageDocumentationExternally=true'
     )
     if ($Portable) {
         # Native AOT leaves the Windows App SDK native payload as loose files.
