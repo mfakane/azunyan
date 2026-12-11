@@ -573,11 +573,8 @@
                     Text="Paste"
                     Command="{x:Bind ViewModel.PasteCommand}"
                     IsEnabled="{x:Bind ViewModel.CanEdit, Mode=OneWay}"
-                >
-                    <MenuFlyoutItem.KeyboardAccelerators>
-                        <KeyboardAccelerator Key="V" Modifiers="Control" />
-                    </MenuFlyoutItem.KeyboardAccelerators>
-                </MenuFlyoutItem>
+                    KeyboardAcceleratorTextOverride="Ctrl+V"
+                />
                 <MenuFlyoutSeparator />
                 <MenuFlyoutItem
                     Text="Find..."

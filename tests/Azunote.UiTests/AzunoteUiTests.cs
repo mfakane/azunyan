@@ -1241,6 +1241,74 @@ public sealed class AzunoteUiTests : IDisposable
     }
 
     [AzunoteUiFact]
+    public async Task Ctrl_V_pastes_once_in_find_replace_and_editor()
+    {
+        const ushort Control = 0x11;
+        const ushort V = 0x56;
+        const string ClipboardText = "paste me";
+
+        var clipboardReady = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var clipboardThread = new Thread(() =>
+        {
+            try
+            {
+                System.Windows.Clipboard.SetText(ClipboardText);
+                clipboardReady.SetResult();
+            }
+            catch (Exception exception)
+            {
+                clipboardReady.SetException(exception);
+            }
+        });
+        clipboardThread.SetApartmentState(ApartmentState.STA);
+        clipboardThread.Start();
+        await clipboardReady.Task;
+
+        var window = _fixture.Window;
+        var editor = _fixture.Editor;
+        AzunoteUiFixture.InvokeMenuItem(window, "Edit", "Replace...");
+        var fields = new List<ValuePattern>();
+        foreach (var name in new[] { "Find text", "Replace text" })
+        {
+            var field = AzunoteUiFixture.WaitForElement(window, AutomationElement.NameProperty, name);
+            var value = AzunoteUiFixture.WaitForValuePattern(field);
+            value.SetValue(string.Empty);
+            var bounds = field.Current.BoundingRectangle;
+            Assert.False(bounds.IsEmpty);
+            Assert.True(SetCursorPos((int)(bounds.Left + bounds.Width / 4), (int)(bounds.Top + bounds.Height / 2)));
+            NativeInput[] click =
+            [
+                new() { Data = new InputUnion { Mouse = new MouseInput { Flags = 0x0002 } } },
+                new() { Data = new InputUnion { Mouse = new MouseInput { Flags = 0x0004 } } }
+            ];
+            Assert.Equal(2u, SendInput(2, click, Marshal.SizeOf<NativeInput>()));
+            AzunoteUiFixture.WaitFor(
+                () => field.Current.HasKeyboardFocus && GetForegroundWindow() == window.Current.NativeWindowHandle
+                    ? field
+                    : null,
+                $"{name} did not receive keyboard focus.");
+            SendKeyChord(Control, V);
+            AzunoteUiFixture.WaitFor(
+                () => value.Current.Value.Length > 0 ? field : null,
+                $"{name} did not receive pasted text.");
+            fields.Add(value);
+        }
+
+        var editorValue = AzunoteUiFixture.WaitForValuePattern(editor);
+        var original = editorValue.Current.Value;
+        var document = AzunoteUiFixture.WaitForTextPattern(editor);
+        editorValue.SetValue(string.Empty);
+        AzunoteUiFixture.WaitForDocumentText(document, text => text.Length == 0);
+        editor.SetFocus();
+        SendKeyChord(Control, V);
+        var pasted = AzunoteUiFixture.WaitForDocumentText(document, text => text.Length > 0);
+        editorValue.SetValue(original);
+
+        Assert.All(fields, field => Assert.Equal(ClipboardText, field.Current.Value));
+        Assert.Equal(ClipboardText, pasted);
+    }
+
+    [AzunoteUiFact]
     public void Find_and_replace_modes_are_exposed()
     {
         var window = _fixture.Window;
