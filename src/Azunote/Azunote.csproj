@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
     <RootNamespace>Azunote</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -70,9 +70,9 @@
     <AzunoteCliProject>$(MSBuildThisFileDirectory)..\Azunote.Cli\Azunote.Cli.csproj</AzunoteCliProject>
     <!-- A Platform given to this build (for example -p:Platform=ARM64) reaches the client's build too. -->
     <_AzunoteCliPlatformDirectory Condition="'$(Platform)' != '' and '$(Platform)' != 'AnyCPU'">$(Platform)\</_AzunoteCliPlatformDirectory>
-    <AzunoteCliOutputPath>$(MSBuildThisFileDirectory)..\Azunote.Cli\bin\$(_AzunoteCliPlatformDirectory)$(Configuration)\net10.0\$(RuntimeIdentifier)\</AzunoteCliOutputPath>
+    <AzunoteCliOutputPath>$(MSBuildThisFileDirectory)..\Azunote.Cli\bin\$(_AzunoteCliPlatformDirectory)$(Configuration)\net11.0\$(RuntimeIdentifier)\</AzunoteCliOutputPath>
     <!-- BundleAzunoteCliForPublish publishes the client without a Platform. -->
-    <AzunoteCliPublishPath>$(MSBuildThisFileDirectory)..\Azunote.Cli\bin\$(Configuration)\net10.0\$(RuntimeIdentifier)\publish\</AzunoteCliPublishPath>
+    <AzunoteCliPublishPath>$(MSBuildThisFileDirectory)..\Azunote.Cli\bin\$(Configuration)\net11.0\$(RuntimeIdentifier)\publish\</AzunoteCliPublishPath>
   </PropertyGroup>
 
   <!--
@@ -224,5 +224,22 @@
       <AppxManifest Remove="@(AppxManifest)" />
       <AppxManifest Include="$(_AzunoteDevManifest)" />
     </ItemGroup>
+  </Target>
+
+  <!-- The MSIX recipe task reads PROCESSOR_ARCHITECTURE to load the host's
+       MrmSupportLibrary. Some build runners omit it from the environment. -->
+  <UsingTask TaskName="EnsureMsixHostArchitecture" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <Task>
+      <Using Namespace="System.Runtime.InteropServices" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        var host = RuntimeInformation.ProcessArchitecture.ToString().ToUpperInvariant();
+        Environment.SetEnvironmentVariable("PROCESSOR_ARCHITECTURE", host == "X64" ? "AMD64" : host);
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="PrepareMsixHostArchitecture" BeforeTargets="_GenerateAppxPackageRecipeFile"
+          Condition="$([MSBuild]::IsOSPlatform('Windows')) and '$(PROCESSOR_ARCHITECTURE)' == ''">
+    <EnsureMsixHostArchitecture />
   </Target>
 </Project>

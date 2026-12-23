@@ -6,7 +6,7 @@
       "type": "coreclr",
       "request": "launch",
       "preLaunchTask": "build Azunote x64 Debug",
-      "program": "${workspaceFolder}/src/Azunote/bin/x64/Debug/net10.0-windows10.0.19041.0/win-x64/Azunote.exe",
+      "program": "${workspaceFolder}/src/Azunote/bin/x64/Debug/net11.0-windows10.0.19041.0/win-x64/Azunote.exe",
       "cwd": "${workspaceFolder}/src/Azunote"
     },
     {
@@ -14,7 +14,7 @@
       "type": "coreclr",
       "request": "launch",
       "preLaunchTask": "build Azunote ARM64 Debug",
-      "program": "${workspaceFolder}/src/Azunote/bin/ARM64/Debug/net10.0-windows10.0.19041.0/win-arm64/Azunote.exe",
+      "program": "${workspaceFolder}/src/Azunote/bin/ARM64/Debug/net11.0-windows10.0.19041.0/win-arm64/Azunote.exe",
       "cwd": "${workspaceFolder}/src/Azunote"
     }
   ]

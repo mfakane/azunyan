@@ -86,7 +86,7 @@ dotnet publish src/Azunote/Azunote.csproj -c Release -r win-arm64 --self-contain
 ```
 
 The runnable output is written below
-`src/Azunote/bin/Release/net10.0-windows10.0.19041.0/<rid>/publish`. Publishing
+`src/Azunote/bin/Release/net11.0-windows10.0.19041.0/<rid>/publish`. Publishing
 `win-arm64` from an x64 machine needs the Visual Studio MSVC ARM64 build tools
 (`Microsoft.VisualStudio.Component.VC.Tools.ARM64`) for the Native AOT linker.
 

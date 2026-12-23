@@ -29,13 +29,13 @@ redistribution requirements.
 | `Azunyan.WinUI` | Reusable WinUI editor control, DirectWrite/Win2D rendering, input, and accessibility |
 | `Azunote` | Application shell, file I/O, settings, language modes, external tools, and command-line integration |
 
-`Azunyan.Core` and `Azunyan.Syntax` target `net10.0` and do not depend on WinUI.
+`Azunyan.Core` and `Azunyan.Syntax` target `net11.0` and do not depend on WinUI.
 `Azunyan.WinUI` and Azunote target Windows x64 and ARM64 (`win-x64`, the default, and
 `win-arm64`) and use Windows App SDK 2.4.0.
 
 ## Requirements
 
-- .NET 10 SDK
+- .NET 11 SDK
 - Windows x64 or ARM64 for the full solution, `Azunyan.WinUI`, and Azunote
 
 If the plain .NET CLI cannot locate the Visual Studio Appx/PRI build tasks, run

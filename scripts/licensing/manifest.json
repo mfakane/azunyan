@@ -1,6 +1,6 @@
 {
-  "reviewDate": "2026-10-11",
-  "targetFramework": "net10.0-windows10.0.19041.0",
+  "reviewDate": "2026-12-24",
+  "targetFramework": "net11.0-windows10.0.19041.0",
   "runtimeIdentifiers": [
     "win-x64",
     "win-arm64"
@@ -28,13 +28,13 @@
     },
     {
       "name": ".NET Native AOT runtime",
-      "version": "10.0.11",
-      "notice": "MIT and third-party terms; win-x64 [license](licenses/microsoft.netcore.app.runtime.nativeaot.win-x64/10.0.11/LICENSE.TXT) and [notices](licenses/microsoft.netcore.app.runtime.nativeaot.win-x64/10.0.11/THIRD-PARTY-NOTICES.TXT); win-arm64 [license](licenses/microsoft.netcore.app.runtime.nativeaot.win-arm64/10.0.11/LICENSE.TXT) and [notices](licenses/microsoft.netcore.app.runtime.nativeaot.win-arm64/10.0.11/THIRD-PARTY-NOTICES.TXT)"
+      "version": "11.0.1",
+      "notice": "MIT and third-party terms; win-x64 [license](licenses/microsoft.netcore.app.runtime.nativeaot.win-x64/11.0.1/LICENSE.TXT) and [notices](licenses/microsoft.netcore.app.runtime.nativeaot.win-x64/11.0.1/THIRD-PARTY-NOTICES.TXT); win-arm64 [license](licenses/microsoft.netcore.app.runtime.nativeaot.win-arm64/11.0.1/LICENSE.TXT) and [notices](licenses/microsoft.netcore.app.runtime.nativeaot.win-arm64/11.0.1/THIRD-PARTY-NOTICES.TXT)"
     },
     {
       "name": ".NET runtime (non-AOT self-contained builds)",
-      "version": "10.0.11",
-      "notice": "MIT and third-party terms; win-x64 [license](licenses/microsoft.netcore.app.runtime.win-x64/10.0.11/LICENSE.TXT) and [notices](licenses/microsoft.netcore.app.runtime.win-x64/10.0.11/THIRD-PARTY-NOTICES.TXT); win-arm64 [license](licenses/microsoft.netcore.app.runtime.win-arm64/10.0.11/LICENSE.TXT) and [notices](licenses/microsoft.netcore.app.runtime.win-arm64/10.0.11/THIRD-PARTY-NOTICES.TXT)"
+      "version": "11.0.1",
+      "notice": "MIT and third-party terms; win-x64 [license](licenses/microsoft.netcore.app.runtime.win-x64/11.0.1/LICENSE.TXT) and [notices](licenses/microsoft.netcore.app.runtime.win-x64/11.0.1/THIRD-PARTY-NOTICES.TXT); win-arm64 [license](licenses/microsoft.netcore.app.runtime.win-arm64/11.0.1/LICENSE.TXT) and [notices](licenses/microsoft.netcore.app.runtime.win-arm64/11.0.1/THIRD-PARTY-NOTICES.TXT)"
     },
     {
       "name": "System.Numerics.Tensors",
@@ -278,60 +278,60 @@
       "sha256": "40686c6447a7d5b5d3693068e4571b5f483d7ed335aeee773ef662440de4c5d5"
     },
     {
-      "component": "microsoft.netcore.app.runtime.nativeaot.win-x64/10.0.11",
-      "file": "licenses/microsoft.netcore.app.runtime.nativeaot.win-x64/10.0.11/LICENSE.TXT",
-      "source": "https://www.nuget.org/packages/microsoft.netcore.app.runtime.nativeaot.win-x64/10.0.11",
+      "component": "microsoft.netcore.app.runtime.nativeaot.win-x64/11.0.1",
+      "file": "licenses/microsoft.netcore.app.runtime.nativeaot.win-x64/11.0.1/LICENSE.TXT",
+      "source": "https://www.nuget.org/packages/microsoft.netcore.app.runtime.nativeaot.win-x64/11.0.1",
       "packageFile": "LICENSE.TXT",
       "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
     },
     {
-      "component": "microsoft.netcore.app.runtime.nativeaot.win-arm64/10.0.11",
-      "file": "licenses/microsoft.netcore.app.runtime.nativeaot.win-arm64/10.0.11/LICENSE.TXT",
-      "source": "https://www.nuget.org/packages/microsoft.netcore.app.runtime.nativeaot.win-arm64/10.0.11",
+      "component": "microsoft.netcore.app.runtime.nativeaot.win-arm64/11.0.1",
+      "file": "licenses/microsoft.netcore.app.runtime.nativeaot.win-arm64/11.0.1/LICENSE.TXT",
+      "source": "https://www.nuget.org/packages/microsoft.netcore.app.runtime.nativeaot.win-arm64/11.0.1",
       "packageFile": "LICENSE.TXT",
       "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
     },
     {
-      "component": "microsoft.netcore.app.runtime.nativeaot.win-x64/10.0.11",
-      "file": "licenses/microsoft.netcore.app.runtime.nativeaot.win-x64/10.0.11/THIRD-PARTY-NOTICES.TXT",
-      "source": "https://www.nuget.org/packages/microsoft.netcore.app.runtime.nativeaot.win-x64/10.0.11",
+      "component": "microsoft.netcore.app.runtime.nativeaot.win-x64/11.0.1",
+      "file": "licenses/microsoft.netcore.app.runtime.nativeaot.win-x64/11.0.1/THIRD-PARTY-NOTICES.TXT",
+      "source": "https://www.nuget.org/packages/microsoft.netcore.app.runtime.nativeaot.win-x64/11.0.1",
       "packageFile": "THIRD-PARTY-NOTICES.TXT",
-      "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+      "sha256": "51fe2cc0347f36b3a22952fc7490e7ced90a557d5ce71344c1692f027285e66d"
     },
     {
-      "component": "microsoft.netcore.app.runtime.nativeaot.win-arm64/10.0.11",
-      "file": "licenses/microsoft.netcore.app.runtime.nativeaot.win-arm64/10.0.11/THIRD-PARTY-NOTICES.TXT",
-      "source": "https://www.nuget.org/packages/microsoft.netcore.app.runtime.nativeaot.win-arm64/10.0.11",
+      "component": "microsoft.netcore.app.runtime.nativeaot.win-arm64/11.0.1",
+      "file": "licenses/microsoft.netcore.app.runtime.nativeaot.win-arm64/11.0.1/THIRD-PARTY-NOTICES.TXT",
+      "source": "https://www.nuget.org/packages/microsoft.netcore.app.runtime.nativeaot.win-arm64/11.0.1",
       "packageFile": "THIRD-PARTY-NOTICES.TXT",
-      "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+      "sha256": "51fe2cc0347f36b3a22952fc7490e7ced90a557d5ce71344c1692f027285e66d"
     },
     {
-      "component": "microsoft.netcore.app.runtime.win-x64/10.0.11",
-      "file": "licenses/microsoft.netcore.app.runtime.win-x64/10.0.11/LICENSE.TXT",
-      "source": "https://www.nuget.org/packages/microsoft.netcore.app.runtime.win-x64/10.0.11",
+      "component": "microsoft.netcore.app.runtime.win-x64/11.0.1",
+      "file": "licenses/microsoft.netcore.app.runtime.win-x64/11.0.1/LICENSE.TXT",
+      "source": "https://www.nuget.org/packages/microsoft.netcore.app.runtime.win-x64/11.0.1",
       "packageFile": "LICENSE.TXT",
       "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
     },
     {
-      "component": "microsoft.netcore.app.runtime.win-arm64/10.0.11",
-      "file": "licenses/microsoft.netcore.app.runtime.win-arm64/10.0.11/LICENSE.TXT",
-      "source": "https://www.nuget.org/packages/microsoft.netcore.app.runtime.win-arm64/10.0.11",
+      "component": "microsoft.netcore.app.runtime.win-arm64/11.0.1",
+      "file": "licenses/microsoft.netcore.app.runtime.win-arm64/11.0.1/LICENSE.TXT",
+      "source": "https://www.nuget.org/packages/microsoft.netcore.app.runtime.win-arm64/11.0.1",
       "packageFile": "LICENSE.TXT",
       "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
     },
     {
-      "component": "microsoft.netcore.app.runtime.win-x64/10.0.11",
-      "file": "licenses/microsoft.netcore.app.runtime.win-x64/10.0.11/THIRD-PARTY-NOTICES.TXT",
-      "source": "https://www.nuget.org/packages/microsoft.netcore.app.runtime.win-x64/10.0.11",
+      "component": "microsoft.netcore.app.runtime.win-x64/11.0.1",
+      "file": "licenses/microsoft.netcore.app.runtime.win-x64/11.0.1/THIRD-PARTY-NOTICES.TXT",
+      "source": "https://www.nuget.org/packages/microsoft.netcore.app.runtime.win-x64/11.0.1",
       "packageFile": "THIRD-PARTY-NOTICES.TXT",
-      "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+      "sha256": "51fe2cc0347f36b3a22952fc7490e7ced90a557d5ce71344c1692f027285e66d"
     },
     {
-      "component": "microsoft.netcore.app.runtime.win-arm64/10.0.11",
-      "file": "licenses/microsoft.netcore.app.runtime.win-arm64/10.0.11/THIRD-PARTY-NOTICES.TXT",
-      "source": "https://www.nuget.org/packages/microsoft.netcore.app.runtime.win-arm64/10.0.11",
+      "component": "microsoft.netcore.app.runtime.win-arm64/11.0.1",
+      "file": "licenses/microsoft.netcore.app.runtime.win-arm64/11.0.1/THIRD-PARTY-NOTICES.TXT",
+      "source": "https://www.nuget.org/packages/microsoft.netcore.app.runtime.win-arm64/11.0.1",
       "packageFile": "THIRD-PARTY-NOTICES.TXT",
-      "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+      "sha256": "51fe2cc0347f36b3a22952fc7490e7ced90a557d5ce71344c1692f027285e66d"
     },
     {
       "component": "Tomlyn/2.10.1",

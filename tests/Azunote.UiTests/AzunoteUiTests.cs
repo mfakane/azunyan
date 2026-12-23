@@ -2461,7 +2461,7 @@ public sealed class AzunoteUiFixture : IDisposable
             "Azunote",
             "bin",
             "Debug",
-            "net10.0-windows10.0.19041.0",
+            "net11.0-windows10.0.19041.0",
             // The tests are built for the same runtime identifier as the app.
             RuntimeInformation.ProcessArchitecture == Architecture.Arm64 ? "win-arm64" : "win-x64",
             "Azunote.exe");

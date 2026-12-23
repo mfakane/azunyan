@@ -1,6 +1,6 @@
 # Shell performance
 
-Run from the repository root on Windows with the .NET 10 SDK:
+Run from the repository root on Windows with the .NET 11 SDK:
 
 ```powershell
 dotnet run --project tools/Azunote.Performance/Azunote.Performance.csproj -c Release -p:PublishAot=false -p:PublishTrimmed=false

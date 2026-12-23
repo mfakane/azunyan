@@ -47,7 +47,7 @@ pwsh ./scripts/Test-AzunoteUiTestsInSandbox.ps1
 ```
 
 The script requires Windows 11 version 24H2 or later with Windows Sandbox and its
-`wsb.exe` CLI installed, plus a .NET 10 SDK for the host architecture. Keep the host desktop unlocked
+`wsb.exe` CLI installed, plus a .NET 11 SDK for the host architecture. Keep the host desktop unlocked
 while it runs. By default, the script builds the solution on the host, finds the
 `dotnet.exe` root from `PATH`, and mounts that directory read-only as a portable SDK
 inside the Sandbox. An extracted SDK can be selected explicitly:

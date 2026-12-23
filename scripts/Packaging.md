@@ -1,6 +1,6 @@
 # Azunote distributions
 
-Run these PowerShell 7 scripts on Windows with the .NET 10 SDK, Visual Studio
+Run these PowerShell 7 scripts on Windows with the .NET 11 SDK, Visual Studio
 C++ build tools, and Windows SDK installed. First initialize and build the
 [pinned Win2D package](Win2D-build.md). MSIX and APPX creation use WinApp CLI
 0.7.1. CI pins this version through `setup-WinAppCli`; the script prefers a

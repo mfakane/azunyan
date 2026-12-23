@@ -81,10 +81,10 @@ jobs:
               throw 'Visual Studio UWP C++ components were not available after installation.'
           }
 
-      - name: Set up .NET 10
+      - name: Set up .NET 11
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
 
       - name: Build pinned Win2D package (x64 and ARM64)
         shell: pwsh
@@ -121,10 +121,10 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
 
-      - name: Set up .NET 10
+      - name: Set up .NET 11
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
 
       - name: Check runner architecture
         shell: pwsh
@@ -154,8 +154,8 @@ jobs:
           . ./scripts/Packaging.Common.ps1
           $context = [pscustomobject]@{ RuntimeIdentifier = 'win-arm64'; Machine = 0xAA64 }
           foreach ($exe in @(
-              'src/Azunote/bin/Debug/net10.0-windows10.0.19041.0/win-arm64/Azunote.exe',
-              'src/Azunote.Cli/bin/Debug/net10.0/win-arm64/azu.exe')) {
+              'src/Azunote/bin/Debug/net11.0-windows10.0.19041.0/win-arm64/Azunote.exe',
+              'src/Azunote.Cli/bin/Debug/net11.0/win-arm64/azu.exe')) {
               Assert-AzunoteExecutableArchitecture $context $exe
               Write-Host "$exe is ARM64."
           }
@@ -205,10 +205,10 @@ jobs:
               Start-Sleep -Seconds 5
           }
 
-      - name: Set up .NET 10
+      - name: Set up .NET 11
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
 
       - name: Set up WinApp CLI
         uses: microsoft/setup-WinAppCli@9288bd0729bd3f71e2ed1b9eb247dc91470b824e # v0.3

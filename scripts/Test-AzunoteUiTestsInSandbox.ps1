@@ -32,8 +32,8 @@ if (!(Test-Path -LiteralPath $dotnet)) {
     throw "The portable .NET SDK was not found at $dotnet."
 }
 $installedSdks = @(& $dotnet --list-sdks)
-if ($LASTEXITCODE -or !($installedSdks | Where-Object { $_ -match '^10\.' })) {
-    throw "A .NET 10 SDK was not found in $DotNetRoot."
+if ($LASTEXITCODE -or !($installedSdks | Where-Object { $_ -match '^11\.' })) {
+    throw "A .NET 11 SDK was not found in $DotNetRoot."
 }
 
 if (!$OutputRoot) {
@@ -41,7 +41,7 @@ if (!$OutputRoot) {
 }
 
 $OutputRoot = [IO.Path]::GetFullPath($OutputRoot)
-$targetFramework = 'net10.0-windows10.0.19041.0'
+$targetFramework = 'net11.0-windows10.0.19041.0'
 $appOutput = Join-Path $repo "src/Azunote/bin/$Configuration/$targetFramework/$RuntimeIdentifier"
 $testOutput = Join-Path $repo "tests/Azunote.UiTests/bin/$Configuration/$targetFramework/$RuntimeIdentifier"
 if (!$NoBuild) {
@@ -82,7 +82,7 @@ try {
         Out-File -LiteralPath $log -Append -Encoding utf8
     if ($LASTEXITCODE) { throw "Portable dotnet failed with exit code $LASTEXITCODE." }
 
-    $framework = 'net10.0-windows10.0.19041.0'
+    $framework = 'net11.0-windows10.0.19041.0'
     $configuration = '__CONFIGURATION__'
     $runtimeIdentifier = '__RUNTIME_IDENTIFIER__'
     $appSource = "C:\azunyan-input\src\Azunote\bin\$configuration\$framework\$runtimeIdentifier"

@@ -28,7 +28,7 @@ try
         var snapshot = new TextSnapshot(document);
         var session = new DocumentSession();
         session.MarkSaved(Path.Combine(directory.FullName, "test.txt"), document,
-            TextEncodingKind.Utf8, LineEndingKind.CrLf);
+            TextEncoding.Utf8, LineEndingKind.CrLf);
         Measure("saved_compare_before", size, 0, () =>
             _ = string.Equals(Normalize(document), Normalize(document), StringComparison.Ordinal));
         Measure("saved_compare_after", size, 0, () => _ = session.IsSameAsSaved(document));
@@ -40,7 +40,7 @@ try
                 Name = $"Tool {index}", Launch = new() { Command = Environment.ProcessPath! }
             }).ToArray();
             var tools = settings.ToDictionary(tool => tool, tool => new PreparedExternalTool(tool));
-            var input = new ExternalToolEvaluationInput(snapshot, new TextSelection(0, 128), session.State, "text", tools);
+            var input = new ExternalToolEvaluationInput(snapshot, new TextSelection(0, 128), session.State, "text", [".txt"], [".git"], tools);
             Measure("two_menus_before", size, count, () =>
             {
                 for (var menu = 0; menu < 2; menu++)
@@ -102,12 +102,12 @@ static void CompareWatchedCache()
         var session = new DocumentSession();
         var snapshot = new TextSnapshot(new string('x', 1_000_000));
         session.MarkSaved(Path.Combine(directory.FullName, "test.txt"), snapshot.Text,
-            TextEncodingKind.Utf8, LineEndingKind.Lf);
+            TextEncoding.Utf8, LineEndingKind.Lf);
         var tools = Enumerable.Range(0, 100).Select(index => new ExternalToolSettings
         {
             Name = $"Tool {index}", Launch = new() { Command = Environment.ProcessPath! }
         }).ToDictionary(tool => tool, tool => new PreparedExternalTool(tool));
-        var input = new ExternalToolEvaluationInput(snapshot, new TextSelection(0, 128), session.State, "text", tools);
+        var input = new ExternalToolEvaluationInput(snapshot, new TextSelection(0, 128), session.State, "text", [".txt"], [".git"], tools);
         var clock = new BenchmarkClock();
         using var registry = new SharedFileWatchRegistry();
         using var ttl = new ExternalToolAvailabilityCache(clock);
