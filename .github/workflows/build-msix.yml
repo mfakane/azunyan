@@ -167,7 +167,7 @@ jobs:
   package:
     name: Package (${{ matrix.rid }})
     needs: build-test
-    runs-on: windows-2022
+    runs-on: windows-2025-vs2026
     timeout-minutes: 60
     strategy:
       fail-fast: false
